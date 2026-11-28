@@ -107,14 +107,11 @@ airy_cancel_token_wait
 airy_checkpoint_cleanup
 airy_checkpoint_create
 airy_checkpoint_default_dir
-airy_checkpoint_delete
 airy_checkpoint_destroy
 airy_checkpoint_get_stats
-airy_checkpoint_restore
 airy_checkpoint_set_auto_hook
 airy_checkpoint_shutdown
 airy_checkpoint_trigger_auto
-airy_checkpoint_verify
 airy_cognition_create_ex_take
 airy_cognition_create_take
 airy_cognition_destroy
@@ -208,7 +205,6 @@ airy_llm_service_is_available
 airy_llm_service_set_adapter
 airy_log_get_trace_id
 airy_log_set_trace_id
-airy_loop_create_snapshot
 airy_loop_dag_register_handler
 airy_loop_dag_set_cancel_flag
 airy_loop_dag_set_progress_callback
@@ -342,7 +338,6 @@ airy_sched_resolve_deps
 airy_sched_resource_reserve
 airy_scheduler_dep_result_free
 airy_set_assert_handler
-airy_snapshot_restore
 airy_sock_create_tcp_server
 airy_sock_create_unix_server
 airy_sock_set_nonblock
@@ -511,8 +506,6 @@ channel_service_is_healthy
 channel_service_receive
 channel_service_set_callback
 channel_service_start
-checkpoint_vertices_deep_copy
-checkpoint_vertices_release
 check_subsystem_health
 cleanup_expired_clients
 clear_completed_nodes
@@ -666,9 +659,6 @@ get_or_create_client_locked
 get_thread_error_state
 graph_engine_add_edge
 graph_engine_add_vertex
-graph_engine_checkpoint_create
-graph_engine_checkpoint_delete
-graph_engine_checkpoint_restore
 graph_engine_get_edge
 graph_engine_get_in_edges
 graph_engine_get_neighbors
@@ -1591,14 +1581,7 @@ workflow_build_parallel
 workflow_build_sequential
 workflow_context_create
 workflow_context_destroy
-workflow_execute_async
-workflow_execute_node_task
-workflow_execute_parallel
-workflow_execute_sequential
-workflow_execute_sync
 workflow_find_node_index
-workflow_find_node_state_index
-workflow_get_next_executable_node
 workflow_set_end_node
 workflow_set_start_node
 write_all_with_timeout
