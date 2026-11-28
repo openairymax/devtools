@@ -928,7 +928,6 @@ local_complete_stream
 log_contains_sensitive
 log_file_rotate_if_needed
 log_get_default_patterns
-logging_module_constructor
 log_internal_color_enabled
 log_internal_file_cleanup
 log_internal_file_open
