@@ -45,7 +45,6 @@ agent-workload/agentrt/tools/airy_cli/src/cmd/cli_daemon_lifecycle.c	8bcc487c	ap
 agent-workload/agentrt/tools/airy_cli/src/cmd/cli_key.c	16f92d52	atomic	airy_cli_secret_store：tmp + fsync + airy_file_rename，权限 0600
 agent-workload/agentrt/tools/airy_cli/src/core/main.c	85a3c758	append	cli_boot_log：stderr 以追加模式重定向到 airy_cli.log，失败回退终端
 agent-workload/agentrt/tools/airy_cli/src/model/cli_model_store.c	ef51ff7c	atomic	mr_save：tmp + fflush + fsync + airy_file_rename
-agent-workload/agentrt/tools/airy_cli/src/tui/tui_history.c	8ee9d0f2	atomic	tui_cmd_hist_save：tmp 写入历史后 airy_file_rename 覆盖，失败 remove
 agent-workload/products/cupolas/src/audit/audit_overflow_io.c	5bd38b35	append	ovf_open_new：溢出审计文件以唯一新名追加打开，不覆盖既有文件
 agent-workload/products/cupolas/src/audit/audit_rotator.c	5c579bc5	append	cupolas_audit_open_current_file：审计日志追加打开，尺寸用于轮转判据
 agent-workload/products/cupolas/src/security/cupolas_runtime_protection_memory.c	3c751d9f	exempt	写 /proc/sys/kernel/randomize_va_space 内核开关，非文件数据持久化

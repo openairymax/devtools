@@ -808,7 +808,14 @@
 #   恒空，清单永远为空数组。
 # RATCHET-JUSTIFY: 260bd09e +22 gateway 模型清单改走协议入口按路径分发
 # RATCHET-JUSTIFY: f8b1edf4 +12 daemons 注入默认模型使模型清单非空
-core=75102
-facade=83236
+# 2026-11-29 0.1.21 收口：core 75102 → 75312（+210），facade 83236 → 82441（-795）。
+#   core +210——D-21 heapstore 显式事务边界与在线备份（cc9f579，源文件新增
+#   285 行：事务状态机、备份快照与公开声明；批内其他减重抵扣后净 +210）。
+#   facade -795——P1-6 旧 TUI 真退役（11 个旧 .c 删除）与 D-14/名称收敛的
+#   累积减重，本批以 --converge 落到实测 82441。
+# 增长即增长，不称减重；测试与用例文件不计本账。
+# RATCHET-JUSTIFY: cc9f579 +210 D-21 heapstore 显式事务边界与在线备份
+core=75312
+facade=82441
 cupolas=17915
 target=79999
