@@ -871,7 +871,16 @@
 # 三门同时判红。改为 strtoull 逐字段解析并零初始化字段数组，净增 18 行
 # 属缺陷归因真修复，非结构开销；差额并入 0.1.22 首行拆载义务。
 # RATCHET-JUSTIFY: c1579a1a +18 facade monit /proc/stat 解析去 sscanf（O-42）
+# 2026-12-01 r78：facade 83638 → 83658（+20），core 与 cupolas 不动。
+# 两笔构成不同，分开登记：
+#   ① +10：agent_d 语义复核留证（f47fecba，O-10）——SKIP 与不可达不再
+#      静默 return，统一落 review 事件并带 degraded 标记，回放可分辨
+#      「复核通过」与「未做复核」。
+#   ② +10：gateway token 计量去估算（c923caac，O-43）——按响应字符数 /4
+#      累加的假 token 改为解析 usage.total_tokens，缺失时不累加。
+# 两笔均属缺陷归因真修复，非结构开销；差额并入 0.1.22 首行拆载义务。
+# RATCHET-JUSTIFY: f47fecba+c923caac +20 facade 复核留证与真实 token 计量
 core=75597
-facade=83638
+facade=83658
 cupolas=18328
 target=79999
