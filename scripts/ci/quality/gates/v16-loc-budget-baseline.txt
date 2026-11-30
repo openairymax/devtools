@@ -833,7 +833,20 @@
 # 提到 SD 引导之前（daemon_boot.c），保证 O-74 的文件后端判定能看到已导出
 # 的 AIRY_RUNTIME_DIR；否则默认仍退回进程内注册表，修复在生产不生效。
 # RATCHET-JUSTIFY: e1aec2b0 +3 facade 启动序把路径初始化提到 SD 引导之前（O-74 生效前提）
-core=75327
-facade=82587
-cupolas=17915
+# 2026-11-30 0.1.21 收口批二：core 75327 → 75596（+269），facade 82587 → 83236
+# （+649），cupolas 17915 → 18220（+305）。
+#   core +269——O-73 corekern 五级 OOM 接入分配路径（重入护栏）、O-76 释放按
+#     实际字节扣减、O-77 优先级映射、O-80 告警引擎自启、O-81 trace span 上限；
+#     净增全部来自把「空壳/恒零」换成真实实现，无新增测试文件。
+#   facade +649——monit 轨迹与采集面（O-51/52/54~58）、sched 周期与成功率
+#     （O-65/66/67）、网关状态与配置（O-68/69/71/72）、静默降级显式化
+#     （O-60/61/62）、ACL 动作粒度、supervisor 准入、agent_d 复核接线。
+#   cupolas +305——seccomp BPF 真实安装与 CFI 前置校验、守护生产接入（O-75）。
+# 增长即增长，不称减重；差额并入 0.1.22 首行拆载义务。
+# RATCHET-JUSTIFY: 8eef8287 +269 commons 内存扣减/优先级/告警/trace 真实实现（O-76~O-81）
+# RATCHET-JUSTIFY: 68227ff1 +649 daemons 轨迹采集/网关状态/静默降级显式化（O-51~O-72）
+# RATCHET-JUSTIFY: 31eae7db +305 cupolas seccomp BPF 真装与 CFI 校验（O-75）
+core=75596
+facade=83236
+cupolas=18220
 target=79999
