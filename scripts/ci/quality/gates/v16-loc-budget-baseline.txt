@@ -846,7 +846,10 @@
 # RATCHET-JUSTIFY: 8eef8287 +269 commons 内存扣减/优先级/告警/trace 真实实现（O-76~O-81）
 # RATCHET-JUSTIFY: 68227ff1 +649 daemons 轨迹采集/网关状态/静默降级显式化（O-51~O-72）
 # RATCHET-JUSTIFY: 31eae7db +305 cupolas seccomp BPF 真装与 CFI 校验（O-75）
-core=75596
-facade=83236
+# RATCHET-JUSTIFY: be12ca2a +1 core OOM 水位记账自递归修复（O-73）
+# RATCHET-JUSTIFY: 705fab539+3ebe8ed0+2ed17dfc+c715cc3d +130 facade 取消原因渲染、
+#   进程组隔离、monit 轨迹上报接线与窄头拆分（O-51/O-108/O-110）
+core=75597
+facade=83366
 cupolas=18220
 target=79999
