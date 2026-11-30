@@ -864,7 +864,14 @@
 # 真功能，非结构开销；差额并入 0.1.22 首行拆载义务。
 # RATCHET-JUSTIFY: b934a8a+9c11f6d0 +95 facade SafetyGuard 权限判定收口（O-35）
 # RATCHET-JUSTIFY: b934a8a +108 cupolas 权限守卫类型过滤与默认拒绝（O-35）
+# 2026-12-01 r77：facade 83620 → 83638（+18），core 与 cupolas 不动。
+# 构成是 monit /proc/stat 解析的去 sscanf 化（daemons c1579a1a）：O-42 的
+# CPU 占用率采样直接调 sscanf，在 AIRY_COMPLIANCE_STRICT 下被
+# banned_functions.h 毒化，导致 Compile / CorekernRuntime / LogicCompleteness
+# 三门同时判红。改为 strtoull 逐字段解析并零初始化字段数组，净增 18 行
+# 属缺陷归因真修复，非结构开销；差额并入 0.1.22 首行拆载义务。
+# RATCHET-JUSTIFY: c1579a1a +18 facade monit /proc/stat 解析去 sscanf（O-42）
 core=75597
-facade=83620
+facade=83638
 cupolas=18328
 target=79999
