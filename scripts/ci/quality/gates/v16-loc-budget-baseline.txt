@@ -849,7 +849,14 @@
 # RATCHET-JUSTIFY: be12ca2a +1 core OOM 水位记账自递归修复（O-73）
 # RATCHET-JUSTIFY: 705fab539+3ebe8ed0+2ed17dfc+c715cc3d +130 facade 取消原因渲染、
 #   进程组隔离、monit 轨迹上报接线与窄头拆分（O-51/O-108/O-110）
+# 2026-12-01 r75：facade 83366 → 83525（+159），全部为把静默成功改成显式
+# 失败/真实取值的直落增量，无新增测试外文件：
+#   agent_d 512 轮绝对上限、channel 启动失败返回、gateway 协议路由回滚、
+#   monit CPU 两次采样、providers 流式空响应判失败、market 安装失败显式化
+#   与技能元数据落盘、A2A 去伪造确认与真实任务执行。
+# 增长即增长，不称减重；差额并入 0.1.22 首行拆载义务。
+# RATCHET-JUSTIFY: 6abddb9f+c83950ea+b71a6c58+866588e7+6f7d6367+b4fe6800+8c891fd+45a52e6+4ff5b30 +159 facade 守护静默失败显式化与 A2A 真实执行（O-2/O-17/O-18/O-22/O-23/O-42/O-44~O-46）
 core=75597
-facade=83366
+facade=83525
 cupolas=18220
 target=79999
