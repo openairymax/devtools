@@ -829,7 +829,11 @@
 # RATCHET-JUSTIFY: a09855ff +15 commons 服务发现默认后端按运行时域选文件后端（O-74）
 # RATCHET-JUSTIFY: caf552d2 +155 tool_d 工具执行真可取消（O-1，取消令牌贯通执行链）
 # RATCHET-JUSTIFY: 550549a3 +49 agent_d 用量不可见时给轮次补可续跑上限（O-2）
+# 2026-11-30 追加 +3（facade 82584 → 82587）：守护启动装配把 airy_paths_init
+# 提到 SD 引导之前（daemon_boot.c），保证 O-74 的文件后端判定能看到已导出
+# 的 AIRY_RUNTIME_DIR；否则默认仍退回进程内注册表，修复在生产不生效。
+# RATCHET-JUSTIFY: e1aec2b0 +3 facade 启动序把路径初始化提到 SD 引导之前（O-74 生效前提）
 core=75327
-facade=82584
+facade=82587
 cupolas=17915
 target=79999
