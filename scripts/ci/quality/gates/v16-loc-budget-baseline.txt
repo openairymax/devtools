@@ -880,7 +880,18 @@
 #      累加的假 token 改为解析 usage.total_tokens，缺失时不累加。
 # 两笔均属缺陷归因真修复，非结构开销；差额并入 0.1.22 首行拆载义务。
 # RATCHET-JUSTIFY: f47fecba+c923caac +20 facade 复核留证与真实 token 计量
-core=75597
-facade=83658
+# 2026-12-01 r79：core 75597 → 75614（+17），facade 83658 → 83738（+80）。
+# 三笔构成不同，分开登记：
+#   ① +17：P2 机制核闭环（7158b6cbb）——AIRY_FREE 真实扣减字节、告警引擎
+#      启动即初始化并在记录指标时评估、seccomp 过滤器真正安装、认知检查点
+#      在 loop 内启用、Windows 线程优先级检查返回值。
+#   ② +11：A2A 建连要求已注册传输层（2303d9d），失败在建连阶段暴露。
+#   ③ +69：monit 周期把环形缓冲日志真实落盘（d3e211ef）与 airy_cli status
+#      各二进制取自身版本（agentrt 工具侧）。此前落盘只打印条数，属伪实现。
+# 三笔均属缺陷归因真修复，非结构开销；差额并入 0.1.22 首行拆载义务。
+# RATCHET-JUSTIFY: 7158b6cbb +17 core 释放记账/告警自初始化/seccomp BPF 接线
+# RATCHET-JUSTIFY: 7158b6cbb +80 facade monit 日志真实落盘与 status 真实版本
+core=75614
+facade=83738
 cupolas=18328
 target=79999
