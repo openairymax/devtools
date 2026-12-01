@@ -945,7 +945,14 @@
 #     提取 cp_scan_escaped 公共反转义、file_utils 提取 io_write_all_via 写循环
 #     骨架（POSIX/Windows 两分支合一），净注释增量被剥离后核心行 -2。
 # 均为结构性收敛；无新增功能面。
-core=76419
+# 2026-12-01 r88：core 76419 → 76406（-13，--converge 只降不升），facade/cupolas
+# 不动。构成是 B&T 首跑三败收口批（commons 707a22bb）的删面：
+#   checkpoint.c 删零调用 state_to_string（-11）——save 落盘态由照抄
+#   入场态 pending 改 completed 字面量后，唯一调用方消失，
+#   checkpoint_internal.h 声明同删（-2）；同批的落盘态字面量、
+#   ipc_payload 帧头 9 字节契约对齐（encode/decode）、测试宏修正均为
+#   改写，有效行净 0。系 CI 判红修复的删面，无新增功能面。
+core=76406
 facade=84743
 cupolas=18877
 target=79999
