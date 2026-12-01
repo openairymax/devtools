@@ -979,7 +979,18 @@
 # 均为“空壳实现补上真实生产调用”，非功能扩张；差额并入 0.1.22 拆载义务。
 # RATCHET-JUSTIFY: r97 生产调用补齐（Landlock UAPI 自备 / fail-closed /
 #   影子采样接线），core+19 facade+12 cupolas+91，无新增功能面。
-core=76513
-facade=84755
-cupolas=18968
+# 2026-12-02 r99：core 76513 → 76511（−2）、facade 84755 → 84761（+6）、
+#   cupolas 18968 → 18981（+13）。构成：
+#   facade +6：daemons 98251f1a +24（O-64 复核不可达改显式失败并补 chat 轮次
+#     覆盖，agent_d +16、其余守护 +8）与 protocols f0329da −18（删除 a2a
+#     共识伪造 votes，改为 AIRY_ERR_NOT_IMPLEMENTED）的净差。
+#   cupolas +13：b3c4322f 在安装 BPF 过滤器后新增策略一致性复核
+#     （cupolas_seccomp_verify_policy），O-75 运行时防护接线。
+#   core −2：commons ef9e0614 清理重复留证后的净减，按只降不升收敛。
+# 前两项为缺陷修复真增长，非功能扩张；差额并入 0.1.22 拆载义务。
+# RATCHET-JUSTIFY: r99 缺陷收口（O-64 显式失败 / a2a 去伪造 / O-75 策略复核），
+#   facade+6 cupolas+13 core−2，无新增功能面。
+core=76511
+facade=84761
+cupolas=18981
 target=79999
