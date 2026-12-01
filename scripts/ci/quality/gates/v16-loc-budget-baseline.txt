@@ -958,7 +958,14 @@
 # 返回假，整块被静默编成 return -1 桩，安全穹顶 fail-closed 拒绝启动），
 # 并补 i386 / armhf 两个发行腿的 AUDIT_ARCH 映射；扣除被删门控行后净 +1。
 # 系构建能力丢失修复，非功能扩张，RATCHET-JUSTIFY 见同 commit message。
-core=76407
+# 2026-12-01 r96：core 76407 → 76494（+87），facade/cupolas 不动。构成是
+# 0.1.21 发布阻断修复（commons 5c0d8986）：上一条使 seccomp 块在全部发行
+# 腿无条件编入后，x86-32 腿暴露 deny-list 引用了 i386 不存在的 syscall 宏
+# （__NR_kexec_file_load 无此调用号、accept 走 __NR_socketcall）。修法为
+# 41 条 deny 项逐条按 #ifdef __NR_xxx 编入，并为 i386 补 socketcall 拒绝，
+# 计 +87 有效行（93 行新增中 4 行为注释、1 行为改写）。系跨架构可移植性
+# 修复，非功能扩张，RATCHET-JUSTIFY 见同 commit message。
+core=76494
 facade=84743
 cupolas=18877
 target=79999
