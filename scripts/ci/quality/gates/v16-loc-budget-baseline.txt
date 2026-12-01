@@ -891,7 +891,32 @@
 # 三笔均属缺陷归因真修复，非结构开销；差额并入 0.1.22 首行拆载义务。
 # RATCHET-JUSTIFY: 7158b6cbb +17 core 释放记账/告警自初始化/seccomp BPF 接线
 # RATCHET-JUSTIFY: 7158b6cbb +80 facade monit 日志真实落盘与 status 真实版本
-core=75614
-facade=83738
-cupolas=18328
+# 2026-12-01 r80 批次清账：core 75614 → 76417（+803），facade 83738 → 84722
+# （+984），cupolas 18328 → 18873（+545）。本批把台账 open 面的伪实现批量
+# 落成真实现，按账构成：
+#   core +803（atoms fb1cf9eb/commons f66f568a）：OOM 分级接入分配路径与
+#     水位更新（O-27）、persist_ops 兜底注入（O-28）、checkpoint_load 读回
+#     与引擎恢复（O-49）、AIRY_MULTI_PLAN 开关（O-102）、taskflow 拓扑就绪
+#     与取消响应（O-25/O-26）、Kahn 拓扑收敛单点（O-7）、delegate 死分支清
+#     理（O-15）、ipc_payload 类型化编解码（O-5）、观测 init/tick 接入点
+#     （O-29）、限流配额服务端默认（O-36）。
+#   facade +984（daemons 2cdaeaec/gateway b236799/heapstore 3135875/
+#     protocols 41e45ae/agentrt 根 22a7114）：market 版本比较/同步失败上
+#     抛/真版本不伪造 latest（O-19/O-20/O-21）、复核不可达降级 UNVERIFIED
+#     （O-10）、响应顶层 tokens（O-96）、spawn 双侧 setpgid（O-110）、审批
+#     探测接线（O-70）、文档对齐（O-13）、无 libcurl 显式报错（O-14）、观
+#     测引导接入（O-29）、roadmap 委托与开关（O-101/O-102）、网关健康消费
+#     is_connected（O-50）、AIPC 封帧（O-5）、heapstore 事务备份消费
+#     （O-12/O-30）、A2A 握手（O-24）、厂商策略 C 侧加载（O-8）。
+#   cupolas +545（products 3907071/cupolas 5fb9260）：gccp OCP/PMP/TPBVP
+#     求解路径（O-103）、grad 语义级复核 fail-closed（O-99）、canary 影子
+#     策略双边求值与失配门禁（O-100）、keyring 凭据后端（O-11）、策略基线
+#     YAML 工件（O-6）、默认拒绝守卫（O-35）。
+# 全部为台账缺陷归因真修复，非结构开销；差额并入 0.1.22 首行拆载义务。
+# RATCHET-JUSTIFY: 22a7114 +803 core 批次伪实现落真（O-25~O-29/O-49/O-102 等）
+# RATCHET-JUSTIFY: 22a7114 +984 facade 批次伪实现落真（O-8~O-50 批量）
+# RATCHET-JUSTIFY: 3907071 +545 cupolas OCP 求解/影子评估/keyring/YAML 基线
+core=76417
+facade=84722
+cupolas=18873
 target=79999
