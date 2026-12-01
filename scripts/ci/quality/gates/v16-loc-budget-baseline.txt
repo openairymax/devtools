@@ -940,7 +940,12 @@
 #     同款守卫、vendor_policy 五处裸 memcpy/memset 改 AIRY_MEM*。
 # 均为 CI 判红修复的非结构开销；差额并入 0.1.22 拆载义务。
 # RATCHET-JUSTIFY: f170b364a8e4 +21 facade CI 判红修复（毒 sscanf 手写解析+MSVC 守卫+AIRY_MEM* 收口）
-core=76421
+# 2026-12-01 r85：core 76421 → 76419（-2，--converge 只降不升），facade/cupolas 不动。
+#   core -2：G26 克隆门禁判红消重（commons 91cf1182）——checkpoint_persist
+#     提取 cp_scan_escaped 公共反转义、file_utils 提取 io_write_all_via 写循环
+#     骨架（POSIX/Windows 两分支合一），净注释增量被剥离后核心行 -2。
+# 均为结构性收敛；无新增功能面。
+core=76419
 facade=84743
 cupolas=18877
 target=79999
