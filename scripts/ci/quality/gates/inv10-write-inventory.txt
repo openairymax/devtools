@@ -27,6 +27,7 @@ agent-workload/agentrt/daemons/llm_d/src/accounting/cost_tracker.c	00085291	atom
 agent-workload/agentrt/daemons/maths_d/src/backend/python_backend.c	fdab434a	exempt	子进程 stderr 重定向到 /dev/null
 agent-workload/agentrt/daemons/mem_d/src/engine/mem_persist.c	6fbeafb7	atomic	mem_atomic_write：tmp + fsync + airy_file_rename 整体重写，崩溃不截断已有文件
 agent-workload/agentrt/daemons/mem_d/src/engine/mem_persist.c	fc5d4010	append	mem_persist_append_record：jsonl 记录追加句柄
+agent-workload/agentrt/daemons/monit_d/src/service/service_subsystems.c	8e207857	append	monit 周期刷写：缓冲日志按序追加到服务日志文件，仅日志非业务数据，失败保留条目降级
 agent-workload/agentrt/daemons/supervisor_d/src/admit/admit.c	e60918c7	exempt	子进程 stderr 重定向到 /dev/null，评审结果经 pipe 回传
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c	50c01655	append	子进程输出泵（proc_monitor_pump）以 "a" 建日志并持续追加，EOF/错误即关档回收槽位
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c	5be9097e	reviewed	sup_pidfile_write："w" 整体覆写单行 PID 文件，仅启动存活判据，重启可重建
