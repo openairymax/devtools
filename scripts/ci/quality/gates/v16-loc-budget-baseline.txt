@@ -932,7 +932,15 @@
 #     <strings.h> 加 _WIN32/_WIN64 守卫（MSVC C1083）+2。
 # 均为 CI 判红修复的非结构开销；差额并入 0.1.22 拆载义务。
 # RATCHET-JUSTIFY: 0bafb879 +3 core atoms CI 判红修复（声明头+POSIX 守卫）
+# 2026-12-01 r84：facade 84722 → 84743（+21），core 与 cupolas 不动。
+#   facade +21：r83 六腿复跑暴露的 strict 毒函数与 MSVC 头缺失收口
+#     （daemons f170b364 / protocols 5e973fed）——market mk_ver_parse
+#     毒 sscanf 改手写点分解析（strict 毒名单编译期禁用）、sched
+#     roadmap_rpc.c 补 MSVC strings.h 守卫、mcp_client_internal.h
+#     同款守卫、vendor_policy 五处裸 memcpy/memset 改 AIRY_MEM*。
+# 均为 CI 判红修复的非结构开销；差额并入 0.1.22 拆载义务。
+# RATCHET-JUSTIFY: f170b364a8e4 +21 facade CI 判红修复（毒 sscanf 手写解析+MSVC 守卫+AIRY_MEM* 收口）
 core=76421
-facade=84722
+facade=84743
 cupolas=18877
 target=79999
