@@ -952,7 +952,13 @@
 #   checkpoint_internal.h 声明同删（-2）；同批的落盘态字面量、
 #   ipc_payload 帧头 9 字节契约对齐（encode/decode）、测试宏修正均为
 #   改写，有效行净 0。系 CI 判红修复的删面，无新增功能面。
-core=76406
+# 2026-12-01 r95：core 76406 → 76407（+1），facade/cupolas 不动。构成是
+# 0.1.21 发布阻断修复（commons 63f646bd）：platform_sandbox.c 的 seccomp
+# BPF 去掉不可靠的 __has_include 门控（focal GCC 9.4 实测对 linux/* 头
+# 返回假，整块被静默编成 return -1 桩，安全穹顶 fail-closed 拒绝启动），
+# 并补 i386 / armhf 两个发行腿的 AUDIT_ARCH 映射；扣除被删门控行后净 +1。
+# 系构建能力丢失修复，非功能扩张，RATCHET-JUSTIFY 见同 commit message。
+core=76407
 facade=84743
 cupolas=18877
 target=79999
