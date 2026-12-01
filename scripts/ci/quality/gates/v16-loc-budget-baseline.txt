@@ -916,7 +916,16 @@
 # RATCHET-JUSTIFY: 22a7114 +803 core 批次伪实现落真（O-25~O-29/O-49/O-102 等）
 # RATCHET-JUSTIFY: 22a7114 +984 facade 批次伪实现落真（O-8~O-50 批量）
 # RATCHET-JUSTIFY: 3907071 +545 cupolas OCP 求解/影子评估/keyring/YAML 基线
-core=76417
+# 2026-12-01 r82：core 76417 → 76418（+1），cupolas 18873 → 18877（+4）。
+#   core +1：atoms 52f370ee taskflow_execution.c 补 logging_compat.h
+#     include（MSVC /WX 下 AIRY_LOG_WARN 隐式声明升级 C4013/C2220 判红）。
+#   cupolas +4：cupolas dd9aa78 vault keyring 导出转发封装（cupolas_vault.h
+#     声明的 cupolas_vault_keyring_backend_name 无定义，链接期 undefined
+#     reference；此前 5fb9260 未落远端遮蔽本地门禁视野，补推后进入实测）。
+# 两笔均为 CI 判红/链接判红修复的非结构开销；差额并入 0.1.22 拆载义务。
+# RATCHET-JUSTIFY: 52f370ee +1 core taskflow 日志声明补齐（CI C4013 修复）
+# RATCHET-JUSTIFY: dd9aa78 +4 cupolas keyring 导出转发封装（链接修复）
+core=76418
 facade=84722
-cupolas=18873
+cupolas=18877
 target=79999
