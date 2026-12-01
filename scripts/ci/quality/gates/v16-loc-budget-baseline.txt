@@ -965,7 +965,21 @@
 # 41 条 deny 项逐条按 #ifdef __NR_xxx 编入，并为 i386 补 socketcall 拒绝，
 # 计 +87 有效行（93 行新增中 4 行为注释、1 行为改写）。系跨架构可移植性
 # 修复，非功能扩张，RATCHET-JUSTIFY 见同 commit message。
-core=76494
-facade=84743
-cupolas=18877
+# 2026-12-02 r97：core 76494 → 76513（+19）、facade 84743 → 84755（+12）、
+#   cupolas 18877 → 18968（+91）。构成是 §40 开放项中“实现存在但生产零
+#   调用”的补实现批：
+#   core +19：platform_sandbox.c 自备 Landlock UAPI（focal/buster 的
+#     linux-libc-dev 早于 5.13，__has_include 门控会把整层编成 return -1
+#     桩；常量与两个 UAPI 结构等价自备，运行期 ABI 探测仍 fail-closed）。
+#   facade +12：审计轮转密钥缺失改 fail-closed（拒绝静默明文降级）、
+#     monit 告警周期真正调用 am_evaluate_all、gateway 健康巡检记录降级态。
+#   cupolas +91：影子采样接入 check_permission（旧运行集 vs 待激活暂存集，
+#     canary 未挂载时经函数指针旁路，服务库无硬符号依赖）、策略 RPC 手拼
+#     sockaddr_un 改用 commons 的 airy_sock_conn_unix 统一封装。
+# 均为“空壳实现补上真实生产调用”，非功能扩张；差额并入 0.1.22 拆载义务。
+# RATCHET-JUSTIFY: r97 生产调用补齐（Landlock UAPI 自备 / fail-closed /
+#   影子采样接线），core+19 facade+12 cupolas+91，无新增功能面。
+core=76513
+facade=84755
+cupolas=18968
 target=79999
