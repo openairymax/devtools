@@ -14,6 +14,7 @@ a2a_auth_method_string
 a2a_crypto_method_string
 a2a_generate_token_string
 a2a_negotiation_destroy
+a2a_parse_remote_caps
 a2a_service_cancel_task
 a2a_service_create_task
 a2a_service_discover_agents
@@ -109,6 +110,7 @@ airy_checkpoint_create
 airy_checkpoint_default_dir
 airy_checkpoint_destroy
 airy_checkpoint_get_stats
+airy_checkpoint_load_latest
 airy_checkpoint_set_auto_hook
 airy_checkpoint_shutdown
 airy_checkpoint_trigger_auto
@@ -118,6 +120,7 @@ airy_cognition_destroy
 airy_cognition_enable_checkpoint
 airy_cognition_health_check
 airy_cognition_process
+airy_cognition_restore_checkpoint
 airy_cognition_save_checkpoint
 airy_cognition_set_context_take
 airy_cognition_set_coord_strategy
@@ -193,6 +196,7 @@ airy_hook_register_builtin_handlers
 airy_hook_unregister_builtin_handlers
 airy_io_remove_dir_recursive
 airy_ipc_create_channel
+airy_ipc_pt_is_framed
 airy_llm_dual_result_free
 airy_llm_dual_think_simple
 airy_llm_provider_register
@@ -419,6 +423,12 @@ airy_tspan_get_end_time_us
 airy_tspan_get_start_time_us
 airy_unregister_degradation
 airy_uuid_with_prefix
+airy_vendor_policy_at
+airy_vendor_policy_count
+airy_vendor_policy_find
+airy_vendor_policy_has_capability
+airy_vendor_policy_load
+airy_vendor_policy_reset
 airy_workspace_create
 airy_workspace_destroy
 airy_workspace_free_conflicts
@@ -433,6 +443,7 @@ am_active_alert_count
 am_create_default_config
 am_get_alerts_by_level
 am_get_latest_metric_value
+are_ops_ensure_default_persist
 are_ops_get_checkpoint
 are_ops_get_heapstore
 are_ops_set_checkpoint
@@ -494,6 +505,8 @@ builtin_scan_noise_dir
 cache_create_default_config
 cache_create_string_cache
 calculate_hash_table_size
+catalog_apply_vendor_policies
+catalog_vendor_caps_to_proto
 cb_create_default_config
 cb_create_default_failover_config
 cb_register_event_callback
@@ -552,6 +565,8 @@ consensus_evaluate_leader
 consensus_evaluate_majority
 consensus_evaluate_unanimous
 consensus_evaluate_weighted
+corekern_persist_default_init
+corekern_persist_default_shutdown
 cost_tracker_estimate
 create_directory_structure
 create_http_response_ex
@@ -577,8 +592,16 @@ daemon_event_driver_run
 daemon_event_driver_stop_async
 daemon_heapstore_cleanup
 daemon_heapstore_init
+daemon_heapstore_resolve_root
 daemon_ipc_ops_cleanup
 daemon_llm_ops_cleanup
+daemon_observability_bootstrap
+daemon_observability_init
+daemon_observability_teardown
+daemon_observability_tick
+daemon_persist_init_impl
+daemon_persist_ops_install
+daemon_persist_shutdown_impl
 daemon_rpc_call_cancelable
 daemon_rpc_call_stream
 daemon_sanitize_tool_params
@@ -1090,6 +1113,7 @@ mig_get_version_file_path
 migrate_v1_0_to_v1_1_agent_fields
 migrate_v1_1_to_v2_0_session_metadata
 mig_restore_data_file
+mk_read_installed_version
 mock_progress_callback
 monitor_service_check_loop
 monitor_service_create
@@ -1207,6 +1231,7 @@ prometheus_exporter_init
 prometheus_exporter_register_required_metrics
 prometheus_exporter_shutdown
 proto_category_to_string
+proto_registry_health_check
 protocol_adapter_create
 protocol_adapter_destroy
 protocol_adapter_http
@@ -1434,6 +1459,7 @@ task_daemon_get_status
 task_desc_compute_crc
 taskflow_cancel_requested
 taskflow_checkpoint_destroy
+taskflow_dag_topo_sort
 taskflow_engine_cancel
 taskflow_engine_create
 taskflow_engine_create_checkpoint
@@ -1564,6 +1590,8 @@ validate_jsonrpc_request
 validate_required_fields
 validate_single_param
 validate_string_input
+vendor_capability_bit
+vendor_dir_has_manifest
 web_search_is_dict_hit
 web_search_results_degraded
 web_search_rewrite_query

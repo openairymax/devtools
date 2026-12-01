@@ -925,7 +925,14 @@
 # 两笔均为 CI 判红/链接判红修复的非结构开销；差额并入 0.1.22 拆载义务。
 # RATCHET-JUSTIFY: 52f370ee +1 core taskflow 日志声明补齐（CI C4013 修复）
 # RATCHET-JUSTIFY: dd9aa78 +4 cupolas keyring 导出转发封装（链接修复）
-core=76418
+# 2026-12-01 r83：core 76418 → 76421（+3）。
+#   core +3：atoms 0bafb879 两处 CI 判红修复——oom_degrade.c 补
+#     platform_sync.h 声明头（airy_mtx_lock/unlock 隐式声明，
+#     gcc -Werror=implicit 判红四腿）+1；roadmap_sched.c 裸包含
+#     <strings.h> 加 _WIN32/_WIN64 守卫（MSVC C1083）+2。
+# 均为 CI 判红修复的非结构开销；差额并入 0.1.22 拆载义务。
+# RATCHET-JUSTIFY: 0bafb879 +3 core atoms CI 判红修复（声明头+POSIX 守卫）
+core=76421
 facade=84722
 cupolas=18877
 target=79999
