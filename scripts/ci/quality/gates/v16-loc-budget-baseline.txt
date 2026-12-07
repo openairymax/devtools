@@ -993,7 +993,21 @@
 # 0.1.21 收口：A2 子进程句柄复核、O-35/O-36 服务端配额、vault v4 AAD、
 # 运行时完整性自检与 UTF-8/append 去重均为缺陷修复，非功能扩张；
 # core+316 facade+596 cupolas+190，重复实现已收敛，差额并入 0.1.22 拆载义务。
-core=76827
-facade=85357
-cupolas=19171
+# 2026-12-07 r107 二次复审缺陷批登记：core 76827 → 77053（+226），
+# facade 85357 → 85668（+311），cupolas 19171 → 19183（+12）。
+# 三账增量全部是 §45.23 P0/P1 缺陷修复的直落代码，非功能扩张：
+#   core：atoms +28（binder 回复容量与 inflight/close 竞态）、commons +3
+#     （子进程等待分片轮询、占位符长度、cache 容量入锁）、gateway +73
+#     （单调限流与余量、XFF 受控代理、WS 墙钟、SSE 分片）、heapstore +122
+#     （事务失败可恢复、备份原子化、批次回滚、dry_run 只统计）；
+#   facade：daemons +256（fork 前环境准备、chunk 读满、帧长与 shm 头校验、
+#     notify 精确长度与转义、mem 长度钳位、sched 单调与退避上限、sandbox
+#     rlimit 接线、shell 超时/信号/截断分账）、protocols +55（MCP 转义与
+#     动态装箱、SSE 空行语义）；
+#   cupolas：+12（工作台调用移出全局锁、结果清零、vault 锁定拒绝、授权验签
+#     与执行能力门）。
+# 增长即增长，不称"减重"；差额逐条可查，核心账仍低于 target=79999。
+core=77053
+facade=85668
+cupolas=19183
 target=79999
