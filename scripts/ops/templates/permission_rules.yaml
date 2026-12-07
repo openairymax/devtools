@@ -1,6 +1,10 @@
 # =============================================================================
 # AgentRT 工具级权限规则（Tool-level permission rules）
-# 版本: v1.5.0
+# 版本: v1.5.1
+#
+# v1.5.1：补 (system, command_execution, workbench) 能力门授权（2026-12-07）。
+# cupolas_execute_command 新增 fail-closed 校验后，缺少本行会导致
+# cupolas.execute_command 一律 -39 拒绝；外部 agent 仍不受此条放行。
 #
 # v1.5.0：coding_v1 / external 补 tool_create（2026-11-03）。0.1.20 会话内
 # 自制工具：模型用 shell 脚本沉淀可复用工具，工具本体写数据目录 scripts/
@@ -11,9 +15,10 @@
 # 未在此文件中显式 allow 的 (agent, tool) 一律拒绝（0x5002 Permission denied）。
 #
 # 部署位置: $AIRY_CONFIG_DIR/cupolas/permission_rules.yaml
-# Schema:   rules: [{agent, tool, effect}]
+# Schema:   rules: [{agent, tool, effect}] 或 [{agent, action, resource, effect}]
 #   - agent  : 智能体标识（见 ecosystem/agents/*/contract.json 的 agent_id）
 #   - tool   : 工具名（与 tool_d 注册的工具名一致，如 fs_read / shell_run）
+#   - action/resource : 能力门三元组（cupolas 许可引擎，如 command_execution/workbench）
 #   - effect : "allow" 或 "deny"（deny 规则优先于同一 (agent, tool) 的 allow）
 #
 # v1.4.0：coding_v1 补齐 maths_eval/maths_stats/maths_plot，external 补
@@ -502,6 +507,17 @@ rules:
   # 不满足即拒绝，因此与普通 shell_run 不等价。
   - agent: "external"
     tool: "priv_exec"
+    effect: "allow"
+
+  # ─── 命令执行能力门（cupolas_execute_command）────────────────────
+  # cupolas_execute_command 在守卫链之前强制校验
+  # (system, command_execution, workbench)；未显式 allow 即 fail-closed。
+  # 该入口是守护自身的受控执行面（另受守卫/沙箱约束），默认放行 system
+  # 主体；外部 agent 不在此条授权范围内。以 action/resource 三元组表达，
+  # 与工具级 ACL 行互不干扰（ACL 装载器跳过无 tool 键的行）。
+  - agent: "system"
+    action: "command_execution"
+    resource: "workbench"
     effect: "allow"
 
   # ─── 明确拒绝示例（默认已 fail-closed，无需枚举）────────────────
