@@ -1021,7 +1021,10 @@
 # 的收口，新增用例在 tests/，不属本账口径。
 # RATCHET-JUSTIFY: 0.1.21 缺陷收口（IPv6 前缀定尺 / vault 主密钥验签 /
 #   entitlement 信任锚认证），facade+1 cupolas+104，无新增功能面。
+# 2026-12-07 r110 MCP 结果信封收口落账：facade 85673 → 85672（−1），core /
+# cupolas 不变。组成：daemons f21e08e3 在 tools/call 失败分支统一走 result
+# 信封并单次赋值，原先分散的响应构造/清空合并（有效行 −1）。只降不升。
 core=77053
-facade=85673
+facade=85672
 cupolas=19287
 target=79999
