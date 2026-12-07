@@ -1012,7 +1012,16 @@
 # 单一入口（+7，Linux 与其余平台共用，非 Linux 的 STRICT/require 由放行改为
 # 失败关闭）；builtin 预导联收窄（−3，缓冲头不再拖 limits 预导联，截断标记声明
 # 归入结果头）。批次内新增用例计入 tests/，不在本账口径内。
+# 2026-12-07 r109 缺陷收口登记：facade 85672 → 85673（+1），cupolas
+# 19183 → 19287（+104），core 不变。
+# 组成：facade 侧 daemons cec84e9c 把全零 IPv6 前缀按实际比较长度定尺
+# （+2 物理、+1 有效行；原固定按 16 字节比较，非全零前缀被误判相等而
+# 放行）；cupolas 侧 c4824d2 在 vault 解锁时验签主密钥（+56）、cbd9e8a
+# 改从信任锚边车认证 entitlement（+84），两者均为 §45.23 认证绕过缺陷
+# 的收口，新增用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: 0.1.21 缺陷收口（IPv6 前缀定尺 / vault 主密钥验签 /
+#   entitlement 信任锚认证），facade+1 cupolas+104，无新增功能面。
 core=77053
-facade=85672
-cupolas=19183
+facade=85673
+cupolas=19287
 target=79999
