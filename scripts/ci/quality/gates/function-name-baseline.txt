@@ -55,10 +55,13 @@ a2a_v03_unsubscribe_notifications
 a2a_v03_validate_session
 a2a_v03_verify_signature
 add_alloc_info_unlocked
+agent_bin_path_admissible
+agent_file_within_root
 agent_invoke_timeout_s
 agent_perf_accumulate
 agent_read_line_timeout
 agent_read_line_timeout_ex
+agent_role_admissible
 agent_run_cancel_by_session
 agent_run_gen_session_id
 agent_run_is_cancelled
@@ -576,6 +579,7 @@ create_socket_channel
 create_taskflow_engine
 current_line_has_dash
 daemon_audit_log_event
+daemon_boot_alert_defaults
 daemon_bootstrap_sd_get_helper
 daemon_bootstrap_sd_is_running
 daemon_bootstrap_sd_start
@@ -635,6 +639,7 @@ extract_phase_content
 extract_request_fields
 extract_score_for_field
 extract_score_from_json
+fake_summarize_capture
 find_service_internal
 frame_parser_take_frame
 free_edge_index_entry
@@ -1161,6 +1166,9 @@ on_roadmap_replan_method
 on_roadmap_status_method
 oom_calc_five_level_watermark
 oom_calc_pressure_level
+oom_cfg_parse_threshold
+oom_config_parse_file
+oom_config_thresholds_valid
 oom_fire_pressure_callbacks
 orchestrator_active_count
 orchestrator_cancel_all
@@ -1231,7 +1239,6 @@ prometheus_exporter_init
 prometheus_exporter_register_required_metrics
 prometheus_exporter_shutdown
 proto_category_to_string
-proto_registry_health_check
 protocol_adapter_create
 protocol_adapter_destroy
 protocol_adapter_http
@@ -1271,6 +1278,7 @@ proto_registry_export_json
 proto_registry_find_by_capability
 proto_registry_find_by_type
 proto_registry_get_statistics
+proto_registry_health_check
 proto_registry_heartbeat
 proto_registry_list_active
 proto_registry_list_all
@@ -1548,10 +1556,8 @@ tool_approval_set_safety_guard_bridge
 tool_builtin_is_builtin
 tool_executor_create_ex
 tool_executor_destroy
-tool_executor_run_async
 tool_hall_emit_result
 tool_registry_destroy
-tool_registry_list_json
 tool_result_from_json
 tool_service_get_stats
 tool_service_register
@@ -1568,6 +1574,7 @@ tool_svc_adapter_register
 tool_validator_create
 tool_validator_destroy
 tool_validator_validate
+trace_json_put_string
 transfer_has_negation
 transform_context_create
 transform_context_destroy

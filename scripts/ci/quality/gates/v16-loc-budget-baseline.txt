@@ -990,7 +990,10 @@
 # 前两项为缺陷修复真增长，非功能扩张；差额并入 0.1.22 拆载义务。
 # RATCHET-JUSTIFY: r99 缺陷收口（O-64 显式失败 / a2a 去伪造 / O-75 策略复核），
 #   facade+6 cupolas+13 core−2，无新增功能面。
-core=76511
-facade=84761
-cupolas=18981
+# 0.1.21 收口：A2 子进程句柄复核、O-35/O-36 服务端配额、vault v4 AAD、
+# 运行时完整性自检与 UTF-8/append 去重均为缺陷修复，非功能扩张；
+# core+316 facade+596 cupolas+190，重复实现已收敛，差额并入 0.1.22 拆载义务。
+core=76827
+facade=85357
+cupolas=19171
 target=79999
