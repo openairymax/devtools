@@ -1,6 +1,12 @@
 # =============================================================================
 # AgentRT 工具级权限规则（Tool-level permission rules）
-# 版本: v1.5.1
+# 版本: v1.5.2
+#
+# v1.5.2：external 收回写/执行类工具默认授权（2026-12-07，P0-6）。
+# v1.3.0 曾为修复 /mcp tools/call 全量 fail-closed 而给 external 授权
+# 全部工具，其中 fs_write/fs_edit/shell_run 等与 gw_acl.c 默认拒绝的
+# 安全基线冲突：本文件经 PDP 生效，显式 allow 会旁路默认拒绝。现仅保留
+# 只读与纯计算工具，写盘/执行类默认拒绝，需要时由部署方显式追加。
 #
 # v1.5.1：补 (system, command_execution, workbench) 能力门授权（2026-12-07）。
 # cupolas_execute_command 新增 fail-closed 校验后，缺少本行会导致
@@ -446,22 +452,17 @@ rules:
     tool: "cap:cupolas.admin"
     effect: "allow"
 
-  # ── external 工具级授权（v1.3.0）────────────────────────────────
-  # /mcp tools/call 以 "external" 主体过 PEP，与 CLI 聊天（coding_v1）
-  # 不同主体；下列工具与 gateway_d gw_acl_register_defaults() 本地默认
-  # ACL 对齐，并覆盖 /mcp tools/list 暴露的全部工具。缺少任一条即
-  # fail-closed 返回 -32603（工具齐列但不可调用）。
+  # ── external 工具级授权（v1.5.2）────────────────────────────────
+  # /mcp tools/call 以 "external" 主体过 PEP（PDP 权威），与 CLI 聊天
+  # （coding_v1）不同主体。P0-6 要求 external 写/执行类工具默认拒绝：
+  # gw_acl.c 的本地默认 ACL 已 deny fs_write/fs_edit/shell_run，但本
+  # 文件经 PDP 生效，若在此显式 allow 即旁路默认拒绝。因此这里只放行
+  # 只读与纯计算工具；写盘/执行类（fs_write/fs_edit/fs_delete/
+  # shell_run/git_exec/git_apply/tool_create/priv_exec）默认 fail-closed。
+  # 需要时由部署方按最小权限显式追加规则（或 PDP 策略），并同步
+  # AIRY_GATEWAY_ACL_ALLOW_WRITE/_EDIT/_SHELL（PDP 不可达时的本地回退）。
   - agent: "external"
     tool: "fs_read"
-    effect: "allow"
-  - agent: "external"
-    tool: "fs_write"
-    effect: "allow"
-  - agent: "external"
-    tool: "fs_edit"
-    effect: "allow"
-  - agent: "external"
-    tool: "fs_delete"
     effect: "allow"
   - agent: "external"
     tool: "fs_list"
@@ -473,16 +474,7 @@ rules:
     tool: "fs_grep"
     effect: "allow"
   - agent: "external"
-    tool: "shell_run"
-    effect: "allow"
-  - agent: "external"
     tool: "git_diff"
-    effect: "allow"
-  - agent: "external"
-    tool: "git_exec"
-    effect: "allow"
-  - agent: "external"
-    tool: "git_apply"
     effect: "allow"
   - agent: "external"
     tool: "web_search"
@@ -498,15 +490,6 @@ rules:
     effect: "allow"
   - agent: "external"
     tool: "maths_plot"
-    effect: "allow"
-  - agent: "external"
-    tool: "tool_create"
-    effect: "allow"
-  # 特权通道：本条仅放行到工具入口，真正执行仍须同时满足「root + 命令白
-  # 名单 + 审批通过 + 本 ACL」四重条件（tool_d priv_exec 内部判定），任一
-  # 不满足即拒绝，因此与普通 shell_run 不等价。
-  - agent: "external"
-    tool: "priv_exec"
     effect: "allow"
 
   # ─── 命令执行能力门（cupolas_execute_command）────────────────────
