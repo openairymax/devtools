@@ -1007,12 +1007,12 @@
 #   cupolas：+12（工作台调用移出全局锁、结果清零、vault 锁定拒绝、授权验签
 #     与执行能力门）。
 # 增长即增长，不称"减重"；差额逐条可查，核心账仍低于 target=79999。
-# 2026-12-07 r108 测试批登记：facade 85668 → 85675（+7），core/cupolas 不变。
-# 增量全部落在 tool_d/src/sandbox/os_sandbox.c：把 Landlock 前置判据收敛为
-# osb_precheck() 单一入口（Linux 与其余平台共用，非 Linux 的 STRICT/require
-# 由放行改为失败关闭）。这是同一判据的双端去重与语义修正，非功能扩张；
-# 批次内新增用例计入 tests/，不在本账口径内。
+# 2026-12-07 r108 测试批登记：facade 85668 → 85672（净 +4），core/cupolas 不变。
+# 组成：tool_d/src/sandbox/os_sandbox.c 把 Landlock 前置判据收敛为 osb_precheck()
+# 单一入口（+7，Linux 与其余平台共用，非 Linux 的 STRICT/require 由放行改为
+# 失败关闭）；builtin 预导联收窄（−3，缓冲头不再拖 limits 预导联，截断标记声明
+# 归入结果头）。批次内新增用例计入 tests/，不在本账口径内。
 core=77053
-facade=85675
+facade=85672
 cupolas=19183
 target=79999
