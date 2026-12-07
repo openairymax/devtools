@@ -275,6 +275,12 @@ export AIRY_CACHE_DIR="$AIRY_HOME/data/agentrt/cache"
 export AIRY_TMP_DIR="$AIRY_HOME/data/agentrt/tmp"
 export AIRY_WORKSPACE_DIR="$AIRY_HOME/data/agentrt/workspaces"
 
+# 工具沙箱根（0.1.21 P0-6 配套）：默认取用户主目录，与 systemd user
+# unit 的默认工作目录一致。此前依赖进程 cwd——从构建目录手工启动时沙箱
+# 根变成构建树，fs_* 无法访问 $AIRY_HOME/workspace（285H 实机实证）。
+# 上层显式设置（如 CLI 按项目目录启动）仍优先生效。
+export AIRY_TOOL_SANDBOX_WORKSPACE="${AIRY_TOOL_SANDBOX_WORKSPACE:-$HOME}"
+
 # ── 运行库路径策略（0.1.21 收敛：自包含改由 RPATH 承担）──────────────────
 # 历史做法是把 $AIRY_HOME/lib 前置进全局 LD_LIBRARY_PATH。该变量对 daemon
 # 并非必需——发行包内二进制均带 RPATH=$ORIGIN/../lib（readelf 实测），且
