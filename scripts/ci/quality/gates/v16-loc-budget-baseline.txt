@@ -1024,7 +1024,14 @@
 # 2026-12-07 r110 MCP 结果信封收口落账：facade 85673 → 85672（−1），core /
 # cupolas 不变。组成：daemons f21e08e3 在 tools/call 失败分支统一走 result
 # 信封并单次赋值，原先分散的响应构造/清空合并（有效行 −1）。只降不升。
+# 2026-12-08 r111 cupolas 落账：cupolas 19287 → 19303（+16），core / facade
+# 不变。组成：cupolas acb7e80 在显式 policy.activate 时先沿回滚路径关闭
+# 在途 canary/shadow 会话，再提交新策略（旧实现 canary 门在首个 activate
+# 约 30s 后置位并永久返回 -1，此后每次 activate 都失败——285H 23:35 日志
+# 实证）。§45.23 缺陷收口，非功能扩张；新增用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: 0.1.21 缺陷收口（显式激活抢占 canary 会话），cupolas+16，
+#   无新增功能面。
 core=77053
 facade=85672
-cupolas=19287
+cupolas=19303
 target=79999
