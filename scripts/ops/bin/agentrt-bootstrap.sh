@@ -653,9 +653,40 @@ check_daemon_health_tcp() {
     return $?
 }
 
+# 进程归属校验：进程表里必须存在本部署目录（AGENTRT_BINDIR）拉起的同名
+# daemon。仅端口/socket 可达不足以证明归属——其他 AIRY_HOME 的同名实例
+# 占用同一端口时，本实例 bind 失败退出，探针仍会打到别家端口并误判
+# ONLINE（2026-12-07 285H 实证：旧 p021-home 集群占用 8080，新集群
+# gateway_d 缺失，bootstrap 仍报 All daemons ONLINE）。
+# pgrep 缺失的受限环境放弃归属校验，保持原有可达性语义。
+daemon_owned_alive() {
+    local name="$1"
+    local bin_name="${DAEMON_BIN_NAME[$name]:-$name}"
+    command -v pgrep >/dev/null 2>&1 || return 0
+    pgrep -f "${AGENTRT_BINDIR}/${bin_name}" >/dev/null 2>&1
+}
+
+# 端口监听者 PID（ss 不可用或无权限时输出空串）
+port_listener_pid() {
+    local port="$1"
+    ss -tlnp 2>/dev/null | grep ":${port}[[:space:]]" \
+        | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2 || true
+}
+
+# PID 是否属于本部署目录（/proc/<pid>/exe 解析后指向 AGENTRT_BINDIR）
+pid_belongs_to_deploy() {
+    local pid="$1"
+    [[ -n "$pid" ]] || return 1
+    local exe
+    exe="$(readlink -f "/proc/${pid}/exe" 2>/dev/null || true)"
+    [[ -n "$exe" && "$exe" == "${AGENTRT_BINDIR}/"* ]]
+}
+
 check_daemon_health() {
     local name="$1"
 
+    # 归属优先：端口可达但进程不是本部署实例，只能算别家 daemon 健康。
+    daemon_owned_alive "$name" || return 1
     # socket 可达为权威判据（daemon bind 成功的直接证据）。
     # 不再以 kill -0 记录 PID 为前置失败条件——setsid fork 时 $!
     # 记录的中间 PID 会立即失效，曾导致健康检查误判 FAILED（根因）。
@@ -1035,27 +1066,27 @@ start_daemon() {
         local tcp_port="${DAEMON_PORT[$name]:-0}"
         if [[ "$tcp_port" -gt 0 ]]; then
             if check_daemon_health_tcp "$name"; then
+                # 归属校验：端口可达且本部署进程在跑才是真已运行；
+                # 别家实例占端口时不得跳过（否则本 daemon 永久缺失）。
+                if daemon_owned_alive "$name"; then
+                    log_warn "$name already running (port $tcp_port), skipping"
+                    return 0
+                fi
                 # 端口被监听但 pidfile 无效（stale：旧实例正在退出/残留半死
                 # 进程）时不可直接跳过——否则旧实例退出后该 daemon 永久缺失
                 # （历史竞态：gateway_d 被跳过 → 2027 无监听 → 对话全断）。
-                local _pid_ok
-                _pid_ok="$(get_daemon_pid "$name")"
-                if [[ -n "$_pid_ok" ]]; then
-                    log_warn "$name already running (port $tcp_port, pid=$_pid_ok), skipping"
-                    return 0
-                fi
-                log_warn "$name: port $tcp_port occupied but no valid pidfile (stale instance), reaping..."
+                # 只回收本部署目录的残留进程；别家实例一律不 kill。
                 local stale_pid
-                # || true：ss 缺失（127）或竞态下端口已无监听（grep 空匹配）
-                # 时管道非零，set -e 会误杀 bootstrap；空值走正常重启路径。
-                stale_pid="$(ss -tlnp 2>/dev/null | grep ":${tcp_port}[[:space:]]" \
-                    | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2 || true)"
-                if [[ -n "$stale_pid" ]] && kill -0 "$stale_pid" 2>/dev/null; then
+                stale_pid="$(port_listener_pid "$tcp_port")"
+                if pid_belongs_to_deploy "$stale_pid"; then
+                    log_warn "$name: stale same-deployment instance pid=$stale_pid, reaping..."
                     kill "$stale_pid" 2>/dev/null || true
                     local _w=0
                     while check_daemon_health_tcp "$name" && [[ $_w -lt 10 ]]; do
                         sleep 1; _w=$((_w + 1))
                     done
+                else
+                    log_warn "$name: port $tcp_port occupied by foreign pid=${stale_pid:-?}, not reaping"
                 fi
                 rm -f "${AGENTRT_RUNTIME_DIR}/${name%_d}.pid"
             fi
