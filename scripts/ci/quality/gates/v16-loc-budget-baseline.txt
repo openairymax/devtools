@@ -1053,7 +1053,7 @@
 # s_flush_lock 串行化净 +51 有效行，属并发正确性修复而非新增功能面；
 # 全局 SLOC 仍低于 80000，core 对 target=79999 的差额按 §7.5 收敛表配减。
 # RATCHET-JUSTIFY: 2508697 +51 heapstore trace flush 锁外落盘
-core=77166
-facade=85682
-cupolas=19322
+core=75489
+facade=78769
+cupolas=18996
 target=79999
