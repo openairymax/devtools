@@ -105,6 +105,38 @@ gitee_api() {
     return $rc
 }
 
+# Gitee tag 前置探测（三态）：0 存在 / 1 列表有效但缺该 tag / 2 不可达。
+# curl 超时或返回非列表时，旧实现把空响应交给 json.load，异常与「缺 tag」
+# 落同一分支——0.1.21 镜像重跑实证：探测 20s 超时被误报为 tag 未同步。
+# 网络失败按退避重试，仍不可达则单独标记，绝不据此判定 tag 缺失。
+gitee_tag_state() {
+    local i body rc prc
+    for i in 1 2 3; do
+        rc=0
+        body="$(gitee_api -G "https://gitee.com/api/v5/repos/${GITEE_REPO}/tags" \
+            --data-urlencode "access_token=${GITEE_TOKEN}" \
+            --data-urlencode "per_page=100" 2>/dev/null)" || rc=$?
+        if [ "$rc" -eq 0 ]; then
+            if python3 -c 'import json,sys
+try:
+    d=json.loads(sys.argv[1])
+except Exception:
+    sys.exit(2)
+if not isinstance(d,list):
+    sys.exit(2)
+sys.exit(0 if any(isinstance(t,dict) and t.get("name")==sys.argv[2] for t in d) else 1)' \
+                "$body" "$VERSION"; then
+                return 0
+            else
+                prc=$?
+                [ "$prc" -eq 1 ] && return 1
+            fi
+        fi
+        sleep $((i * 5))
+    done
+    return 2
+}
+
 # 取回 Gitee 附件原始字节（内容级校验用）。Gitee attach_files 无摘要端点，
 # 只能按 release 下载路径取样比对。
 gitee_asset_bytes() {
@@ -484,12 +516,15 @@ if [ "${GITEE_TOKEN:-}" ] && [ "${SKIP_GITEE:-0}" != "1" ] && [ "$DRY_RUN" != "1
     # 端点用列表 GET /tags（Gitee v5 无单 tag 详情端点 /tags/{tag}——即使
     # tag 存在也回 HTML 404 页而非 JSON，rc9 双向实证；/repository/tags 同
     # 样不存在恒 404）。per_page=100 单页覆盖；tag 名精确匹配防前缀误配。
-    if ! gitee_api -G "https://gitee.com/api/v5/repos/${GITEE_REPO}/tags" \
-            --data-urlencode "access_token=${GITEE_TOKEN}" \
-            --data-urlencode "per_page=100" \
-            | python3 -c 'import json,sys;d=json.load(sys.stdin);sys.exit(0 if isinstance(d,list) and any(t.get("name")==sys.argv[1] for t in d if isinstance(t,dict)) else 1)' "$VERSION"; then
+    # 探测三态见 gitee_tag_state：不可达不得判成缺失。
+    _tag_rc=0
+    gitee_tag_state || _tag_rc=$?
+    if [ "$_tag_rc" -eq 1 ]; then
         log_fail "Gitee 缺 tag ${VERSION}（先由 sync-mirror 同步，再镜像）"
         echo "gitee:tag-missing" >> "$TMP/failed.txt"
+    elif [ "$_tag_rc" -ne 0 ]; then
+        log_fail "Gitee tag 探测不可达（网络/限流），未判定缺失"
+        echo "gitee:tag-unreachable" >> "$TMP/failed.txt"
     else
         gitee_rel="$(gitee_api -G "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/tags/${VERSION}" \
             --data-urlencode "access_token=${GITEE_TOKEN}" || true)"
