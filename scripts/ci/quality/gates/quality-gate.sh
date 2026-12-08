@@ -149,7 +149,7 @@ gate_compile() {
     # 布局下 ".." 按物理目标解析，三个候选全部落空（cupolas 静默不装配，
     # 进而 safety_guard.h 不可解析）。此处一次性把布局事实解析成显式 -D
     # 锚点，不在 workflow 内复制环境变量形成双副本。
-    # 锚点集合＝产品件全集（cupolas/lang_gateway/cognition/gateway_biz/canary）；
+    # 锚点集合＝产品件全集（cupolas/language-policy/cognition/gateway-dispatch/canary）；
     # 漏挂即产品件在该门禁中零编译（canary 曾因缺席而在 CI 全程未编译，
     # configure 仅留 WARN，违背「边开发边测试」），故此处按清单全量锚定。
     local _prod_root=""
@@ -164,9 +164,9 @@ gate_compile() {
     if [ -n "${_prod_root}" ]; then
         for _anchor in \
             "CUPOLAS_SRC_DIR:cupolas" \
-            "LANG_GW_SRC_DIR:lang_gateway" \
+            "LANGUAGE_POLICY_SRC_DIR:language-policy" \
             "COG_SRC_DIR:cognition" \
-            "GATEWAY_BIZ_SRC_DIR:gateway_biz" \
+            "GATEWAY_DISPATCH_SRC_DIR:gateway-dispatch" \
             "CANARY_SRC_DIR:canary"; do
             local _var="${_anchor%%:*}"
             local _dir="${_anchor#*:}"

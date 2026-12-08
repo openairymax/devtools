@@ -16,7 +16,7 @@
 #      项目库（前缀 airy_/libairy_/coreloopthree/cognition/svc_/daemon_）必须
 #      解析到真实 CMake 目标，否则即「未登记项目库」，fail-closed。目标宇宙 =
 #      agentrt 树 ∪ 顶层装配块挂载的外户源根（products/ 下 cupolas /
-#      lang_gateway / cognition），使外户目标（如 airy_cupolas_service）合法
+#      language-policy / cognition），使外户目标（如 airy_cupolas_service）合法
 #      解析（§296 修复：曾仅扫 agentrt，误判外户目标未登记而 fail-closed）。
 #   B. 层界单向（G21，白名单面）：认知引擎只对 think_d 暴露服务面——gateway 系
 #      目标禁链 coreloopthree/cognition；内核机制只被 daemon 服务面访问——
@@ -141,15 +141,15 @@ fi
 
 # A4 目标宇宙 = agentrt 树 ∪ 顶层装配块挂载的外户源根。0.1.19 方案 §1.3
 # 将 cupolas 等产品壳迁出核心树至 products/；agentrt/CMakeLists.txt 顶层
-# 装配块以三态探测 add_subdirectory 挂载 cupolas / lang_gateway / cognition
+# 装配块以三态探测 add_subdirectory 挂载 cupolas / language-policy / cognition
 # （§255 起 cupolas_d 亦于顶层挂载），其 CMake 目标（airy_cupolas_service /
-# cupolas_d 等）合法出现在白名单值侧。gateway_biz 为 0.1.19 刀H 迁出的
-# 业务面产品件（daemons 侧嵌入式装配），其目标 airy_gateway_biz 同属外户。
+# cupolas_d 等）合法出现在白名单值侧。gateway-dispatch 为 0.1.19 刀H 迁出的
+# 业务面产品件（daemons 侧嵌入式装配），其目标 airy_gateway_dispatch 同属外户。
 # canary 为 0.1.20 金丝雀治理面外户件，cupolas_d 以 PRIVATE 直链 airy_canary。
 #
 # 源根缺席（standalone 平铺布局）即跳过，等价该外户未挂载。
 CMAKE_SCAN_ROOTS=("$AGENTRT")
-for _ext in cupolas lang_gateway cognition gateway_biz canary; do
+for _ext in cupolas language-policy cognition gateway-dispatch canary; do
     _ext_dir="$PROJECT_ROOT/agent-workload/products/$_ext"
     if [ -d "$_ext_dir" ]; then
         CMAKE_SCAN_ROOTS+=("$_ext_dir")

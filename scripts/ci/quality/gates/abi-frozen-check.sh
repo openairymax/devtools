@@ -51,7 +51,7 @@ done)
 PUBLIC_ALLOWLIST=(
     airy_hook.h hook_service.h hook_registry.h hook_builtin_handlers.h
     hook_executor.h hook_interceptor.h hook_timeout.h
-    cognition.h orchestrator.h llm_svc_adapter.h lang_gateway.h airy_orch_ops.h
+    cognition.h orchestrator.h llm_svc_adapter.h airy_language_policy_ops.h airy_orch_ops.h
     loop.h roadmap_sched.h gccp.h execution_review.h multi_agent_collaboration.h
     airy_artifact_validator.h memory.h agent_registry.h
     # 机制本体公共面（0.1.9 M3 实证外部消费）：

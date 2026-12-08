@@ -394,7 +394,7 @@ check_product_layout() {
 
     # 键=产品名，值=相对 agentrt 的宿主测试目录（测试不在产品树内的显式归属）
     declare -A HOST_TEST_HOME=(
-        ["gateway_biz"]="daemons/gateway_d/tests"
+        ["gateway-dispatch"]="daemons/gateway_d/tests"
     )
 
     local -a required_files=(CMakeLists.txt LICENSE README.md README_zh.md)
