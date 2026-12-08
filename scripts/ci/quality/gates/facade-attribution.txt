@@ -29,7 +29,7 @@ airy_safety_ops_t|policy
 airy_persist_ops_t|platform
 airy_checkpoint_ops_t|platform
 airy_heapstore_ops_t|platform
-airy_lang_gw_ops_t|platform
+airy_language_policy_ops_t|platform
 airy_intent_ops_t|user
 cog_review_ops_t|evolution
 gateway_ops_t|platform
