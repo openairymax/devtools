@@ -1053,7 +1053,13 @@
 # s_flush_lock 串行化净 +51 有效行，属并发正确性修复而非新增功能面；
 # 全局 SLOC 仍低于 80000，core 对 target=79999 的差额按 §7.5 收敛表配减。
 # RATCHET-JUSTIFY: 2508697 +51 heapstore trace flush 锁外落盘
+# 2026-12-08 r114：facade 78769 → 78818（+49），core 与 cupolas 不动。
+# 构成是两项缺陷收口：daemons fa50de2e 让流式错误帧随带 ErrorModel
+# 类别与原始码（产生层语义不再被 -32603 抹平，传输类故障恢复可重试）；
+# protocols 5eccbd8/4ed7bde 修正 A2A 响应数组所有权与空响应边界。两者
+# 均无新增功能面，新增用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: fa50de2e +49 ErrorModel 流式错误帧与 A2A 归属修复
 core=75489
-facade=78769
+facade=78818
 cupolas=18996
 target=79999
