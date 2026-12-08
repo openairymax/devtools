@@ -46,7 +46,7 @@
 #   基线」无法成为绕过退路。
 #
 # 退出码: 0=通过 1=硬违例或超基线(fail-closed) 2=高于水位(告警) 3=环境错误
-#         4=判据输入缺失而跳过（link-whitelist.txt 为本地策略输入，不随仓分发）
+#         判据输入（link-whitelist.txt）随 agentrt 仓分发，缺失即按 3 阻断。
 # 用法: layer-check.sh [--update-baseline]
 
 set -euo pipefail
