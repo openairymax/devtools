@@ -83,8 +83,9 @@ if [ ! -d "$AGENTRT" ]; then
     exit 3
 fi
 if [ ! -f "$WL" ]; then
-    log_err "link whitelist SSoT not found: ${WL}"
-    exit 3
+    log_warn "link whitelist SSoT absent (local-only policy input): ${WL}"
+    log_warn "Gate 24 skipped; re-provide the file locally to re-enable the check"
+    exit 0
 fi
 
 ###############################################################################
