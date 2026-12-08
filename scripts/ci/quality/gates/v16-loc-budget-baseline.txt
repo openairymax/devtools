@@ -1045,7 +1045,15 @@
 # RATCHET-JUSTIFY: 0.1.21 缺陷收口（Windows argv 转义 / stdio 超长行 /
 #   notify 投递计数 / MCP SSE 分片 / vault 权限与密钥定尺），
 #   core+62 facade+10 cupolas+19，无新增功能面。
-core=77115
+# 2026-12-08 r113：core 77115 → 77166（+51），facade 与 cupolas 不动。
+# 构成是 heapstore 2508697 的 trace 落盘去锁化（§45.24 缺陷 1）：
+# heapstore_trace_flush 原先持 s_trace_lock 完成 fopen/逐条 fputs/fclose，
+# 慢盘上把 span 写入全部串行拖住。改为锁内组包、锁外落盘，落盘成功后再
+# 回收已写前缀；失败不清缓冲，避免静默丢 span。新增组包件与 flush 与
+# s_flush_lock 串行化净 +51 有效行，属并发正确性修复而非新增功能面；
+# 全局 SLOC 仍低于 80000，core 对 target=79999 的差额按 §7.5 收敛表配减。
+# RATCHET-JUSTIFY: 2508697 +51 heapstore trace flush 锁外落盘
+core=77166
 facade=85682
 cupolas=19322
 target=79999
