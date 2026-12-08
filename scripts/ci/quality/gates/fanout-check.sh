@@ -69,9 +69,8 @@ if [ ! -d "$DAEMONS" ]; then
     exit 3
 fi
 if [ ! -f "$WL" ]; then
-    log_warn "link whitelist SSoT absent (local-only policy input): ${WL}"
-    log_warn "Gate 25 skipped; re-provide the file locally to re-enable the check"
-    exit 4
+    log_err "link whitelist SSoT absent: ${WL} (judgement input, fail-closed)"
+    exit 3
 fi
 
 ###############################################################################

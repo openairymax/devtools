@@ -22,7 +22,7 @@
 # 特性：免构建、确定性、跨平台（不依赖 nm / 编译器），可在 Windows/Linux/macOS
 #   源码树直接双跑。
 # 用法: symbol-conservation-check.sh [--update-baseline]
-# 退出码: 0 = 通过；1 = 公开面变更（丢失或未记账的新增）；2 = 环境错误
+# 退出码: 0 = 通过；1 = 公开面变更（丢失或未记账的新增）；3 = 判据输入缺失
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -65,7 +65,7 @@ count_lines() {
 
 if [ ! -d "$AGENTRT" ]; then
     log_err "agentrt source tree not found: ${AGENTRT}"
-    exit 2
+    exit 3
 fi
 
 CUR_FILE="$(mktemp)"
@@ -100,8 +100,8 @@ if [ "$UPDATE_BASELINE" -eq 1 ]; then
 fi
 
 if [ ! -f "$BASELINE" ]; then
-    log_err "baseline not found: ${BASELINE} (seed with: $0 --update-baseline)"
-    exit 2
+    log_err "baseline not found: ${BASELINE} (judgement input, fail-closed)"
+    exit 3
 fi
 
 base_count="$(grep -c . "$BASELINE" || true)"
