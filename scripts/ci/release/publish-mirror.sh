@@ -105,6 +105,38 @@ gitee_api() {
     return $rc
 }
 
+# 瞬时传输故障判定：仅这些 curl 退出码值得重试（解析/连接/超时/断流/TLS/
+# 5xx）。4xx 语义错误（如重名 400）重试无益，交由调用方按失败记录。
+gitee_transient() {
+    case "$1" in 5|6|7|18|28|35|52|55|56) return 0 ;; esac
+    return 1
+}
+
+# 退避重试包装：仅在 gitee_transient 命中时重试三次（5s/10s），其余错误
+# 立即返回，避免把语义失败拖成超时。Gitee 对 GitHub runner 出口存在间歇
+# 超时（0.1.21 镜像重跑实证：清单取样与删除各 20s 超时），单次即放弃会把
+# 网络抖动记成附件失败。
+retry_transient() {
+    local try=1 rc
+    while :; do
+        rc=0
+        "$@" || rc=$?
+        [ "$rc" -eq 0 ] && return 0
+        if [ "$try" -ge 3 ] || ! gitee_transient "$rc"; then
+            return "$rc"
+        fi
+        # 告警必须走 stderr：本包装的 stdout 是调用方拿到的数据（JSON/字节），
+        # 混入提示会破坏解析。
+        log_warn "Gitee 瞬时失败（rc=${rc}），第 ${try} 次退避后重试" >&2
+        sleep $((try * 5))
+        try=$((try + 1))
+    done
+}
+
+gitee_call() {
+    retry_transient gitee_api "$@"
+}
+
 # Gitee tag 前置探测（三态）：0 存在 / 1 列表有效但缺该 tag / 2 不可达。
 # curl 超时或返回非列表时，旧实现把空响应交给 json.load，异常与「缺 tag」
 # 落同一分支——0.1.21 镜像重跑实证：探测 20s 超时被误报为 tag 未同步。
@@ -140,7 +172,7 @@ sys.exit(0 if any(isinstance(t,dict) and t.get("name")==sys.argv[2] for t in d) 
 # 取回 Gitee 附件原始字节（内容级校验用）。Gitee attach_files 无摘要端点，
 # 只能按 release 下载路径取样比对。
 gitee_asset_bytes() {
-    curl -fsS --connect-timeout 20 "${CURL_STALL[@]}" \
+    retry_transient curl -fsS --connect-timeout 20 "${CURL_STALL[@]}" \
         "https://gitee.com/${GITEE_REPO}/releases/download/${VERSION}/$1"
 }
 
@@ -622,43 +654,54 @@ print(d.get("id","") if isinstance(d,dict) else "")' <"$TMP/grel.out" 2>/dev/nul
             # 现有附件清单 name/size/id。Gitee v5 默认页长 20，必须显式
             # per_page=100；否则 >20 附件的 release 重跑时只看到前 20 个，
             # 会把其余附件当缺失重复上传（rc10 实证：无参 20 条，per_page=100 28 条）。
-            gitee_api -G "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files" \
+            _list_ok=1
+            gitee_call -G "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files" \
                 --data-urlencode "access_token=${GITEE_TOKEN}" \
                 --data-urlencode "per_page=100" \
                 | python3 -c 'import json,sys
 try:
     for a in json.load(sys.stdin): print(a.get("name",""), a.get("size",""), a.get("id",""))
 except Exception:
-    pass' > "$TMP/gitee-assets.txt" || { : > "$TMP/gitee-assets.txt"; log_warn "Gitee 附件清单获取失败，按全量新传处理"; }
-            for f in "${ASSETS[@]}"; do
-                b="$(basename "$f")"; sz="$(stat -c%s "$f")"
-                existing="$(awk -v n="$b" '$1==n{print $3" "$2; exit}' "$TMP/gitee-assets.txt")"
-                if [ -n "$existing" ]; then
-                    eid="${existing%% *}"; esz="${existing##* }"
-                    # Gitee 无摘要端点：文本侧车取回比对，大件退化到大小比对。
-                    if remote_identical "$f" "$esz" "" gitee_asset_bytes "$b"; then
-                        log_ok "Gitee 内容一致（跳过）: ${b}"; continue
+    pass' > "$TMP/gitee-assets.txt" \
+                || { _list_ok=0; : > "$TMP/gitee-assets.txt"; }
+            # 清单不可达时禁止盲传：空清单会被当成「全部缺失」，对已存在
+            # 附件重名 POST 必得 400，最终把网络故障记成附件失败。此处按
+            # 分片失败登记，下一次幂等重跑只补真实缺件。
+            if [ "$_list_ok" != "1" ]; then
+                log_fail "Gitee 附件清单不可达，本分片跳过上传（禁止盲传）"
+                echo "gitee:list" >> "$TMP/failed.txt"
+            fi
+            if [ "$_list_ok" = "1" ]; then
+                for f in "${ASSETS[@]}"; do
+                    b="$(basename "$f")"; sz="$(stat -c%s "$f")"
+                    existing="$(awk -v n="$b" '$1==n{print $3" "$2; exit}' "$TMP/gitee-assets.txt")"
+                    if [ -n "$existing" ]; then
+                        eid="${existing%% *}"; esz="${existing##* }"
+                        # Gitee 无摘要端点：文本侧车取回比对，大件退化到大小比对。
+                        if remote_identical "$f" "$esz" "" gitee_asset_bytes "$b"; then
+                            log_ok "Gitee 内容一致（跳过）: ${b}"; continue
+                        fi
+                        # 内容不一致：删除旧附件后重传，避免留下陈旧附件。
+                        log_warn "Gitee 附件需刷新，删除旧附件重传: ${b}"
+                        if [ -z "$eid" ] || ! gitee_call -X DELETE \
+                            "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files/${eid}?access_token=${GITEE_TOKEN}" >/dev/null; then
+                            log_warn "Gitee 旧附件删除失败（不阻断），保留原附件: ${b}"; continue
+                        fi
                     fi
-                    # 内容不一致：删除旧附件后重传，避免留下陈旧附件。
-                    log_warn "Gitee 附件需刷新，删除旧附件重传: ${b}"
-                    if [ -z "$eid" ] || ! gitee_api -X DELETE \
-                        "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files/${eid}?access_token=${GITEE_TOKEN}" >/dev/null; then
-                        log_warn "Gitee 旧附件删除失败（不阻断），保留原附件: ${b}"; continue
+                    log_info "Gitee 上传: ${b} (${sz}B)"
+                    if gitee_call -X POST \
+                        -F "access_token=${GITEE_TOKEN}" -F "file=@${f}" \
+                        "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files" >/dev/null; then
+                        log_ok "Gitee 上传完成: ${b}"
+                    else
+                        log_fail "Gitee 上传失败: ${b}"; echo "gitee:${b}" >> "$TMP/failed.txt"
                     fi
-                fi
-                log_info "Gitee 上传: ${b} (${sz}B)"
-                if gitee_api -X POST \
-                    -F "access_token=${GITEE_TOKEN}" -F "file=@${f}" \
-                    "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files" >/dev/null; then
-                    log_ok "Gitee 上传完成: ${b}"
-                else
-                    log_fail "Gitee 上传失败: ${b}"; echo "gitee:${b}" >> "$TMP/failed.txt"
-                fi
-            done
+                done
+            fi
             # 同名附件去重：Gitee 附件列表不返回体积，历史重复上载（并发分片
             # 各传共享小件）会留下同名多份。按 id 单调递增保留最后一份，删除
             # 其余；删除失败只告警——无论如何不动最后一份，不会删空发行页。
-            gitee_api -G "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files" \
+            gitee_call -G "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files" \
                 --data-urlencode "access_token=${GITEE_TOKEN}" \
                 --data-urlencode "per_page=100" \
                 | python3 -c 'import json,sys
@@ -674,7 +717,7 @@ for v in seen.values():
                 || { : > "$TMP/gitee-dupes.txt"; log_warn "Gitee 同名附件盘点失败，跳过去重"; }
             while read -r did; do
                 [ -n "$did" ] || continue
-                if gitee_api -X DELETE \
+                if gitee_call -X DELETE \
                     "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files/${did}?access_token=${GITEE_TOKEN}" >/dev/null; then
                     log_info "Gitee 同名旧附件已删: id=${did}"
                 else
