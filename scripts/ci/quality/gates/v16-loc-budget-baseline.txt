@@ -1031,7 +1031,21 @@
 # 实证）。§45.23 缺陷收口，非功能扩张；新增用例在 tests/，不属本账口径。
 # RATCHET-JUSTIFY: 0.1.21 缺陷收口（显式激活抢占 canary 会话），cupolas+16，
 #   无新增功能面。
-core=77053
-facade=85672
-cupolas=19303
+# 2026-12-08 r112 缺陷收口批次落账：core 77053 → 77115（+62）、facade
+# 85672 → 85682（+10）、cupolas 19303 → 19322（+19）。
+# 组成：core 侧 commons 62da97c3 按 CRT 解析规则转义 Windows argv
+# （win_quote_arg 状态机与 cmdline 构造，仅 Windows 分支参与编译），gateway
+# 6861812 为 stdio 输入增加超长行丢弃态（fgets 分片不得逐段当命令执行）；
+# commons 9b662661 把转义状态机移出 platform_process.c（G24 行数，有效行
+# 净 −2）。facade 侧 daemons 01fc7372 只在投递成功时累加 notify 计数、
+# protocols fed79ec 以循环消费 MCP SSE 的 event/空行分片（原自递归）。
+# cupolas 侧 b995e63 让 vault 导出文件以 0600 创建、f708ba9 在落盘与读取
+# 两个方向拒绝超长 keyring 密钥。全部为 §45.23 安全/正确性缺陷收口，无
+# 新增功能面；新增用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: 0.1.21 缺陷收口（Windows argv 转义 / stdio 超长行 /
+#   notify 投递计数 / MCP SSE 分片 / vault 权限与密钥定尺），
+#   core+62 facade+10 cupolas+19，无新增功能面。
+core=77115
+facade=85682
+cupolas=19322
 target=79999
