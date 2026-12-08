@@ -912,6 +912,9 @@ gate_layer() {
         elif [ "$lb_rc" -eq 3 ]; then
             log_err "layer boundary check: judgement input missing/empty (fail-closed)"
             check_gate "LayerBoundary" 1
+        elif [ "$lb_rc" -eq 4 ]; then
+            log_warn "layer boundary check: skipped (local policy input absent, not judged)"
+            check_gate "LayerBoundary" 2
         else
             check_gate "LayerBoundary" 1
         fi
@@ -947,6 +950,9 @@ gate_fanout() {
         elif [ "$fo_rc" -eq 3 ]; then
             log_err "fan-out check: judgement input missing/empty (fail-closed)"
             check_gate "FanOut" 1
+        elif [ "$fo_rc" -eq 4 ]; then
+            log_warn "fan-out check: skipped (local policy input absent, not judged)"
+            check_gate "FanOut" 2
         else
             check_gate "FanOut" 1
         fi

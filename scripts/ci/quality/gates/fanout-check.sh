@@ -31,6 +31,7 @@
 #   --update-baseline 下压。
 #
 # 退出码: 0=通过 1=硬违例或超基线(fail-closed) 2=高于水位(告警) 3=环境错误
+#         4=判据输入缺失而跳过（link-whitelist.txt 为本地策略输入，不随仓分发）
 # 用法: fanout-check.sh [--update-baseline]
 
 set -euo pipefail
@@ -70,7 +71,7 @@ fi
 if [ ! -f "$WL" ]; then
     log_warn "link whitelist SSoT absent (local-only policy input): ${WL}"
     log_warn "Gate 25 skipped; re-provide the file locally to re-enable the check"
-    exit 0
+    exit 4
 fi
 
 ###############################################################################
