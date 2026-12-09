@@ -171,8 +171,12 @@ sys.exit(0 if any(isinstance(t,dict) and t.get("name")==sys.argv[2] for t in d) 
 
 # 取回 Gitee 附件原始字节（内容级校验用）。Gitee attach_files 无摘要端点，
 # 只能按 release 下载路径取样比对。
+# 必须跟随重定向：Gitee 下载路径实测为 302 → attach_files/…/download 302
+# → 对象存储 200 的三跳链，缺 -L 时 curl 把中间的 HTML 重定向存根当正文
+# （0.1.21 实证：侧车件 102B 存根 144~175B），内容比对恒判不符，每轮镜像
+# 都误重传全部小件，并因多分片并发删除同 id 产生 404 噪声。
 gitee_asset_bytes() {
-    retry_transient curl -fsS --connect-timeout 20 "${CURL_STALL[@]}" \
+    retry_transient curl -fsSL --connect-timeout 20 --max-redirs 5 "${CURL_STALL[@]}" \
         "https://gitee.com/${GITEE_REPO}/releases/download/${VERSION}/$1"
 }
 
