@@ -1068,7 +1068,15 @@
 # 与 shutdown 排水窄头），属文件拆分而非功能扩张。
 # RATCHET-JUSTIFY: 0.1.21 谱系收敛 +1678 恢复被对冲树裁掉的已验收机制核
 # RATCHET-JUSTIFY: 0.1.21 谱系收敛 +6903 恢复被对冲树裁掉的形态面
-core=77167
-facade=85721
+# 2026-12-09 0.1.21 复审缺陷闭批落账（只降不升）：core 77167 → 77153
+# （-14），facade 85721 → 85585（-136），cupolas 不动。构成是复审确认的
+# 假实现面删除与重复面收窄：core 侧 atoms 去掉 coord 策略注入的
+# setter 与形参贯穿（缺角色节点改由单点指派，失败 fail-closed）；facade
+# 侧 daemons 启动停止标志改 sig_atomic_t 并删重复分支、protocols 删除
+# delegate/negotiate/stream 三个无实现语义的伪造接口；airy_cli 去掉
+# 不存在的 checkpoint_save 命令。无新增功能面，新增用例在 tests/，
+# 不属本账口径。
+core=77153
+facade=85585
 cupolas=18996
 target=79999
