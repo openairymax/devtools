@@ -1059,7 +1059,16 @@
 # protocols 5eccbd8/4ed7bde 修正 A2A 响应数组所有权与空响应边界。两者
 # 均无新增功能面，新增用例在 tests/，不属本账口径。
 # RATCHET-JUSTIFY: fa50de2e +49 ErrorModel 流式错误帧与 A2A 归属修复
-core=75489
-facade=78818
+# 2026-12-09 谱系收敛复核：core 75489 → 77167（+1678），facade 78818 →
+# 85721（+6903），cupolas 18996 不动。7d24c4ab 的「0.1.21 reductions」
+# 把 pin 收到平行对冲树（NEW）的实测值，而未收敛的四叶仓仍在原开发
+# 谱系（OLD，含网关端口发布、socket inode 归属、崩溃归因等已验收工作）；
+# 四叶仓回到 OLD 内容并保留双历史后，两账重新对真实树取数。差额中
+# core +1 与 facade +39 来自本次移植的两笔 agent 运行面拆分（run 终态码
+# 与 shutdown 排水窄头），属文件拆分而非功能扩张。
+# RATCHET-JUSTIFY: 0.1.21 谱系收敛 +1678 恢复被对冲树裁掉的已验收机制核
+# RATCHET-JUSTIFY: 0.1.21 谱系收敛 +6903 恢复被对冲树裁掉的形态面
+core=77167
+facade=85721
 cupolas=18996
 target=79999
