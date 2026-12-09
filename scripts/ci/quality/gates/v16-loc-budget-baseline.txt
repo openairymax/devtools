@@ -1076,7 +1076,13 @@
 # delegate/negotiate/stream 三个无实现语义的伪造接口；airy_cli 去掉
 # 不存在的 checkpoint_save 命令。无新增功能面，新增用例在 tests/，
 # 不属本账口径。
+# 2026-12-09 0.1.21 P1-20 安全收口落账：facade 85585 → 85595（+10），
+# cupolas 18996 → 19047（+51）。构成为执行面能力门（facade 侧主体/
+# 动作/资源三元组与 fail-closed 判定）与授权书仲裁前置验签+有效期
+# 守卫，均为缺陷收口而非新增功能面；新增用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: 9f28d09 +10 cupolas 执行面 fail-closed 能力门
+# RATCHET-JUSTIFY: 9f28d09 +51 cupolas 授权书仲裁前置验签
 core=77153
-facade=85585
-cupolas=18996
+facade=85595
+cupolas=19047
 target=79999
