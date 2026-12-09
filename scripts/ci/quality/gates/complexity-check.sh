@@ -2,7 +2,7 @@
 # 圈复杂度 CI 阈值检查脚本（方案 §6.3 G25）
 # 使用 lizard 扫描源码圈复杂度（版本无关，任何提供 --csv 的 lizard 均可）
 # 阈值一律取自 thresholds.conf（唯一权威源），本文件不内联字面量；
-# 增量检测: PR 中新增/修改函数 CCN 超阈值即拒绝
+# 全量模式以 identity 台账（complexity-baseline.txt）登记存量、阻断新增。
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -52,93 +52,108 @@ SCAN_DIRS=(
     "${PROJECT_ROOT}/agent-workload/agentrt/tests"
 )
 
+# 存量违规台账（身份口径：相对路径::函数名）。行号漂移不改变身份；只有
+# 台账外的违规才判红，故 CI 可常跑全量扫描而不掩盖存量债。台账只降不升：
+# 函数消失或降入阈值即成为"可收敛"项，落地后以 --update-baseline 收敛。
+CCN_BASELINE="${SCRIPT_DIR}/complexity-baseline.txt"
+UPDATE_BASELINE=0
+
 # ============================================================================
-# 全量扫描模式
+# 全量扫描模式（CI 默认：全量 + 身份台账棘轮）
 # ============================================================================
 scan_full() {
-    log_info "全量圈复杂度扫描..."
+    log_info "全量圈复杂度扫描（身份台账：${CCN_BASELINE##*/}）..."
     log_info "阈值: PASS ≤ ${CCN_PASS}, WARN ${CCN_PASS}-${CCN_WARN}, FAIL ${CCN_WARN}-${CCN_FAIL}, BLOCK > ${CCN_FAIL}"
 
-    local warn_count=0
-    local fail_count=0
-    local block_count=0
-    local total_violations=0
-
-    local tmpfile
+    local tmpfile norm
     tmpfile=$(mktemp)
+    norm=$(mktemp)
 
+    local dir
     for dir in "${SCAN_DIRS[@]}"; do
-        if [ ! -d "$dir" ]; then
-            continue
-        fi
-        # lizard 输出含两部分：主函数列表 + Warning 汇总（重复列出违规函数）
-        # 用 awk 在 !!!! Warnings 标记处退出，只保留主列表的函数行（含 @）
-        # CCN 阈值过滤由脚本自身处理，不依赖 lizard -C 参数
+        [ -d "$dir" ] || continue
+        # lizard 输出含主函数列表 + Warning 汇总（重复列出违规函数）；
+        # 在 !!!! Warnings 标记处退出，只保留主列表，避免同一函数重复计数。
         lizard --sort cyclomatic_complexity "$dir" 2>/dev/null \
             | awk '/!!!! Warnings/{exit} /@/{print}' >> "$tmpfile" || true
     done
 
-    # 解析 lizard 输出
-    # lizard 输出格式（6 列）: NLOC CCN token PARAM length location
-    # 其中 location = function@start-end@filepath
-    while IFS= read -r line; do
-        # 提取 CCN 值（第 2 列）
-        local ccn
-        ccn=$(echo "$line" | awk '{print $2}')
+    # 归一化为 "ccn<TAB>relpath::func"；同一身份取最大 CCN（去重）
+    awk -v pass="$CCN_PASS" -v root="${PROJECT_ROOT}/" '
+        {
+            ccn = $2
+            if (ccn !~ /^[0-9]+$/ || ccn <= pass) next
+            n = split($6, part, "@")
+            if (n < 3) next
+            path = part[3]; sub("^" root, "", path)
+            key = path "::" part[1]
+            if (ccn + 0 > max[key]) max[key] = ccn + 0
+        }
+        END { for (k in max) printf "%s\t%s\n", max[k], k }' "$tmpfile" \
+        | sort -t$'\t' -k2,2 > "$norm"
 
-        if [[ "$ccn" =~ ^[0-9]+$ ]] && [ "$ccn" -gt "$CCN_PASS" ]; then
-            # location 列（第 6 列）格式: function@start-end@filepath
-            local loc_str
-            loc_str=$(echo "$line" | awk '{print $6}')
-            local func_name
-            func_name=$(echo "$loc_str" | cut -d'@' -f1)
-            local line_range
-            line_range=$(echo "$loc_str" | cut -d'@' -f2)
-            local filepath
-            filepath=$(echo "$loc_str" | cut -d'@' -f3)
+    if [ "$UPDATE_BASELINE" -eq 1 ]; then
+        awk -F'\t' '{ print $2 }' "$norm" | sort -u > "$CCN_BASELINE"
+        log_info "台账已更新：$(wc -l < "$CCN_BASELINE") 项（complexity-baseline.txt，只降不升）"
+        rm -f "$tmpfile" "$norm"
+        exit 0
+    fi
 
-            if [ "$ccn" -gt "$CCN_FAIL" ]; then
-                log_err "BLOCKING (CCN=${ccn}): ${func_name}() L${line_range} @ ${filepath}"
-                block_count=$((block_count + 1))
-            elif [ "$ccn" -gt "$CCN_WARN" ]; then
-                log_err "FAIL (CCN=${ccn}): ${func_name}() L${line_range} @ ${filepath}"
-                fail_count=$((fail_count + 1))
-            else
-                log_warn "WARN (CCN=${ccn}): ${func_name}() L${line_range} @ ${filepath}"
-                warn_count=$((warn_count + 1))
-            fi
-            total_violations=$((total_violations + 1))
+    if [ ! -f "$CCN_BASELINE" ]; then
+        log_err "缺少台账 ${CCN_BASELINE}（运行 --update-baseline 生成；fail-closed）"
+        rm -f "$tmpfile" "$norm"
+        exit 2
+    fi
+
+    local known_warn=0 known_fail=0 known_block=0
+    local new_warn=0 new_fail=0 new_block=0
+    local ccn key cur_keys
+    cur_keys=$(mktemp)
+
+    while IFS=$'\t' read -r ccn key; do
+        [ -n "$key" ] || continue
+        echo "$key" >> "$cur_keys"
+        if grep -qxF "$key" "$CCN_BASELINE"; then
+            if [ "$ccn" -gt "$CCN_FAIL" ]; then known_block=$((known_block + 1))
+            elif [ "$ccn" -gt "$CCN_WARN" ]; then known_fail=$((known_fail + 1))
+            else known_warn=$((known_warn + 1)); fi
+            continue
         fi
-    done < "$tmpfile"
+        if [ "$ccn" -gt "$CCN_FAIL" ]; then
+            log_err "NEW BLOCK (CCN=${ccn}): ${key}"
+            new_block=$((new_block + 1))
+        elif [ "$ccn" -gt "$CCN_WARN" ]; then
+            log_err "NEW FAIL (CCN=${ccn}): ${key}"
+            new_fail=$((new_fail + 1))
+        else
+            log_warn "NEW WARN (CCN=${ccn}): ${key}"
+            new_warn=$((new_warn + 1))
+        fi
+    done < "$norm"
 
-    rm -f "$tmpfile"
+    # 台账中已不再出现的条目 = 本批次收敛成效（只提示，不自动改写）
+    local stale
+    stale=$(grep -vxF -f "$cur_keys" "$CCN_BASELINE" 2>/dev/null | wc -l || true)
 
     echo ""
-    section "Complexity Scan Summary"
-    echo -e "  ${COLOR_YELLOW}Warnings (CCN ${CCN_PASS}-${CCN_WARN}):${COLOR_RESET}  ${warn_count}"
-    echo -e "  ${COLOR_RED}Failures (CCN ${CCN_WARN}-${CCN_FAIL}):${COLOR_RESET}  ${fail_count}"
-    echo -e "  ${COLOR_RED}Blocking (CCN > ${CCN_FAIL}):${COLOR_RESET}       ${block_count}"
-    echo -e "  Total violations:               ${total_violations}"
+    section "Complexity Scan Summary (identity baseline)"
+    echo -e "  ${COLOR_YELLOW}存量债:${COLOR_RESET} WARN ${known_warn} / FAIL ${known_fail} / BLOCK ${known_block}"
+    echo -e "  ${COLOR_RED}新增:${COLOR_RESET}   WARN ${new_warn} / FAIL ${new_fail} / BLOCK ${new_block}"
+    echo -e "  ${COLOR_YELLOW}可收敛:${COLOR_RESET} ${stale} 项（函数已消失或降入阈值，落地后 --update-baseline）"
     echo ""
+    rm -f "$tmpfile" "$norm" "$cur_keys"
 
-    if [ "$block_count" -gt 0 ]; then
-        echo -e "${COLOR_RED}❌ COMPLEXITY BLOCK: ${block_count} function(s) with CCN > ${CCN_FAIL}${COLOR_RESET}"
+    if [ "$new_block" -gt 0 ]; then
+        echo -e "${COLOR_RED}❌ COMPLEXITY BLOCK: ${new_block} new function(s) with CCN > ${CCN_FAIL}${COLOR_RESET}"
         exit 1
-    elif [ "$fail_count" -gt 0 ]; then
-        echo -e "${COLOR_RED}❌ COMPLEXITY FAIL: ${fail_count} function(s) with CCN > ${CCN_WARN}${COLOR_RESET}"
+    elif [ "$new_fail" -gt 0 ]; then
+        echo -e "${COLOR_RED}❌ COMPLEXITY FAIL: ${new_fail} new function(s) with CCN > ${CCN_WARN}${COLOR_RESET}"
         exit 1
-    elif [ "${CCN_WARN_BASELINE:-0}" -gt 0 ] && [ "$warn_count" -gt "$CCN_WARN_BASELINE" ]; then
-        echo -e "${COLOR_RED}❌ COMPLEXITY RATCHET: WARN ${warn_count} > baseline ${CCN_WARN_BASELINE}${COLOR_RESET}"
-        echo -e "${COLOR_RED}   存量 WARN 只降不升（L-2）；请拆解新增 WARN 而不是上调基线${COLOR_RESET}"
-        exit 1
-    elif [ "$warn_count" -gt 0 ]; then
-        echo -e "${COLOR_YELLOW}⚠️  COMPLEXITY WARN: ${warn_count} function(s) with CCN > ${CCN_PASS} (baseline ${CCN_WARN_BASELINE})${COLOR_RESET}"
-        if [ "${CCN_WARN_BASELINE:-0}" -gt 0 ] && [ "$warn_count" -lt "$CCN_WARN_BASELINE" ]; then
-            log_ok "棘轮改善: ${warn_count} < ${CCN_WARN_BASELINE}，请手动下调 thresholds.conf 的 CCN_WARN_BASELINE"
-        fi
+    elif [ "$new_warn" -gt 0 ]; then
+        echo -e "${COLOR_YELLOW}⚠️  COMPLEXITY WARN: ${new_warn} new function(s) with CCN > ${CCN_PASS}${COLOR_RESET}"
         exit 2
     else
-        echo -e "${COLOR_GREEN}✅ COMPLEXITY PASS: All functions within CCN ≤ ${CCN_PASS}${COLOR_RESET}"
+        echo -e "${COLOR_GREEN}✅ COMPLEXITY PASS: no new violations beyond baseline${COLOR_RESET}"
         exit 0
     fi
 }
@@ -329,6 +344,10 @@ main() {
                 mode="incremental"
                 shift
                 ;;
+            --update-baseline)
+                UPDATE_BASELINE=1
+                shift
+                ;;
             --files)
                 mode="incremental"
                 shift
@@ -336,12 +355,13 @@ main() {
                 exit $?
                 ;;
             --help|-h)
-                echo "Usage: $0 [--incremental] [--files FILE_LIST] [CCN_BASE_REF=<ref>]"
+                echo "Usage: $0 [--incremental] [--files FILE_LIST] [--update-baseline] [CCN_BASE_REF=<ref>]"
                 echo ""
                 echo "Modes:"
-                echo "  (default)      全量扫描所有源码（报告模式，展示整体 CCN 状态）"
-                echo "  --incremental  增量扫描 git 变更文件，仅报告新增函数的违规"
-                echo "  --files LIST   扫描指定文件列表"
+                echo "  (default)        全量扫描 + 身份台账棘轮（CI 门禁；台账外新增违规即拒绝）"
+                echo "  --incremental    增量扫描 git 变更文件，仅报告新增函数的违规"
+                echo "  --files LIST     扫描指定文件列表"
+                echo "  --update-baseline 以当前全量结果重写 complexity-baseline.txt（只降不升）"
                 echo ""
                 echo "Environment:"
                 echo "  CCN_BASE_REF   增量模式的基础引用（默认 HEAD）"

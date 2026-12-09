@@ -1,7 +1,8 @@
 #!/bin/bash
 # M3 (0.1.9 §4.2 持续横切 x-cutting-a): 函数名长度门禁
 #
-# 规则：生产函数名 ≤ 20 字节（"一般不超过 20 个字节"）。
+# 规则：生产函数名 ≤ FN_NAME_MAX（thresholds.conf，15 字节；
+#   口径同 coding_conventions §4.4.4 action_object ≤ 15）。
 # 豁免：test_/cmocka_ 测试函数（描述性命名）；DAEMON_DECLARE_* 宏；全大写宏名。
 #
 # 基线门禁（技术债台账）：function-name-baseline.txt 记录现存超长函数名。
@@ -17,7 +18,10 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../../.." && pwd)"
-MAX_NAME_LEN=20
+# 阈值唯一权威源：thresholds.conf；缺失即环境错误（fail-closed，不内联兜底）
+# shellcheck source=../thresholds.conf
+source "$SCRIPT_DIR/../thresholds.conf"
+MAX_NAME_LEN="${FN_NAME_MAX:?thresholds.conf 缺少 FN_NAME_MAX}"
 BASELINE="$SCRIPT_DIR/function-name-baseline.txt"
 UPDATE_BASELINE=0
 if [ "${1:-}" = "--update-baseline" ]; then

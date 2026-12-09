@@ -1,9 +1,12 @@
 #!/bin/bash
-# 0.1.19 G6 禁桩门禁（方案 §0.5 G6；铁律「严禁桩函数、桩实现」）
+# 0.1.21 G6 禁桩门禁（方案 §0.5 G6；铁律「严禁桩函数、桩实现」）
 #
-# 口径（台账 §0.1；§254a；§254c）：agentrt/ 下 *.c + *.h，排除 tests/。cupolas
-#   应用壳层按 §1.3 迁出至 products 装配仓，§254c 起纳入本门禁扫描域（独立根、
-#   同一零容忍标准）。
+# 口径（台账 §0.1；§254a；§254c）：agentrt/ 下 *.c + *.h，排除 tests/；products
+#   装配仓中随仓编译的产品壳（cupolas/canary/cognition/gateway-dispatch/
+#   language-policy，与 Gate 1 编译锚点同集）按独立根、同一零容忍标准纳入。
+#   边界：memoryrovol 为 update=none 商业外供源，CI 不初始化，非本仓可维护；
+#   sdk/ecosystem 为模板与示例数据（含脚手架 TODO 文案），非运行时生产码——
+#   两者不纳入本门禁，避免把数据字面量冒充桩实现。
 # 判据：生产码内零未竟标记——TODO / FIXME / XXX / HACK / STUB（大写约定、
 #   词边界）、字面 `(stub)` 肯定式桩标注、与 `#if 0` 死码块，任一命中即
 #   FAIL（零容忍，无基线放宽）。
@@ -18,9 +21,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../../.." && pwd)"
 AGENTRT="${PROJECT_ROOT}/agent-workload/agentrt"
-CUPOLAS_DIR="${PROJECT_ROOT}/agent-workload/products/cupolas"
+PRODUCTS_ROOT="${PROJECT_ROOT}/agent-workload/products"
 
 MODULES=(atoms commons daemons gateway heapstore protocols tools)
+PROD_DIRS=(cupolas canary cognition gateway-dispatch language-policy)
 
 PATTERN='\b(TODO|FIXME|XXX|HACK|STUB)\b|\(stub\)|^[[:space:]]*#[[:space:]]*if[[:space:]]+0([^[:alnum:]_]|$)'
 
@@ -38,7 +42,7 @@ if [ ! -d "$AGENTRT" ]; then
     exit 2
 fi
 
-section "0.1.19 G6 stub-scan gate (zero-tolerance: TODO/FIXME/XXX/HACK/STUB, #if 0; agentrt + products/cupolas)"
+section "0.1.21 G6 stub-scan gate (zero-tolerance: TODO/FIXME/XXX/HACK/STUB, #if 0; agentrt + 5 product shells)"
 
 violations=0
 for m in "${MODULES[@]}"; do
@@ -59,28 +63,31 @@ for m in "${MODULES[@]}"; do
     fi
 done
 
-if [ ! -d "$CUPOLAS_DIR" ]; then
-    log_err "cupolas source tree not found: ${CUPOLAS_DIR}"
-    exit 2
-fi
-hits=$(find "$CUPOLAS_DIR" -type f \( -name '*.c' -o -name '*.h' \) \
-    | { grep -v '/tests/' || true; } | tr '\n' '\0' \
-    | xargs -0 -r grep -InE "$PATTERN" || true)
-if [ -n "$hits" ]; then
-    while IFS= read -r line; do
-        log_err "$line"
-    done <<< "$hits"
-    n=$(printf '%s\n' "$hits" | wc -l)
-    violations=$((violations + n))
-fi
+for prod in "${PROD_DIRS[@]}"; do
+    pdir="${PRODUCTS_ROOT}/${prod}"
+    if [ ! -d "$pdir" ]; then
+        log_err "product tree missing: ${pdir}"
+        exit 2
+    fi
+    hits=$(find "$pdir" -type f \( -name '*.c' -o -name '*.h' \) \
+        | { grep -v '/tests/' || true; } | tr '\n' '\0' \
+        | xargs -0 -r grep -InE "$PATTERN" || true)
+    if [ -n "$hits" ]; then
+        while IFS= read -r line; do
+            log_err "$line"
+        done <<< "$hits"
+        n=$(printf '%s\n' "$hits" | wc -l)
+        violations=$((violations + n))
+    fi
+done
 
-section "0.1.19 G6 stub-scan gate"
+section "0.1.21 G6 stub-scan gate"
 if [ "$violations" -eq 0 ]; then
     log_ok "no unfinished-work markers in production sources"
-    log_ok "0.1.19 G6 stub-scan gate PASSED"
+    log_ok "0.1.21 G6 stub-scan gate PASSED"
     exit 0
 else
     log_err "found ${violations} unfinished-work marker(s) — stubs are forbidden"
-    log_err "0.1.19 G6 stub-scan gate FAILED"
+    log_err "0.1.21 G6 stub-scan gate FAILED"
     exit 1
 fi

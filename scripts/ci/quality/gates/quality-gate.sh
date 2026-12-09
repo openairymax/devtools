@@ -356,21 +356,21 @@ gate_complexity() {
 
     local complexity_script="${SCRIPT_DIR}/complexity-check.sh"
     if [ -x "$complexity_script" ]; then
-        # CI 门禁使用增量模式：仅检查 PR 中新增/修改函数的违规
-        # 已有 FAIL 函数在 CCN_LONG_TAIL_REMEDIATION.md 长尾治理计划中跟踪，不阻塞
-        # 全量扫描由开发者手动运行: ./complexity-check.sh
-        log_info "Running incremental complexity check (CCN_BASE_REF=${CCN_BASE_REF:-HEAD})..."
-        if bash "$complexity_script" --incremental 2>&1 | gate_view | tail -50; then
+        # 必须跑全量：增量模式只看得见 diff 内函数，会把存量 FAIL/BLOCK
+        # 静默漏判成假绿。存量债以身份台账 complexity-baseline.txt 登记，
+        # 台账外新增才判红；函数消失/降入阈值即成为可收敛项。
+        log_info "Running full complexity check (identity baseline: complexity-baseline.txt)..."
+        local cx_out cx_rc=0
+        cx_out=$(bash "$complexity_script" 2>&1) || cx_rc=$?
+        echo "$cx_out" | gate_view | tail -20
+        if [ "$cx_rc" -eq 0 ]; then
             check_gate "Complexity" 0
+        elif [ "$cx_rc" -eq 2 ]; then
+            log_warn "Complexity check: new WARN-level functions (CCN ${CCN_FN_PASS}-${CCN_FN_WARN})"
+            check_gate "Complexity" 2
         else
-            local cx_exit=$?
-            if [ $cx_exit -eq 2 ]; then
-                log_warn "Complexity check: new WARN-level functions found (CCN ${CCN_FN_PASS:-15}-${CCN_FN_WARN:-25})"
-                check_gate "Complexity" 2
-            else
-                log_err "Complexity check: new FAIL/BLOCK-level functions found (CCN > ${CCN_FN_WARN:-25})"
-                check_gate "Complexity" 1
-            fi
+            log_err "Complexity check: new FAIL/BLOCK-level functions (CCN > ${CCN_FN_WARN})"
+            check_gate "Complexity" 1
         fi
     else
         log_err "Complexity check script not found: ${complexity_script}"
@@ -489,11 +489,11 @@ gate_corekern_runtime() {
 
 # ============================================================================
 # Gate 11: 函数名长度检查 (M3 0.1.9 §4.2 x-cutting-a)
-# 生产函数名 ≤ 20 字节；基线台账 fail-closed（基线外新增名即阻断）。
+# 生产函数名 ≤ FN_NAME_MAX（thresholds.conf，15 字节）；基线台账 fail-closed（基线外新增名即阻断）。
 # 退出码: 0=通过 1=新增超长名(阻断) 2=基线缺失(告警)
 # ============================================================================
 gate_name_length() {
-    section "Gate 11: Function Name Length (<= 20 bytes)"
+    section "Gate 11: Function Name Length (<= ${FN_NAME_MAX} bytes)"
 
     local fn_script="${SCRIPT_DIR}/function-name-check.sh"
     if [ -f "$fn_script" ]; then
@@ -757,12 +757,12 @@ gate_stub_scan() {
 }
 
 # ============================================================================
-# Gate 20: G24 文件行数硬门禁（≤ 800 行/文件，基线棘轮）
+# Gate 20: G24 文件行数硬门禁（≤ FILE_MAX_LINES 行/文件，基线棘轮）
 # 生产码单文件超限须入基线；基线外新增超限文件即 fail-closed。
 # 退出码: 0=通过 1=存在基线外超限文件 2=环境错误(告警)
 # ============================================================================
 gate_file_length() {
-    section "Gate 20: File Length Check (G24, <= 800 lines/file)"
+    section "Gate 20: File Length Check (G24, <= ${FILE_MAX_LINES} lines/file)"
 
     local fl_script="${SCRIPT_DIR}/file-length-check.sh"
     if [ -f "$fl_script" ]; then
@@ -2001,7 +2001,7 @@ main() {
                 echo "  17. Version Consistency Check (DT-12 SSoT, zero-hardcode)"
                 echo "  18. LOC Budget Check (G2, milestone ladder)"
                 echo "  19. Stub Scan Check (G6, zero-tolerance)"
-                echo "  20. File Length Check (G24, <= 800 lines/file)"
+                echo "  20. File Length Check (G24, <= ${FILE_MAX_LINES} lines/file)"
                 echo "  21. Clone/Duplication Check (G26, target <3%, ceiling 5%)"
                 echo "  22. Port Coordinate Uniqueness Check (G5, band 2026-2100)"
                 echo "  23. Policy Payload Check (G18/G19, mechanism-core zero vendor names)"
@@ -2049,7 +2049,7 @@ main() {
                 echo "  --skip-l9             Skip G51 L-9 patch-reflow (0.1.21) check"
                 echo "  --skip-macro52        Skip Gate 52 test-macro false-green (0.1.21 S30-P1-13) check"
                 echo "  --skip-stub-scan      Skip G6 stub scan (zero-tolerance) check"
-                echo "  --skip-file-length    Skip G24 file-length (<= 800 lines/file) check"
+                echo "  --skip-file-length    Skip G24 file-length (<= ${FILE_MAX_LINES} lines/file) check"
                 echo "  --skip-clone          Skip G26 clone/duplication (target <3%) check"
                 echo "  --skip-port-coord     Skip G5 port coordinate uniqueness (band 2026-2100) check"
                 echo "  --skip-policy-payload  Skip G18/G19 policy payload (mechanism-core zero vendor names) check"

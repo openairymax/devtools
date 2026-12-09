@@ -17,7 +17,7 @@
 #   [T7] CLI 命令面 cmd+core+chat 有效行（SLOC，同 Gate 18 口径）∈ [8000, 12000]
 #   [T8] 三 venue 共用 command 层：CLI_COMMANDS[] 唯一定义、分发点 ≥2、
 #        sdk/tui 无自建命令表、TUI 以 cli_bin 委托 CLI 进程
-#   [T9] sdk/tui 单文件 ≤ 800 行（基线棘轮，基线外新增超限即 FAIL）
+#   [T9] sdk/tui 单文件 ≤ TUI_FILE_MAX_LINES（thresholds.conf，500；基线棘轮，基线外新增超限即 FAIL）
 #   [T10] CLI 十二机制 golden：cli-golden-twelve.sh 逐组执行 12 组离线 fixture
 #        （0.1.20 方案 §4.1-A2）；二进制经 AIRY_CLI_BIN 提供（树外构建），
 #        缺失计入环境告警（exit 2），fixture 缺失或断言失败即 FAIL。
@@ -38,7 +38,10 @@ VERSION_FILE="${AW_ROOT}/agentrt/VERSION"
 BASELINE="${SCRIPT_DIR}/g30-tui-filelen-baseline.txt"
 HARNESS="${SCRIPT_DIR}/cli-golden-twelve.sh"
 
-MAX_TUI_FILE_LINES=800
+# 阈值唯一权威源：thresholds.conf（缺失即环境错误，fail-closed）
+# shellcheck source=../thresholds.conf
+source "$SCRIPT_DIR/../thresholds.conf"
+MAX_TUI_FILE_LINES="${TUI_FILE_MAX_LINES:?thresholds.conf 缺少 TUI_FILE_MAX_LINES}"
 MIN_GOLDEN=100
 MIN_BUDGET_CONSTS=34
 CLI_MIN_SLOC=8000
@@ -302,7 +305,7 @@ check_file_length() {
     cur=$(scan_tui_over_limit)
     if [ "$UPDATE_BASELINE" -eq 1 ]; then
         {
-            echo "# 0.1.19 G30 TUI single-file length baseline (<= ${MAX_TUI_FILE_LINES} lines/file)"
+            echo "# 0.1.21 G30 TUI single-file length baseline (<= ${MAX_TUI_FILE_LINES} lines/file)"
             echo "# Paths relative to agent-workload/sdk/tui/src/; new over-limit files outside this list FAIL."
             if [ -n "$cur" ]; then
                 echo "$cur" | awk '{ print $1 }' | sort -u

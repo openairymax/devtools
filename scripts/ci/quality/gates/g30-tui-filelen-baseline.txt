@@ -1,13 +1,27 @@
-# 0.1.19 G30 TUI single-file length baseline (<= 800 lines/file)
+# 0.1.21 G30 TUI single-file length baseline (<= 500 lines/file)
 # Paths relative to agent-workload/sdk/tui/src/; new over-limit files outside this list FAIL.
-# 0.1.21 登记（只降不升）：三者主体是同一 `impl App` 的会话/事件方法簇，
-#   Rust 字段私有使方法跨模块拆分须先改可见性或加访问器，属结构性重构，
-#   不在发行收尾期动；待 0.1.22 按「一个 impl 一个文件」重排后逐条消账。
+app/command.rs
+app/control.rs
+app/input.rs
+app/mode.rs
+app/mod.rs
 app/poll.rs
 app/task.rs
+app/tests/flow.rs
+client/stream.rs
 client/tests.rs
-# 2026-11-28 X6 时间线接入期登记：entry.rs（920）、panels/chat/view.rs（854）
-#   为 X6 时间线归并与会话视图的宿主文件，当前正随 X6/X7 改造增长；拆分随
-#   该批收尾按「一个 impl 一个文件」重排后消账，同样只降不升。
+engine/compose.rs
+engine/sched.rs
+engine/term.rs
 entry.rs
+keys/idle.rs
+markdown/block.rs
+markdown/math.rs
+markdown/plot/eval.rs
+markdown/plot.rs
+models_cfg.rs
 panels/chat/view.rs
+panels/config.rs
+skills.rs
+wizard/state.rs
+wizard/steps.rs

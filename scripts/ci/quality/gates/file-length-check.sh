@@ -1,5 +1,5 @@
 #!/bin/bash
-# 0.1.19 G24 文件行数硬门禁（方案 §0.5 G24：≤ 800 行/文件）
+# 0.1.21 G24 文件行数硬门禁（用户铁律：单文件 SLOC < 500，按原始行数从严）
 #
 # 口径（台账 §0.1；§254a；§254c）：agentrt/ 七模块（atoms commons daemons
 #   gateway heapstore protocols tools）+ products/cupolas 产品壳下 *.c + *.h，
@@ -7,7 +7,7 @@
 #   独立根纳入本门禁扫描域（同一 ≤800 上限）。
 #   前二者非本仓可维护代码：tests/ 为用例，third_party/ 为上游客供，均不适用
 #   本仓可读性上限（G24 的立意是"单文件在生产码中可被一次通读"）。
-# 判据：单文件行数 ≤ 800 即 PASS。超限文件须入基线（既有债务），基线外新增
+# 判据：单文件行数 ≤ FILE_MAX_LINES（thresholds.conf，500）即 PASS。超限文件须入基线（既有债务），基线外新增
 #   超限文件即 FAIL——fail-closed 阻断新债，既有债务随 L4/L5 拆分收敛。
 # 基线：g24-file-length-baseline.txt，存量条目相对 agentrt/，产品壳条目相对
 #   agent-workload/（products/cupolas/…），双口径并存；
@@ -23,7 +23,10 @@ AW_ROOT="${PROJECT_ROOT}/agent-workload"
 CUPOLAS_DIR="${AW_ROOT}/products/cupolas"
 BASELINE="$SCRIPT_DIR/g24-file-length-baseline.txt"
 
-MAX_LINES=800
+# 阈值唯一权威源：thresholds.conf；缺失即环境错误（fail-closed，不内联兜底）
+# shellcheck source=../thresholds.conf
+source "$SCRIPT_DIR/../thresholds.conf"
+MAX_LINES="${FILE_MAX_LINES:?thresholds.conf 缺少 FILE_MAX_LINES}"
 MODULES=(atoms commons daemons gateway heapstore protocols tools)
 
 UPDATE_BASELINE=0
@@ -95,7 +98,7 @@ if [ "$UPDATE_BASELINE" -eq 1 ]; then
     exit 0
 fi
 
-section "0.1.19 G24 file-length gate (ceiling: ${MAX_LINES} lines/file, tests/ + third_party/ excluded)"
+section "0.1.21 G24 file-length gate (ceiling: ${MAX_LINES} lines/file, tests/ + third_party/ excluded)"
 
 if [ ! -f "$BASELINE" ]; then
     log_err "baseline not found: ${BASELINE} (run --update-baseline to seed)"
@@ -130,12 +133,12 @@ while IFS= read -r base_path; do
     fi
 done < "$BASELINE"
 
-section "0.1.19 G24 file-length gate"
+section "0.1.21 G24 file-length gate"
 
 if [ "$new_count" -gt 0 ]; then
     log_err "新增超限文件 ${new_count} 个（基线外，须拆分或更新台账）："
     cat "$TMP_NEW"
-    log_err "0.1.19 G24 file-length gate FAILED"
+    log_err "0.1.21 G24 file-length gate FAILED"
     exit 1
 fi
 
@@ -143,5 +146,5 @@ log_ok "无新增超限文件（现存台账债务 ${known_count} 项）"
 if [ "$shrunk" -gt 0 ]; then
     log_warn "台账较基线已收敛 ${shrunk} 项（拆分批次后请运行 --update-baseline）"
 fi
-log_ok "0.1.19 G24 file-length gate PASSED"
+log_ok "0.1.21 G24 file-length gate PASSED"
 exit 0
