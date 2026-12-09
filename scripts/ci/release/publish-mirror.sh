@@ -724,6 +724,39 @@ for v in seen.values():
                     log_warn "Gitee 同名旧附件删除失败（保留）: id=${did}"
                 fi
             done < "$TMP/gitee-dupes.txt"
+            # 上传后体积复核（fail-closed）：POST 2xx 只证明服务端已接收，
+            # 不证明字节完整——Gitee 慢链路（实测 ~19KB/s 单连接）大件易在
+            # 中途被对端截断而仍回成功，镜像页要到下次重跑才发现缺字节。
+            # 回读 attach_files（per_page=100）按本分片 ASSETS 逐件比对
+            # size，缺件或体积不符一律判红，由幂等重跑删除重传补齐。
+            if [ "$_list_ok" = "1" ]; then
+                _vok=1
+                gitee_call -G "https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/${GREL_ID}/attach_files" \
+                    --data-urlencode "access_token=${GITEE_TOKEN}" \
+                    --data-urlencode "per_page=100" \
+                    | python3 -c 'import json,sys
+try: d=json.load(sys.stdin)
+except Exception: sys.exit(2)
+if not isinstance(d,list): sys.exit(2)
+for a in d: print(a.get("name",""), a.get("size",""))' > "$TMP/gitee-verify.txt" \
+                    || _vok=0
+                if [ "$_vok" != "1" ]; then
+                    log_fail "Gitee 附件体积复核不可达（网络/限流）"
+                    echo "gitee:verify" >> "$TMP/failed.txt"
+                else
+                    for f in "${ASSETS[@]}"; do
+                        b="$(basename "$f")"; sz="$(stat -c%s "$f")"
+                        rsz="$(awk -v n="$b" '$1==n{print $2; exit}' "$TMP/gitee-verify.txt")"
+                        if [ -z "$rsz" ]; then
+                            log_fail "Gitee 复核缺件: ${b}"
+                            echo "gitee:${b}" >> "$TMP/failed.txt"
+                        elif [ "$rsz" != "$sz" ]; then
+                            log_fail "Gitee 复核体积不符: ${b}（本地 ${sz}B / 远端 ${rsz}B，疑似截断）"
+                            echo "gitee:${b}" >> "$TMP/failed.txt"
+                        fi
+                    done
+                fi
+            fi
         fi
     fi
 else
