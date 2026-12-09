@@ -1033,10 +1033,28 @@ else
     [ -n "$PUBKEY_ASSET" ] && LATEST_SPOT+=("agentrt.asc")
     [ -n "$LAUNCHER_ASSET" ] && LATEST_SPOT+=("airymaxrt")
     for f in "${MANIFEST_ASSETS[@]}"; do LATEST_SPOT+=("$(basename "$f")"); done
+    # 抽查对 CDN 边缘瞬时故障必须可恢复：0.1.21 实证 install.sh 单次 302
+    # 后断流，curl 失败分支的兜底 000 与已输出的 302 拼成 "302000"，脚本
+    # 据此判死，而别名与附件面实际均已就绪。改为三次有界重试，并只取末行
+    # 三码，杜绝多段输出拼接成伪状态码。
+    spot_code() {
+        local u="$1" i rc out
+        for i in 1 2 3; do
+            out="$(curl -skL --connect-timeout 20 --max-time 120 -o /dev/null \
+                -w '%{http_code}\n' "$u" 2>/dev/null)" && rc=0 || rc=$?
+            out="$(printf '%s\n' "$out" | tail -1)"
+            if [ "$rc" = "0" ] && [ "$out" = "200" ]; then
+                printf '200'
+                return 0
+            fi
+            [ "$i" = "3" ] || sleep $((i * 5))
+        done
+        printf '%s' "${out:-000}"
+        return 1
+    }
     LATEST_SPOT_FAIL=0
     for n in "${LATEST_SPOT[@]}"; do
-        code="$(curl -skL --connect-timeout 20 --max-time 120 -o /dev/null -w '%{http_code}' \
-            "https://atomgit.com/${ATOMGIT_REPO}/releases/download/latest/${n}" 2>/dev/null || echo 000)"
+        code="$(spot_code "https://atomgit.com/${ATOMGIT_REPO}/releases/download/latest/${n}")" || true
         if [ "$code" = "200" ]; then
             log_ok "入口件可达: latest/${n}"
         else
