@@ -748,17 +748,23 @@ for a in d: print(a.get("name",""), a.get("size",""))' > "$TMP/gitee-verify.txt"
                     log_fail "Gitee 附件体积复核不可达（网络/限流）"
                     echo "gitee:verify" >> "$TMP/failed.txt"
                 else
+                    _vbad=0
                     for f in "${ASSETS[@]}"; do
                         b="$(basename "$f")"; sz="$(stat -c%s "$f")"
                         rsz="$(awk -v n="$b" '$1==n{print $2; exit}' "$TMP/gitee-verify.txt")"
                         if [ -z "$rsz" ]; then
                             log_fail "Gitee 复核缺件: ${b}"
-                            echo "gitee:${b}" >> "$TMP/failed.txt"
+                            echo "gitee:${b}" >> "$TMP/failed.txt"; _vbad=$((_vbad + 1))
                         elif [ "$rsz" != "$sz" ]; then
                             log_fail "Gitee 复核体积不符: ${b}（本地 ${sz}B / 远端 ${rsz}B，疑似截断）"
-                            echo "gitee:${b}" >> "$TMP/failed.txt"
+                            echo "gitee:${b}" >> "$TMP/failed.txt"; _vbad=$((_vbad + 1))
                         fi
                     done
+                    # 通过时必须留一条正向回执：静默成功与「本段未执行」在
+                    # 日志上无法区分，发布复盘会失去该判据是否生效的证据。
+                    if [ "$_vbad" -eq 0 ]; then
+                        log_ok "Gitee 体积复核通过: ${#ASSETS[@]} 件"
+                    fi
                 fi
             fi
         fi
