@@ -1120,7 +1120,13 @@
 # 新增/调整的用例在 tests/，不属本账口径。
 # RATCHET-JUSTIFY: 2a3388a +7 Landlock 缺失时按契约降级 seccomp-only
 # RATCHET-JUSTIFY: 2a3388a +1 工具沙箱策略层置位 allow_no_landlock
+# 2026-12-10 严格 shell 解释器修正复账：facade 86115 → 86145（+30）。
+# pipefail 不是 POSIX，Ubuntu 24.04 的 dash 0.5.12-6 直接以状态 2 拒绝，
+# 使全部严格 shell_run 变成"解释器拒绝执行"；改为由 bash 承载严格前缀，
+# 无 bash 的最小系统退化为 set -e 并告警。增长是解释器选择与降级路径，
+# 属缺陷修复而非结构开销；新增用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: db169c20 +30 strict shell 解释器选择（bash 承载 pipefail）
 core=77301
-facade=86115
+facade=86145
 cupolas=19359
 target=79999
