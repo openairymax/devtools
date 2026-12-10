@@ -1126,7 +1126,12 @@
 # 无 bash 的最小系统退化为 set -e 并告警。增长是解释器选择与降级路径，
 # 属缺陷修复而非结构开销；新增用例在 tests/，不属本账口径。
 # RATCHET-JUSTIFY: db169c20 +30 strict shell 解释器选择（bash 承载 pipefail）
+# 2026-12-10 monit trace_list 可达性修复复账：facade 86145 → 86146（+1）。
+# trace_list 早有实现却在清单缺席，运行期被派发表以 Method not found 拒绝；
+# 补声明后生成器把方法计数 17→18、头文件随之 +1 行。差异全部来自生成产物，
+# 是对既有实现的可达性修复，不是新增结构。
+# RATCHET-JUSTIFY: c1b4294a +1 monit 清单补入 trace_list 的派生产物
 core=77301
-facade=86145
+facade=86146
 cupolas=19359
 target=79999
