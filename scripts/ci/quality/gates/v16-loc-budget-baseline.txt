@@ -1113,14 +1113,7 @@
 # 改走 BasicLimitInformation——属编译修复而非结构开销，新增用例在 tests/。
 # RATCHET-JUSTIFY: 04824253 +10 Windows 沙箱 job 结构修正
 # RATCHET-JUSTIFY: 65cb78ac +1 内存入口宏单次求值
-# 2026-12-10 平台沙箱降级修正复账：core 77294 → 77301（+7），facade
-# 86114 → 86115（+1）。core 的 +7 来自 allow_no_landlock 契约（无
-# Landlock 内核按策略降级 seccomp-only，支持但应用失败仍 fail-closed）；
-# facade 的 +1 是工具策略层置位该标志。两者都是缺陷修复而非结构开销，
-# 新增/调整的用例在 tests/，不属本账口径。
-# RATCHET-JUSTIFY: 2a3388a +7 Landlock 缺失时按契约降级 seccomp-only
-# RATCHET-JUSTIFY: 2a3388a +1 工具沙箱策略层置位 allow_no_landlock
-core=77301
-facade=86115
+core=77294
+facade=86114
 cupolas=19359
 target=79999
