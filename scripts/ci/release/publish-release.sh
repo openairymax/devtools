@@ -29,6 +29,8 @@
 #   AIRY_NOTES_ONLY=1                       仅对齐 Release 正文后退出（不签名/不上传）
 #   AIRY_PRUNE_ONLY=1                       仅执行版本保留处理（窗口收敛）后退出
 #   AIRY_KEEP_VERSIONS=N                    每通道保留版本数（默认 3：当前+上两个）
+#   AIRY_FORCE_UPLOAD=0                     续传模式：远端已有同名附件即跳过，
+#                                          只补缺失件（默认 1=先删后传强刷）
 #   SKIP_SIGN=1 跳过签名（仅生成 manifest）  SKIP_UPLOAD=1 不上传  DRY_RUN=1 模拟
 # ============================================================================
 
@@ -969,9 +971,13 @@ rm -f "$UP_FAIL_LOG"
 for f in "${ARTIFACTS[@]}" "${ARTIFACTS[@]/%/.sha256}" "${ARTIFACTS[@]/%/.sig}" \
          "$INSTALLER" "$INSTALLER_PS1" "${MANIFEST_ASSETS[@]}" "$PUBKEY_ASSET" "$LAUNCHER_ASSET"; do
     [ -e "$f" ] || continue
-    # AIRY_FORCE_UPLOAD=1 先删后传强刷：latest 下载面是平台「最新 release」
-    # 别名（302 → 本轮附件面），旧键残留会让别名面混入陈旧入口件。
-    ( AIRY_FORCE_UPLOAD=1 upload_asset "$f" || echo "$(basename "$f")" >> "$UP_FAIL_LOG" ) &
+    # 默认强刷（AIRY_FORCE_UPLOAD=1）先删后传：latest 下载面是平台「最新
+    # release」别名（302 → 本轮附件面），旧键残留会让别名面混入陈旧入口件。
+    # 同 dist 续传时调用方显式 AIRY_FORCE_UPLOAD=0：远端已有同名附件即跳过
+    # （该件先前已由 verify_asset 校验过落地面），只补真正缺失件。0.1.21
+    # 发布实证：单件 8 次 502 后若强刷重跑，慢链路上全量重传 >4h，续传必须
+    # 免打扰已落地附件。
+    ( AIRY_FORCE_UPLOAD="${AIRY_FORCE_UPLOAD:-1}" upload_asset "$f" || echo "$(basename "$f")" >> "$UP_FAIL_LOG" ) &
     while [ "$(jobs -rp | wc -l)" -ge "$UPLOAD_PAR" ]; do wait -n 2>/dev/null || break; done
 done
 wait 2>/dev/null || true
