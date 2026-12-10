@@ -1106,7 +1106,14 @@
 # 机制实现与跨平台路径收敛；随后的 POSIX rlimit 去重与调度类型头拆分
 # 只做腾挪（净减行）。新增用例在 tests/，不属本账口径。
 # RATCHET-JUSTIFY: 954dd3c7 +288 平台沙箱三端机制（去重后净 +266）
-core=77293
-facade=86104
+# 2026-12-10 Windows Job Object 修复复账：core 77293 → 77294（+1），facade
+# 86104 → 86114（+10）。core 的 +1 来自 commons 内存入口宏改为单次求值
+# （消除 Release 下 sign-compare 判红）；facade 的 +10 来自 Windows 沙箱
+# 把 UI 限制移入独立的 JOBOBJECT_BASIC_UI_RESTRICTIONS 信息类、CPU 预算
+# 改走 BasicLimitInformation——属编译修复而非结构开销，新增用例在 tests/。
+# RATCHET-JUSTIFY: 04824253 +10 Windows 沙箱 job 结构修正
+# RATCHET-JUSTIFY: 65cb78ac +1 内存入口宏单次求值
+core=77294
+facade=86114
 cupolas=19359
 target=79999
