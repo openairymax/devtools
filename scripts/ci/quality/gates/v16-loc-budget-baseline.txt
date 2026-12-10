@@ -1082,7 +1082,15 @@
 # 守卫，均为缺陷收口而非新增功能面；新增用例在 tests/，不属本账口径。
 # RATCHET-JUSTIFY: 9f28d09 +10 cupolas 执行面 fail-closed 能力门
 # RATCHET-JUSTIFY: 9f28d09 +51 cupolas 授权书仲裁前置验签
-core=77153
-facade=85595
+# 2026-12-10 0.1.21 运行面缺陷收口落账：core 77153 → 77205（+52），
+# facade 85595 → 85610（+15），cupolas 不动。构成为三处已验收修复的
+# 机制实现，非新增功能面：gateway 补齐 /health/ready 就绪路由并让
+# syscall 遥测计数真实上报；heapstore 把日志落盘错误上抛给熔断面（不再
+# 静默吞错）；daemons 的 mem/sched 服务补状态回写与回滚计数。新增/修正
+# 用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: 03bb09a +52 gateway/heapstore 错误可见性与就绪面
+# RATCHET-JUSTIFY: 8eb2164 +15 daemons 运行状态回写
+core=77205
+facade=85610
 cupolas=19047
 target=79999
