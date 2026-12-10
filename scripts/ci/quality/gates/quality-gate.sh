@@ -493,7 +493,7 @@ gate_corekern_runtime() {
 # 退出码: 0=通过 1=新增超长名(阻断) 2=基线缺失(告警)
 # ============================================================================
 gate_name_length() {
-    section "Gate 11: Function Name Length (<= ${FN_NAME_MAX} bytes)"
+    section "Gate 11: Function Name Length (SSoT: FN_NAME_MAX)"
 
     local fn_script="${SCRIPT_DIR}/function-name-check.sh"
     if [ -f "$fn_script" ]; then
@@ -762,7 +762,7 @@ gate_stub_scan() {
 # 退出码: 0=通过 1=存在基线外超限文件 2=环境错误(告警)
 # ============================================================================
 gate_file_length() {
-    section "Gate 20: File Length Check (G24, <= ${FILE_MAX_LINES} lines/file)"
+    section "Gate 20: File Length Check (G24, SSoT: FILE_MAX_LINES)"
 
     local fl_script="${SCRIPT_DIR}/file-length-check.sh"
     if [ -f "$fl_script" ]; then
@@ -2001,7 +2001,7 @@ main() {
                 echo "  17. Version Consistency Check (DT-12 SSoT, zero-hardcode)"
                 echo "  18. LOC Budget Check (G2, milestone ladder)"
                 echo "  19. Stub Scan Check (G6, zero-tolerance)"
-                echo "  20. File Length Check (G24, <= ${FILE_MAX_LINES} lines/file)"
+                echo "  20. File Length Check (G24, SSoT: FILE_MAX_LINES)"
                 echo "  21. Clone/Duplication Check (G26, target <3%, ceiling 5%)"
                 echo "  22. Port Coordinate Uniqueness Check (G5, band 2026-2100)"
                 echo "  23. Policy Payload Check (G18/G19, mechanism-core zero vendor names)"
@@ -2049,7 +2049,7 @@ main() {
                 echo "  --skip-l9             Skip G51 L-9 patch-reflow (0.1.21) check"
                 echo "  --skip-macro52        Skip Gate 52 test-macro false-green (0.1.21 S30-P1-13) check"
                 echo "  --skip-stub-scan      Skip G6 stub scan (zero-tolerance) check"
-                echo "  --skip-file-length    Skip G24 file-length (<= ${FILE_MAX_LINES} lines/file) check"
+                echo "  --skip-file-length    Skip G24 file-length (SSoT: FILE_MAX_LINES) check"
                 echo "  --skip-clone          Skip G26 clone/duplication (target <3%) check"
                 echo "  --skip-port-coord     Skip G5 port coordinate uniqueness (band 2026-2100) check"
                 echo "  --skip-policy-payload  Skip G18/G19 policy payload (mechanism-core zero vendor names) check"
