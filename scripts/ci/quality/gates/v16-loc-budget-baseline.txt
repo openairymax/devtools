@@ -1100,7 +1100,13 @@
 # RATCHET-JUSTIFY: c8fcdbe +88 观测面就绪/计数/轨迹真实化
 # RATCHET-JUSTIFY: 24e242ef +228 monit 轨迹快照与调度评分域落账
 # RATCHET-JUSTIFY: 76ca0915 +312 授权书与文件侧车真实验签
+# 2026-12-10 0.1.21 平台沙箱收口落账：facade 85838 → 86104（+266），core
+# 与 cupolas 不动。构成为 0.1.21 强制项平台沙箱机制（§45.27/§45.28）：
+# Linux Landlock+seccomp+rlimit、macOS seatbelt、Windows Job Object 三端
+# 机制实现与跨平台路径收敛；随后的 POSIX rlimit 去重与调度类型头拆分
+# 只做腾挪（净减行）。新增用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: 954dd3c7 +288 平台沙箱三端机制（去重后净 +266）
 core=77293
-facade=85838
+facade=86104
 cupolas=19359
 target=79999
