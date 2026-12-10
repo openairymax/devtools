@@ -1090,7 +1090,17 @@
 # 用例在 tests/，不属本账口径。
 # RATCHET-JUSTIFY: 03bb09a +52 gateway/heapstore 错误可见性与就绪面
 # RATCHET-JUSTIFY: 8eb2164 +15 daemons 运行状态回写
-core=77205
-facade=85610
-cupolas=19047
+# 2026-12-10 0.1.21 观测面与验签收口落账：core 77205 → 77293（+88），
+# facade 85610 → 85838（+228），cupolas 19047 → 19359（+312）。构成为
+# 三处"有壳无芯"补真实实现：gateway 的 /health/ready 依赖真实探测、
+# metrics 暴露实时计数、traces 转发 monit 真实轨迹；daemons 增加轨迹
+# 快照列表与自适应评分域拆分（含为满足单文件上限的纯拆分）；cupolas
+# 授权书加载期验签与 <file>.sig 侧车真实摘要校验，删除恒真假实现。
+# 新增用例在 tests/，不属本账口径。
+# RATCHET-JUSTIFY: c8fcdbe +88 观测面就绪/计数/轨迹真实化
+# RATCHET-JUSTIFY: 24e242ef +228 monit 轨迹快照与调度评分域落账
+# RATCHET-JUSTIFY: 76ca0915 +312 授权书与文件侧车真实验签
+core=77293
+facade=85838
+cupolas=19359
 target=79999
