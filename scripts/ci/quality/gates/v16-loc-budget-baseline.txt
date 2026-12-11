@@ -1131,7 +1131,22 @@
 # 补声明后生成器把方法计数 17→18、头文件随之 +1 行。差异全部来自生成产物，
 # 是对既有实现的可达性修复，不是新增结构。
 # RATCHET-JUSTIFY: c1b4294a +1 monit 清单补入 trace_list 的派生产物
-core=77301
-facade=86146
-cupolas=19359
+# 2026-12-11 运行面缺陷收口复账（按实测落账，逐仓口径以本脚本输出为准）：
+#   core 77301 → 77327（+26）：atoms +23（a565d430 压力回写与恢复契约、
+#     f9e09584 OOM 恢复入口）与 commons +3（a533c46b 非 Linux 隔离请求
+#     fail-closed）；三笔均为缺陷修复的功能真增长，不是结构开销。
+#   facade 86146 → 86445（+299）：protocols +244（c645a96 sampling/completion
+#     路由、947db49 A2A 生命周期统计、7231d83 能力通告对齐、e384f42 契约用例）、
+#     daemons +55（51126d0f/afbb83ff/09f109e6/3efe002d llm_d 计费与裁剪、
+#     7fa8629b market 健康态、6048a05f sched 可选、b89280a1 gateway 回滚、
+#     7fc9b321 tool_d rlimit 夹取）；tools 账零变化。
+#   cupolas 19359 → 19425（+66）：13d670d 守卫聚合接线 +12、07f0e0c 生命周期
+#     拆分 +54（拆分为 cupolas.c/cupolas_api.c/cupolas_exec.c 与内部头，
+#     单文件回落至 500 行内，逻辑逐行不变，属结构分账）。
+# RATCHET-JUSTIFY: a565d430 +26 core 沙箱与 OOM 缺陷修复落账（含 a533c46b/f9e09584）
+# RATCHET-JUSTIFY: c645a96 +299 facade MCP 路由与 A2A 统计缺陷修复落账（含 daemons 批）
+# RATCHET-JUSTIFY: 07f0e0c +66 cupolas 守卫接线与生命周期拆分落账（含 13d670d）
+core=77327
+facade=86445
+cupolas=19425
 target=79999
