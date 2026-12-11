@@ -1552,10 +1552,6 @@ handle_slots_set
 handle_sync_registry
 handle_task_submit
 handle_terminate
-handle_trace_end
-handle_trace_export
-handle_trace_start
-handle_trace_update
 handle_trigger_alert
 handle_uninst_agent
 handle_uninst_skill
@@ -2430,7 +2426,6 @@ orch_phase_planning
 orch_phase_verification
 orch_seed_volumes
 os_sandbox_apply
-os_sandbox_apply_rlimits
 os_sandbox_cfg_from_env
 os_sandbox_fs_confine
 os_sandbox_fs_workspace
@@ -2861,7 +2856,6 @@ sched_health_tick
 sched_mac_sync_agent
 sched_queue_take_highest
 sched_score_default
-sched_score_ml_based
 sched_score_priority
 sched_score_weighted
 sched_service_cancel_dag
