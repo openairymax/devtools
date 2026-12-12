@@ -1158,7 +1158,14 @@
 # 有效行口径），Windows 分支 +138，契约头 proc/sup_pump.h +48，其余为装配点
 # 与文件头，合计 +208。
 # RATCHET-JUSTIFY: 0.1.21-r38 +208 输出泵跨平台同源（Windows 惰性建档 + 泵独立成件）
+# 2026-12-12 Windows 准入判定落地：facade 86652 → 86668（+16）。A-5 在 Windows
+# 上判红的直接现场是 `admit: no policy -> fail-closed (defer)`：该分支无条件
+# 返回「无策略」，调用方 fail-closed，于是 Windows 的 supervisor 一个 daemon
+# 也派生不出来。改为用 GlobalMemoryStatusEx 的 ullAvailPhys 与 need 比较，
+# 三态（fit/refuse/unknown）与 POSIX 同构，且补回「need 未声明即不设门槛」
+# 的早退（与 POSIX 侧逐字对齐）。
+# RATCHET-JUSTIFY: 0.1.21-r39 +16 Windows 准入改用系统可用物理内存判定，恢复可派生
 core=77327
-facade=86652
+facade=86668
 cupolas=19425
 target=79999
