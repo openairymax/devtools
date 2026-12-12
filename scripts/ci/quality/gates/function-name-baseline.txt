@@ -2061,11 +2061,9 @@ mcp_adapter_disconnect
 mcp_adapter_encode
 mcp_adapter_get_stats
 mcp_adapter_get_version
-mcp_adapter_handle_request
 mcp_adapter_init
 mcp_adapter_is_connected
 mcp_adapter_receive
-mcp_adapter_receive_adapter
 mcp_adapter_send
 mcp_client_call_tool
 mcp_client_connect_http
@@ -2091,12 +2089,10 @@ mcp_transport_stop
 mcp_trans_receive
 mcp_trans_state_str
 mcp_trans_type_str
-mcp_v1_build_initialize_response
 mcp_v1_config_default
 mcp_v1_context_clear
 mcp_v1_context_create
 mcp_v1_context_destroy
-mcp_v1_extract_string_param
 mcp_v1_get_adapter
 mcp_v1_get_capabilities
 mcp_v1_get_prompt_count
@@ -2439,7 +2435,6 @@ parse_content_length
 parse_gateway_config
 parse_http_status
 parse_ini_simple
-parse_initialize_response
 parse_inline_mapping_value
 parse_inline_sequence_value
 parse_json_array
