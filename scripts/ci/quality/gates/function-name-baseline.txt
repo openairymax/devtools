@@ -1487,8 +1487,6 @@ handle_cancel_task
 handle_chat_completions
 handle_checkpoint_save
 handle_check_update
-handle_complete_stream
-handle_count_tokens
 handle_create_task
 handle_dag_cancel
 handle_dag_status
@@ -1514,7 +1512,6 @@ handle_ledger_history
 handle_ledger_mark
 handle_ledger_stats
 handle_ledger_window
-handle_list_models
 handle_mcp_request
 handle_metrics_export
 handle_models_list
@@ -1537,8 +1534,6 @@ handle_search_skills
 handle_send_message
 handle_session_get
 handle_session_start
-handle_slots_get
-handle_slots_set
 handle_sync_registry
 handle_task_submit
 handle_terminate
@@ -1867,9 +1862,6 @@ llm_build_messages
 llm_build_time_context
 llm_call_adapter
 llm_complete_pack
-llm_error_is_retryable
-llm_error_message
-llm_error_message_fmt
 llm_keep_messages
 llm_prefix_stable
 llm_response_free
@@ -1890,10 +1882,7 @@ llm_service_embeddings
 llm_service_list_models
 llm_service_reload
 llm_service_stats
-llm_stream_callback
 llm_stream_ctx_free
-llm_stream_send_all
-llm_stream_send_error_frame
 llm_svc_adapter_caps
 llm_svc_adapter_complete
 llm_svc_adapter_complete_stream
@@ -2910,7 +2899,6 @@ select_agent_for_task
 select_provider_via_router
 sel_has_requirement
 send_process_fail
-send_service_json
 serialize_task_plan
 service_process_once
 session_cancel_thread
