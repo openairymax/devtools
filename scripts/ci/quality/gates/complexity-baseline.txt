@@ -103,7 +103,7 @@ agent-workload/agentrt/daemons/sched_d/tests/test_dag_core.c::test_dag_topologic
 agent-workload/agentrt/daemons/sched_d/tests/test_dag_failure.c::test_dag_semantic_failed
 agent-workload/agentrt/daemons/sched_d/tests/test_dag_parallel.c::test_dag_upstream_inject_par
 agent-workload/agentrt/daemons/supervisor_d/src/decl/decl.c::sup_decl_load
-agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c::pump_main
+agent-workload/agentrt/daemons/supervisor_d/src/proc/out_pump.c::pump_main
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c::spawn_posix
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c::sup_shutdown_all
 agent-workload/agentrt/daemons/think_d/src/lang/lang_svc.c::lang_svc_process
@@ -112,7 +112,7 @@ agent-workload/agentrt/daemons/think_d/src/service/review_schema.c::rv_schema_pa
 agent-workload/agentrt/daemons/think_d/src/service/think_orch.c::think_service_orchestrate
 agent-workload/agentrt/daemons/think_d/src/service/think_service.c::think_fail_attr
 agent-workload/agentrt/daemons/think_d/src/service/think_service.c::think_service_process
-agent-workload/agentrt/daemons/think_d/src/service/think_service.c::think_slots_reload
+agent-workload/agentrt/daemons/think_d/src/service/think_service.c::think_slot_load
 agent-workload/agentrt/daemons/think_d/src/svc.c::cfg_load
 agent-workload/agentrt/daemons/tool_d/src/builtin/builtin_net_guard.c::allow_match
 agent-workload/agentrt/daemons/tool_d/src/builtin/builtin_net_guard.c::net_ssrf_check

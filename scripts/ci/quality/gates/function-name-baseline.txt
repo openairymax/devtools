@@ -3016,13 +3016,6 @@ tf_mark_completed
 t_health_probe_ok
 t_health_sock_up
 think_evolve_start
-think_feedback_cb
-think_gccp_cleanup_all
-think_gccp_expire_old
-think_gccp_free_session
-think_gccp_get_or_create
-think_gccp_interact_cb
-think_gccp_now_ms
 think_orch_find_run
 think_orch_ops_cancel
 think_orch_ops_inject
@@ -3031,7 +3024,6 @@ think_orch_ops_wait
 think_orch_phase_name
 think_orch_run_thread
 think_orch_status_name
-think_plan_to_json
 think_result_free
 think_service_create
 think_service_destroy
@@ -3040,8 +3032,6 @@ think_service_orchestrate
 think_service_process
 think_service_ready
 think_service_stats_json
-think_slots_reload
-think_sync_engine_stats
 thread_alloc_func
 thread_log_writer
 thread_pool_active_count

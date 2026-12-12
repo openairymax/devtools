@@ -82,7 +82,6 @@ heapstore/src/heapstore_trace.c
 products/cupolas/daemon/src/service.c
 products/cupolas/daemon/src/svc_canary.c
 products/cupolas/src/audit/audit_logger.c
-products/cupolas/src/cupolas.c
 products/cupolas/src/guards/guard_core.c
 products/cupolas/src/guards/safety_guard_check.c
 products/cupolas/src/policy/dynamic_policy_engine.c
