@@ -1165,7 +1165,7 @@
 # 三态（fit/refuse/unknown）与 POSIX 同构，且补回「need 未声明即不设门槛」
 # 的早退（与 POSIX 侧逐字对齐）。
 # RATCHET-JUSTIFY: 0.1.21-r39 +16 Windows 准入改用系统可用物理内存判定，恢复可派生
-core=77327
+core=77326
 facade=86664
 cupolas=19425
 target=79999
