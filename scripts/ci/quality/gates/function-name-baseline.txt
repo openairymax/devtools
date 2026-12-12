@@ -1223,13 +1223,6 @@ eph0_llm_decompose
 ep_health_create
 ep_health_destroy
 error_handler_func
-eval_lookup_func
-eval_parse_ident
-eval_parse_number
-eval_parse_paren
-eval_parse_power
-eval_parse_primary
-eval_parse_unary
 evaluate_condition
 exec_fill_result
 exec_has_executable
@@ -1971,9 +1964,6 @@ maths_d_service_destroy
 maths_d_service_init
 maths_eval_result
 maths_health_result
-maths_is_digit_char
-maths_is_ident_char
-maths_is_ident_start
 maths_parse_response
 maths_plot_append
 maths_plot_result
