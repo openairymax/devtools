@@ -1460,11 +1460,8 @@ handle_request_too_large
 handle_rpc_request
 handle_run_stream
 handle_run_stream_sse
-handle_session_get
-handle_session_start
 handle_task_submit
 handle_terminate
-handle_unregister
 handle_ws_closed
 handle_ws_established
 handle_ws_rpc_request
@@ -1587,7 +1584,6 @@ heapstore_txn_commit
 hook_audit_handler_register
 hook_audit_handler_unregister
 hook_build_env_with_context
-hook_decision_name
 hook_executor_ctx_to_json
 hook_executor_merge_decision
 hook_executor_run
@@ -1615,7 +1611,6 @@ hook_registry_register
 hook_registry_set_enabled
 hook_registry_unregister
 hook_registry_update_stats
-hook_rpc_handle_json
 hook_run_subprocess
 hook_safety_check_chain
 hook_safety_create
@@ -1642,7 +1637,6 @@ hook_timeout_run
 hook_timeout_set
 hook_trace_handler_register
 hook_trace_handler_unregister
-hook_type_from_name
 hook_webhook_discard_cb
 hook_webhook_post_curl
 host_suffix_denied
