@@ -14,7 +14,6 @@ a2a_adapter_send_cb
 a2a_agent_card_destroy
 a2a_auth_method_string
 a2a_buf_contains
-a2a_cjson_to_string
 a2a_const_time_eq
 a2a_crypto_method_string
 a2a_message_destroy
@@ -1433,9 +1432,7 @@ handle_cache_del
 handle_cache_get
 handle_cache_put
 handle_cache_stats
-handle_cancel_task
 handle_chat_completions
-handle_create_task
 handle_embeddings
 handle_get_models
 handle_get_stats
@@ -1459,19 +1456,15 @@ handle_options_preflight
 handle_orchestrate
 handle_parse_error
 handle_post_jsonrpc
-handle_register_agent
 handle_request_too_large
 handle_rpc_request
 handle_run_stream
 handle_run_stream_sse
-handle_send_message
 handle_session_get
 handle_session_start
 handle_task_submit
 handle_terminate
 handle_unregister
-handle_unregister_agent
-handle_update_task
 handle_ws_closed
 handle_ws_established
 handle_ws_rpc_request
