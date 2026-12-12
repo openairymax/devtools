@@ -30,7 +30,8 @@ agent-workload/agentrt/daemons/mem_d/src/engine/mem_persist.c	6fbeafb7	atomic	me
 agent-workload/agentrt/daemons/mem_d/src/engine/mem_persist.c	fc5d4010	append	mem_persist_append_record：jsonl 记录追加句柄
 agent-workload/agentrt/daemons/monit_d/src/service/service_subsystems.c	8e207857	append	monit 周期刷写：缓冲日志按序追加到服务日志文件，仅日志非业务数据，失败保留条目降级
 agent-workload/agentrt/daemons/supervisor_d/src/admit/admit.c	e60918c7	exempt	子进程 stderr 重定向到 /dev/null，评审结果经 pipe 回传
-agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c	50c01655	append	子进程输出泵（proc_monitor_pump）以 "a" 建日志并持续追加，EOF/错误即关档回收槽位
+agent-workload/agentrt/daemons/supervisor_d/src/proc/out_pump.c	50c01655	append	输出泵（POSIX）：待落盘槽位首个字节到达才以 "a" 建档并持续追加，EOF/错误即关档回收槽位
+agent-workload/agentrt/daemons/supervisor_d/src/proc/out_pump.c	89404932	append	输出泵（Windows）：同一判据以 "ab" 建档追加（二进制模式仅为免 CRLF 转换污染原样字节）
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c	5be9097e	reviewed	sup_pidfile_write："w" 整体覆写单行 PID 文件，仅启动存活判据，重启可重建
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c	7f01a361	append	子进程 STDOUT/STDERR 直连日志文件（O_WRONLY|O_CREAT|O_APPEND），仅顺序追加
 agent-workload/agentrt/daemons/tool_d/src/builtin/builtin_toolmake.c	b3472b43	reviewed	make_write_script：先写 .tmp 再 rename(2) 落地并 chmod 0700，失败 remove（未走 airy_file_rename 封装）
