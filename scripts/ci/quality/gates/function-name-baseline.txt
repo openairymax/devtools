@@ -2376,17 +2376,6 @@ parse_skill_type_from_url
 parse_template_yaml
 parse_tool_result_json
 parse_yaml_value
-paths_cleanup_stale_tmp
-paths_default_home
-paths_discover_install_home
-paths_ensure_resolved
-paths_mkdir_leaf
-paths_read_install_home
-paths_resolve_all
-paths_resolve_log
-paths_resolve_one
-paths_resolve_run
-paths_walkup_install_home
 pending_req_free
 perf_from_yaml_case
 perf_monitor_start
