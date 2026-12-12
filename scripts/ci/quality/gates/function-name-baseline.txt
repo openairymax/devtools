@@ -1461,7 +1461,6 @@ handle_cache_stats
 handle_cancel_task
 handle_chat_completions
 handle_checkpoint_save
-handle_check_update
 handle_create_task
 handle_dag_cancel
 handle_dag_status
@@ -1476,7 +1475,6 @@ handle_hall_watch_sse
 handle_health_check
 handle_heartbeat
 handle_http_request
-handle_install_agent
 handle_jsonrpc_request
 handle_kb_delete
 handle_kb_ingest
@@ -1498,23 +1496,17 @@ handle_post_jsonrpc
 handle_record_log
 handle_record_metric
 handle_register_agent
-handle_register_skill
 handle_request_too_large
 handle_rpc_request
 handle_run_stream
 handle_run_stream_sse
 handle_schedule_task
-handle_search_agents
-handle_search_skills
 handle_send_message
 handle_session_get
 handle_session_start
-handle_sync_registry
 handle_task_submit
 handle_terminate
 handle_trigger_alert
-handle_uninst_agent
-handle_uninst_skill
 handle_unregister
 handle_unregister_agent
 handle_update_task
@@ -2602,7 +2594,6 @@ prpc_handle_state
 prpc_handle_stats
 prpc_handle_stop
 prpc_handle_unload
-publish_reply_ok
 put_policy_scope
 read_rpc_response
 record_proto_stats
