@@ -1165,7 +1165,16 @@
 # 三态（fit/refuse/unknown）与 POSIX 同构，且补回「need 未声明即不设门槛」
 # 的早退（与 POSIX 侧逐字对齐）。
 # RATCHET-JUSTIFY: 0.1.21-r39 +16 Windows 准入改用系统可用物理内存判定，恢复可派生
-core=77326
+# 2026-12-12 日志轮换跨平台同源：core 77326 → 77362（+36）。Windows 腿
+# test_heapstore_log 判红（run 48983683656）：轮换改名返回共享冲突，而同一
+# HOME 下的并发用例各自持有 kernel/agentrt.log 句柄——MSVC fopen 不共享
+# DELETE，MoveFileEx 因此取不到源文件删除权限；POSIX rename 无此限制。
+# 增量是新增平台原语 hs_open_append（heapstore src/utils.c +28：CreateFileA
+# 带 FILE_SHARE_DELETE 再包成 FILE*，POSIX 分支即 fopen），加日志模块五处
+# 转调与轮换幂等/诊断判据（+6），加 include/utils.h 的声明与 stdio 引入（+2）。
+# 无一处与既有实现重复，增量全部是「三端同一轮换语义」的落地成本。
+# RATCHET-JUSTIFY: fd7ac7a +36 日志追加打开带 delete-share（Windows 轮换与 POSIX 同语义）
+core=77362
 facade=86685
 cupolas=19425
 target=79999
