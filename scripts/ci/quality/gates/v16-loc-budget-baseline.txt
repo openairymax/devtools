@@ -1146,7 +1146,10 @@
 # RATCHET-JUSTIFY: a565d430 +26 core 沙箱与 OOM 缺陷修复落账（含 a533c46b/f9e09584）
 # RATCHET-JUSTIFY: c645a96 +299 facade MCP 路由与 A2A 统计缺陷修复落账（含 daemons 批）
 # RATCHET-JUSTIFY: 07f0e0c +66 cupolas 守卫接线与生命周期拆分落账（含 13d670d）
+# 2026-12-12 计费口径复账（只降不升）：facade 86445 → 86444（-1）。llm_d 的
+# 估算改为与累计共用同一计价算式后，函数以更短局部名与单行守卫保持原行数，
+# 净减 1 行；无新增结构，故按实测下收敛，不登记 RATCHET-JUSTIFY。
 core=77327
-facade=86445
+facade=86444
 cupolas=19425
 target=79999
