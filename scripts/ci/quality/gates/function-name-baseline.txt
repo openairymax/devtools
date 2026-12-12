@@ -1451,11 +1451,7 @@ handle_cache_put
 handle_cache_stats
 handle_cancel_task
 handle_chat_completions
-handle_checkpoint_save
 handle_create_task
-handle_dag_cancel
-handle_dag_status
-handle_dag_submit
 handle_embeddings
 handle_get_models
 handle_get_stats
@@ -1485,7 +1481,6 @@ handle_request_too_large
 handle_rpc_request
 handle_run_stream
 handle_run_stream_sse
-handle_schedule_task
 handle_send_message
 handle_session_get
 handle_session_start
