@@ -1166,6 +1166,6 @@
 # 的早退（与 POSIX 侧逐字对齐）。
 # RATCHET-JUSTIFY: 0.1.21-r39 +16 Windows 准入改用系统可用物理内存判定，恢复可派生
 core=77327
-facade=86668
+facade=86664
 cupolas=19425
 target=79999
