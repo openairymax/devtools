@@ -899,12 +899,10 @@ build_llm_request_json
 build_memory_context
 build_name_to_index_map
 build_planning_prompt
-build_resources_list_json
 build_rich_checkpoint_state
 build_route_request
 build_tool_execute_json
 build_tool_register_json
-build_tools_list_json
 build_two_node_dag
 build_verification_prompt
 builtin_append_trunc_mark
@@ -1408,8 +1406,6 @@ gw_mcp_server_create
 gw_mcp_server_destroy
 gw_mcp_server_get_handler
 gw_mcp_server_get_handler_data
-gw_mcp_server_handle_jsonrpc_ex
-gw_mcp_server_handle_request
 gw_mcp_server_init
 gw_mcp_server_register_tool
 gw_mcp_server_shutdown
@@ -1456,7 +1452,6 @@ handle_ledger_history
 handle_ledger_mark
 handle_ledger_stats
 handle_ledger_window
-handle_mcp_request
 handle_metrics_export
 handle_models_list
 handle_not_found
