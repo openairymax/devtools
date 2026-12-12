@@ -128,8 +128,6 @@ products/memoryrovol/src/layer4_pattern/miner.c
 products/memoryrovol/src/layer4_pattern/persistence.c
 products/memoryrovol/src/license.c
 products/memoryrovol/src/llm_client.c
-products/memoryrovol/src/lru_cache.c
-products/memoryrovol/src/memoryrovol.c
 products/memoryrovol/src/monitoring.c
 products/memoryrovol/src/retrieval/cache.c
 protocols/common/src/unified_protocol.c
