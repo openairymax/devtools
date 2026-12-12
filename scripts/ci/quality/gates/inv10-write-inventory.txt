@@ -35,11 +35,7 @@ agent-workload/agentrt/daemons/supervisor_d/src/proc/out_pump.c	89404932	append	
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c	5be9097e	reviewed	sup_pidfile_write："w" 整体覆写单行 PID 文件，仅启动存活判据，重启可重建
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c	7f01a361	append	子进程 STDOUT/STDERR 直连日志文件（O_WRONLY|O_CREAT|O_APPEND），仅顺序追加
 agent-workload/agentrt/daemons/tool_d/src/builtin/builtin_toolmake.c	b3472b43	reviewed	make_write_script：先写 .tmp 再 rename(2) 落地并 chmod 0700，失败 remove（未走 airy_file_rename 封装）
-agent-workload/agentrt/heapstore/src/heapstore_log.c	12f43088	append	get_main_log_file：主日志以 "a" 打开
-agent-workload/agentrt/heapstore/src/heapstore_log.c	45bdeb16	append	heapstore_log_init：初始化主日志追加句柄
-agent-workload/agentrt/heapstore/src/heapstore_log.c	b6ac2cf7	append	get_service_log_file：按服务名新建并追加服务日志
-agent-workload/agentrt/heapstore/src/heapstore_log.c	b9366717	append	轮转完成后重开主日志追加句柄
-agent-workload/agentrt/heapstore/src/heapstore_log.c	1d4f774a	append	清理活动文件后重开主日志追加句柄（路径变量与活动文件判据同源）
+agent-workload/agentrt/heapstore/src/utils.c	5e0fa83e	append	hs_open_append：日志/轨迹按 "a" 追加打开（POSIX 分支），可轮换的追加语义；Windows 分支走 CreateFileA
 agent-workload/agentrt/heapstore/src/heapstore_migration.c	67711a99	reviewed	set_version：tmp + mig_fsync_file + heapstore_atomic_replace(rename) 落地，中途崩溃不留空版本文件
 agent-workload/agentrt/heapstore/src/heapstore_migration.c	f8db4d1f	reviewed	mig_backup_data_file：备份副本顺序写 + fsync，写失败即报错不采用，恢复走 heapstore_atomic_replace
 agent-workload/agentrt/heapstore/src/heapstore_trace.c	4a7b1b59	exempt	span 导出：按时间戳新建 JSON 转储文件，属诊断输出，不承载业务状态
