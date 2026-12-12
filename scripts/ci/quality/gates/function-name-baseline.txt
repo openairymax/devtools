@@ -2393,8 +2393,6 @@ plugin_permission_check
 plugin_permission_destroy
 plugin_permission_init
 plugin_permission_map_to_guard
-plugin_rpc_cleanup
-plugin_rpc_register
 plugin_service_execute
 plugin_service_get_daemon_stats
 plugin_service_get_metadata
@@ -2549,16 +2547,6 @@ provider_tool_json
 provider_url_join
 prov_stream_chunk
 prov_timeout_sec
-prpc_handle_exec
-prpc_handle_health
-prpc_handle_list
-prpc_handle_load
-prpc_handle_metadata
-prpc_handle_start
-prpc_handle_state
-prpc_handle_stats
-prpc_handle_stop
-prpc_handle_unload
 put_policy_scope
 read_rpc_response
 record_proto_stats
