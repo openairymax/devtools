@@ -123,7 +123,6 @@ products/memoryrovol/src/layer2_feature/embedder.c
 products/memoryrovol/src/layer2_feature/index.c
 products/memoryrovol/src/layer3_structure/graph.c
 products/memoryrovol/src/layer4_pattern/clustering.c
-products/memoryrovol/src/layer4_pattern/layer4_pattern.c
 products/memoryrovol/src/layer4_pattern/miner.c
 products/memoryrovol/src/layer4_pattern/persistence.c
 products/memoryrovol/src/license.c
