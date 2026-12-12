@@ -84,9 +84,6 @@ act_read_home_ok
 act_write_system
 act_write_workspace
 add_alloc_info_unlocked
-add_in_edge_index
-add_out_edge_index
-add_vertex_index
 agent_bin_path_admissible
 agent_child_log_path
 agent_ckpt_count
@@ -1010,10 +1007,8 @@ cog_destroy_attached
 cognition_fire_hook
 cognition_provider_recall
 cognition_provider_write
-collect_in_edges
 collect_neighbors
 collect_neighbors_skip
-collect_out_edges
 collect_task_ids
 compat_kernel_mark
 complete_attempt
@@ -1095,7 +1090,6 @@ cpu_usage_sample
 create_deny_danger
 create_directory_structure
 create_error_result
-create_hash_table
 create_http_response_ex
 create_jsonrpc_request_with_params
 create_processor
@@ -1166,7 +1160,6 @@ delegate_deep_copy_tools
 delegate_free_tools
 del_is_recursive
 destroy_core_ctx
-destroy_hash_table
 detect_from_body
 detect_from_content_type
 detect_from_path
@@ -1278,18 +1271,13 @@ find_schema_item
 find_service_index
 find_service_internal
 find_unused_port
-find_vertex_index
 frame_parser_append
 frame_parser_destroy
 frame_parser_init
 frame_parser_take_frame
-free_edge_index_entry
-free_in_edge_index_entry
-free_out_edge_index_entry
 free_pricing_rules
 free_provider_configs
 free_provider_fields
-free_vertex_index_entry
 fs_confine_check_prefix
 fs_confine_realpath
 fs_confine_workspace
