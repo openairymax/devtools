@@ -1290,7 +1290,6 @@ frame_parser_append
 frame_parser_destroy
 frame_parser_init
 frame_parser_take_frame
-free_alert_info_list
 free_edge_index_entry
 free_in_edge_index_entry
 free_out_edge_index_entry
@@ -1453,7 +1452,6 @@ gw_transport_req
 hall_evt_flat_file
 hall_evt_gseq_of
 handle_a2a_request
-handle_alert_resolve
 handle_cache_del
 handle_cache_get
 handle_cache_put
@@ -1466,14 +1464,10 @@ handle_dag_cancel
 handle_dag_status
 handle_dag_submit
 handle_embeddings
-handle_generate_report
-handle_get_alerts
-handle_get_metrics
 handle_get_models
 handle_get_stats
 handle_hall_watch_sse
 handle_health_check
-handle_heartbeat
 handle_http_request
 handle_jsonrpc_request
 handle_kb_delete
@@ -1493,8 +1487,6 @@ handle_options_preflight
 handle_orchestrate
 handle_parse_error
 handle_post_jsonrpc
-handle_record_log
-handle_record_metric
 handle_register_agent
 handle_request_too_large
 handle_rpc_request
@@ -1506,7 +1498,6 @@ handle_session_get
 handle_session_start
 handle_task_submit
 handle_terminate
-handle_trigger_alert
 handle_unregister
 handle_unregister_agent
 handle_update_task
