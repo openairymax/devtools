@@ -1149,7 +1149,16 @@
 # 2026-12-12 计费口径复账（只降不升）：facade 86445 → 86444（-1）。llm_d 的
 # 估算改为与累计共用同一计价算式后，函数以更短局部名与单行守卫保持原行数，
 # 净减 1 行；无新增结构，故按实测下收敛，不登记 RATCHET-JUSTIFY。
+# 2026-12-12 输出泵两端同源（A-5 平台面补齐）：facade 86444 → 86652（+208）。
+# 此前泵只有 POSIX 实现且与派生域同处 proc.c；Windows 侧 spawn 固定预开
+# <name>.out，静默 daemon 必留 0 字节文件，A-5 在该平台不可判。本次把泵
+# 切成独立单元（proc/sup_pump.h 契约 + proc/out_pump.c 两端实现），Windows
+# 用 CreatePipe + 等待多对象 + PeekNamedPipe 实现同一判据。增量全部是新增
+# 平台实现与契约面，无一处逻辑重复：POSIX 分支逐行等价迁出 proc.c（-181，
+# 有效行口径），Windows 分支 +138，契约头 proc/sup_pump.h +48，其余为装配点
+# 与文件头，合计 +208。
+# RATCHET-JUSTIFY: 0.1.21-r38 +208 输出泵跨平台同源（Windows 惰性建档 + 泵独立成件）
 core=77327
-facade=86444
+facade=86652
 cupolas=19425
 target=79999
