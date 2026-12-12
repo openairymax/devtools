@@ -17,7 +17,6 @@ a2a_buf_contains
 a2a_cjson_to_string
 a2a_const_time_eq
 a2a_crypto_method_string
-a2a_generate_token_string
 a2a_message_destroy
 a2a_negotiation_destroy
 a2a_parse_remote_caps
@@ -959,8 +958,6 @@ case_reject_too_many
 case_unknown_key
 case_unknown_type
 catalog_adapter_of
-catalog_apply_vendor_policies
-catalog_vendor_caps_to_proto
 cb_allow_request
 cb_create_default_config
 cb_create_default_failover_config
