@@ -1226,7 +1226,13 @@
 # + 3 条条件编译护栏，减去随实现移出的 5 条头（ws2tcpip / arpa/inet /
 # fcntl / netinet/in 与未再引用的 cjson），无一行新逻辑、无重复实现。
 # RATCHET-JUSTIFY: 68c968fb5 +11 网关连接与请求搬运拆件的 include 结构开销
+# 2026-12-13 G24 拆件：facade 86904 → 86913（+9）。cmd_system.c 的 /rpc 段
+# （125 行）与 /stats 段（195 行）分别迁至 cmd/cli_cmd_rpc.c 与
+# cmd/cli_cmd_stats.c，函数体逐字未改（cmd_stats 的遍历上界改用契约函数
+# cli_daemons_count，仍在同口径）；+9 = 新件 12 条 include 指令（5 + 7）
+# 减去随实现移出的 3 条 cjson 条件编译行（#ifdef / #include / #endif）。
+# RATCHET-JUSTIFY: 26e6d5ebf +9 rpc 与 stats 命令拆件的 include 结构开销
 core=77362
-facade=86904
+facade=86913
 cupolas=19440
 target=79999
