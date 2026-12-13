@@ -66,6 +66,28 @@ fetch_verify() {
 }
 
 ###############################################################################
+# 内部：选取可用 CA 证书束
+# curl 的编译期默认路径可能是 Debian 布局，而宿主发行版（如 AirymaxOS/RHEL）
+# 只装 /etc/pki/tls/certs/ca-bundle.crt；此时 curl 在握手前即报
+# "error setting certificate file" (77)，与网络无关。按平台候选序列取首个
+# 可读路径，与 daemons/providers/src/core/http.c 的候选表保持一致。
+###############################################################################
+fetch_ca_bundle() {
+    local cand
+    for cand in "${CURL_CA_BUNDLE:-}" \
+        /etc/ssl/certs/ca-certificates.crt \
+        /etc/pki/tls/certs/ca-bundle.crt \
+        /etc/ssl/certs/ca-bundle.crt \
+        /etc/ssl/cert.pem; do
+        if [[ -n "$cand" && -r "$cand" ]]; then
+            printf '%s\n' "$cand"
+            return 0
+        fi
+    done
+    return 1
+}
+
+###############################################################################
 # 公共API：从单一来源取件到暂存文件
 # 用法：fetch_source_get <url_or_path> <part_file>
 # 本地路径（以 / 开头）直接拷贝；URL 用 curl 断点续传（-C -）。
@@ -82,6 +104,10 @@ fetch_source_get() {
 
     local curl_opts=(-fSL --retry 2 --retry-delay 1 --connect-timeout 15
                      --speed-limit 1024 --speed-time 30)
+    local ca_bundle
+    if ca_bundle=$(fetch_ca_bundle); then
+        curl_opts+=(--cacert "$ca_bundle")
+    fi
     if [[ -n "${AGENTRT_HTTP_PROXY:-}" ]]; then
         curl_opts+=(--proxy "$AGENTRT_HTTP_PROXY")
     fi
