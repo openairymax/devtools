@@ -1242,7 +1242,20 @@
 # orchestrator_phase_audit.c，函数体逐字未改、契约仍在内部头，有效行等量
 # 移出，净增仅新件 5 条 include；属结构开销而非功能增长。
 # RATCHET-JUSTIFY: d967eaeb +5 audit/alignment 拆件的新件 include 结构开销
-core=77367
-facade=86917
-cupolas=19440
+# 2026-12-14 r92：facade 86917 -> 86993（+76），cupolas 19440 -> 19504（+64），
+# core 77367 -> 77363（-4）。两处增长都是"设计中有、运行中为空"被填实，不是在
+# 既有实现上叠功能：
+#   ① facade：gateway_d 立度量域（并发/时延/成败的唯一记录点，进入与离开各记
+#      一次），旧实现 get_stats 的 avg_time_ms 与 current_concurrent 无任何写点、
+#      读数恒为初值；
+#   ② cupolas：网络过滤的限速动作原本静默放行，现按固定窗口配额真实拦截并记账；
+#      TLS 校验把 verify_mode/verify_hostname 真正落到 SSL 对象，且把主机名不匹配
+#      与链/过期失败分开归档。
+# core 侧无功能增长：commons 的 getentropy 死垫片（有声明无实现、全树零调用）
+# 删除等清理构成净减。
+# RATCHET-JUSTIFY: 5522295b +76 gateway_d 度量域落地（并发与时延成为真实读数）
+# RATCHET-JUSTIFY: 5522295b +64 cupolas 网络限速与 TLS 校验落到真实判定
+core=77363
+facade=86993
+cupolas=19504
 target=79999
