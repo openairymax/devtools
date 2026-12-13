@@ -1220,7 +1220,13 @@
 # （202 行）整件迁至 cli_theme.c，函数体逐字未改；+9 = 7 条 include 指令
 # + 2 条条件编译护栏，无一行新逻辑。
 # RATCHET-JUSTIFY: fb5dd026d +9 主题探测拆件的 include 结构开销
+# 2026-12-13 G24 拆件：facade 86893 → 86904（+11）。cli_gw.c 的建连段、
+# 请求构造/发送段与 D-15 四薄面（185 行）整件迁至 net/cli_gw_io.c，函数体
+# 逐字未改（仅薄面块 4 行注释按新归属改写）；+11 = 新件 13 条 include 指令
+# + 3 条条件编译护栏，减去随实现移出的 5 条头（ws2tcpip / arpa/inet /
+# fcntl / netinet/in 与未再引用的 cjson），无一行新逻辑、无重复实现。
+# RATCHET-JUSTIFY: 68c968fb5 +11 网关连接与请求搬运拆件的 include 结构开销
 core=77362
-facade=86893
+facade=86904
 cupolas=19440
 target=79999
