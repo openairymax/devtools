@@ -7,9 +7,11 @@
 #                    同步路径）；
 #   A2 窗口 SSoT  —— COST_FLUSH_MS / COST_FLUSH_OPS 各只出现一次定义与一次
 #                    消费（窗口不是死配置）；
-#   A3 热路径闭环 —— service_request.c 同时出现 add / estimate / flush；
+#   A3 热路径闭环 —— 请求路径（service_request.c 编排 + service_call.c 调用
+#                    适配）合计出现 add / estimate / flush（G24 拆件后按面
+#                    集断言，不绑定单个文件名）；
 #   A4 测量臂在位 —— bench_cost_hotpath.c 已登记进测试源集，且在构建树注册；
-#   A5 收尾隔离   —— service_request.c 不得出现 cost_tracker_save（退出路径
+#   A5 收尾隔离   —— 请求路径任一文件不得出现 cost_tracker_save（退出路径
 #                    的无条件同步不得回流到请求路径）；
 #   D1 两臂证据   —— 两臂 n ≥ 100；单请求同步次数 ≤ G37_COST_SYNC_PER_REQ；
 #                    同步总量 × G37_COST_SYNC_RATE ≤ n；fsync_probe ≥ 1
@@ -33,12 +35,18 @@ AGENTRT="${PROJECT_ROOT}/agent-workload/agentrt"
 LLM_D="${AGENTRT}/daemons/llm_d"
 COST_C="${LLM_D}/src/accounting/cost_tracker.c"
 REQ_C="${LLM_D}/src/rpc/service_request.c"
+CALL_C="${LLM_D}/src/rpc/service_call.c"
 TESTS_CMAKE="${LLM_D}/tests/CMakeLists.txt"
 BENCH_C="${LLM_D}/tests/bench_cost_hotpath.c"
 THRESHOLDS="${SCRIPT_DIR}/../thresholds.conf"
 BUILD_ROOT="${AIRYRT_BUILD_ROOT:-${QUALITY_GATE_BUILD_DIR:-}}"
 
 CASE_NAME="llm_d_bench_cost_hotpath"
+
+# 请求路径面集：编排（取号/裁剪/缓存顺序）+ 调用适配（传输与记账）。
+# G24 拆件把 add/estimate/flush 迁到 service_call.c，判据跟着"面"走而不是
+# 跟着文件名走，否则结构性重排会静默把门禁变成空转。
+REQ_PATH=("$REQ_C" "$CALL_C")
 
 COLOR_RED='\033[0;31m'
 COLOR_GREEN='\033[0;32m'
@@ -92,16 +100,25 @@ probe_window_ssot() {
     return 1
 }
 
-# A3/A5：请求路径的形态。
+# A3/A5：请求路径面的形态（面集内并集断言，任一文件命中即算在位）。
 probe_hotpath_shape() {
-    local rc=0
-    grep -q 'cost_tracker_add[[:space:]]*(' "$REQ_C" || { echo "no cost_tracker_add on request path"; rc=1; }
-    grep -q 'cost_tracker_estimate[[:space:]]*(' "$REQ_C" || { echo "no cost_tracker_estimate on request path"; rc=1; }
-    grep -q 'cost_tracker_flush[[:space:]]*(' "$REQ_C" || { echo "no cost_tracker_flush on request path"; rc=1; }
-    if grep -q 'cost_tracker_save[[:space:]]*(' "$REQ_C"; then
-        echo "unconditional save leaked into request path"
-        rc=1
-    fi
+    local rc=0 f sym
+    for sym in cost_tracker_add cost_tracker_estimate cost_tracker_flush; do
+        local found=0
+        for f in "${REQ_PATH[@]}"; do
+            if grep -q "${sym}[[:space:]]*(" "$f"; then
+                found=1
+                break
+            fi
+        done
+        [ "$found" = "1" ] || { echo "no ${sym} on request path"; rc=1; }
+    done
+    for f in "${REQ_PATH[@]}"; do
+        if grep -q 'cost_tracker_save[[:space:]]*(' "$f"; then
+            echo "unconditional save leaked into request path: $(basename "$f")"
+            rc=1
+        fi
+    done
     return "$rc"
 }
 
@@ -151,7 +168,7 @@ PY
 ge() { [ "$1" -ge "$2" ] 2>/dev/null; }
 
 section "0.1.20 G37 cost hot-path gate"
-for f in "$COST_C" "$REQ_C" "$TESTS_CMAKE" "$BENCH_C" "$THRESHOLDS"; do
+for f in "$COST_C" "${REQ_PATH[@]}" "$TESTS_CMAKE" "$BENCH_C" "$THRESHOLDS"; do
     [ -f "$f" ] || { log_err "受审文件缺失: ${f}"; exit 2; }
 done
 [ -n "$BUILD_ROOT" ] || {

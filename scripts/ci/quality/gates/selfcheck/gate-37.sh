@@ -31,6 +31,7 @@ GATE="${GATES_DIR}/g37-cost-hotpath-gate.sh"
 
 SRC_COST="${AHUB}/agent-workload/agentrt/daemons/llm_d/src/accounting/cost_tracker.c"
 SRC_REQ="${AHUB}/agent-workload/agentrt/daemons/llm_d/src/rpc/service_request.c"
+SRC_CALL="${AHUB}/agent-workload/agentrt/daemons/llm_d/src/rpc/service_call.c"
 SRC_CMAKE="${AHUB}/agent-workload/agentrt/daemons/llm_d/tests/CMakeLists.txt"
 SRC_BENCH="${AHUB}/agent-workload/agentrt/daemons/llm_d/tests/bench_cost_hotpath.c"
 
@@ -61,7 +62,7 @@ if [ -z "$BUILD" ] || [ ! -d "$BUILD" ]; then
     exit 2
 fi
 
-for f in "$SRC_COST" "$SRC_REQ" "$SRC_CMAKE" "$SRC_BENCH"; do
+for f in "$SRC_COST" "$SRC_REQ" "$SRC_CALL" "$SRC_CMAKE" "$SRC_BENCH"; do
     [ -f "$f" ] || { log_err "受审源文件缺席: ${f}"; exit 2; }
 done
 
@@ -72,6 +73,7 @@ make_base() {
     mkdir -p "$dir/src/accounting" "$dir/src/rpc" "$dir/tests"
     cp "$SRC_COST" "$dir/src/accounting/cost_tracker.c"
     cp "$SRC_REQ" "$dir/src/rpc/service_request.c"
+    cp "$SRC_CALL" "$dir/src/rpc/service_call.c"
     cp "$SRC_CMAKE" "$dir/tests/CMakeLists.txt"
     cp "$SRC_BENCH" "$dir/tests/bench_cost_hotpath.c"
 }
@@ -146,14 +148,14 @@ expect_red "T3 window ssot" "A2:" "$TMP/t3" "$GOOD"
 # ── T4: A3 请求路径断链 ─────────────────────────────────────
 section "T4: flush missing on request path must map red"
 cp -a "$TMP/base" "$TMP/t4"
-mutate "$TMP/t4/agent-workload/agentrt/daemons/llm_d/src/rpc/service_request.c" \
+mutate "$TMP/t4/agent-workload/agentrt/daemons/llm_d/src/rpc/service_call.c" \
     '/cost_tracker_flush[[:space:]]*(/d'
 expect_red "T4 flush removed" "no cost_tracker_flush" "$TMP/t4" "$GOOD"
 
 # ── T5: A5 收尾回流 ─────────────────────────────────────────
 section "T5: save leaked into request path must map red"
 cp -a "$TMP/base" "$TMP/t5"
-mutate "$TMP/t5/agent-workload/agentrt/daemons/llm_d/src/rpc/service_request.c" \
+mutate "$TMP/t5/agent-workload/agentrt/daemons/llm_d/src/rpc/service_call.c" \
     '1i /* injected */ (void)cost_tracker_save(ct, "x");'
 expect_red "T5 save leaked" "unconditional save" "$TMP/t5" "$GOOD"
 

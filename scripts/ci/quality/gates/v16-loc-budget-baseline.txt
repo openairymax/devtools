@@ -1181,7 +1181,12 @@
 # 公开查询）、cli_chat.c +6（max_rounds 形参与 tool_budget 取值）、两个头文件
 # 各 +1（声明）。无一处重复实现，增量即单一取值源贯通到消费点的成本。
 # RATCHET-JUSTIFY: 06ebc1754 +34 CLI 对话轮次上限改读模型行 tool_rounds
+# 2026-12-13 G24 拆件：facade 86719 → 86787（+68）。service_request.c
+# 926 行拆为编排 421 行 + 缓存/选路/调用适配/生成参数四件；增量全部是
+# 新件头文件与各自 include 的结构开销，函数体逐字搬移、无一行逻辑重复。
+# 结构开销换回的是该面后续每次改动可定点评审，属必要的组织成本。
+# RATCHET-JUSTIFY: 4ebf2ac0 +68 llm_d 请求路径按关注点拆件结构开销
 core=77362
-facade=86719
+facade=86787
 cupolas=19425
 target=79999
