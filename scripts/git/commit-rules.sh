@@ -31,6 +31,12 @@ CR_FIXES_RE='^Fixes: ([0-9a-fA-F]+)'
 CR_SUBMOD_RE='^Submodule: [^ ]+ [0-9a-f]{7,}\.\.[0-9a-f]{7,}[[:space:]]*$'
 CR_SPLIT_RE='^Split-[A-Za-z-]*:'
 CR_GATE_RE='^Gate-change:'
+# R5 的「该文件属于流水线」按路径认定：`.github/` 之下的一切（工作流、CI
+# 脚本、复合动作）都是流水线自身，不靠文件名猜测。此前只认 *gate*.sh 与
+# *check*.sh，.github/scripts/ 里的普通 CI 脚本（取料、构建、环境装配）因此
+# 被归为业务变更，纯 CI 改动也报「混入业务变更」——判据逼着人给脚本改名去
+# 迁就它，而不是按「门禁变更必须自成一体」的本意分类。
+CR_PLANE_RE='(^|/)\.github/|[^/]*gate[^/]*\.(sh|yml|yaml)$|[^/]*check[^/]*\.sh$'
 
 # R9 禁入路径：工具运行态痕迹只属本机，入库即随公开仓分发。
 CR_PATH_RE='(/tmp/trae-|/\.trae-cn/|(^|[^a-z])job-[0-9]+|cwd\.txt|/home/[a-z])'
@@ -135,14 +141,14 @@ cr_scope() {
 #   否则门禁会在「顺手改」中悄悄失效。纯新增流水线不在此列，新增不等于弱化。
 cr_gate() {
     local msg="$1" paths="$2" gates others del
-    gates=$(printf '%s\n' "$paths" | sed 's/^DELETED //' | grep -E '(^|/)\.github/workflows/|[^/]*gate[^/]*\.(sh|yml|yaml)$|[^/]*check[^/]*\.sh$' || true)
+    gates=$(printf '%s\n' "$paths" | sed 's/^DELETED //' | grep -E "$CR_PLANE_RE" || true)
     [ -n "$gates" ] || return 0
-    others=$(printf '%s\n' "$paths" | sed 's/^DELETED //' | grep -vE '(^|/)\.github/workflows/|[^/]*gate[^/]*\.(sh|yml|yaml)$|[^/]*check[^/]*\.sh$' | grep -vE '\.md$' || true)
+    others=$(printf '%s\n' "$paths" | sed 's/^DELETED //' | grep -vE "$CR_PLANE_RE" | grep -vE '\.md$' || true)
     if [ -n "$others" ]; then
         cr_err "R5 门禁变更与业务变更混在同一提交，须拆分"
         return 0
     fi
-    del=$(printf '%s\n' "$paths" | grep '^DELETED ' | sed 's/^DELETED //' | grep -E '(^|/)\.github/workflows/|[^/]*gate[^/]*\.(sh|yml|yaml)$|[^/]*check[^/]*\.sh$' || true)
+    del=$(printf '%s\n' "$paths" | grep '^DELETED ' | sed 's/^DELETED //' | grep -E "$CR_PLANE_RE" || true)
     [ -n "$del" ] || return 0
     printf '%s\n' "$msg" | grep -qE "$CR_GATE_RE" || cr_err "R5 删除/弱化门禁的提交 body 缺少 'Gate-change:' 说明"
 }
