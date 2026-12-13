@@ -57,7 +57,6 @@ daemons/monit_d/src/service/service_agent_trace.c
 daemons/monit_d/src/service/service_subsystems.c
 daemons/notify_d/src/service/notify_service.c
 daemons/providers/src/core/http.c
-daemons/providers/src/core/sse.c
 daemons/sched_d/src/dag/sched_dag_engine.c
 daemons/supervisor_d/src/proc/proc.c
 daemons/think_d/src/service/think_service.c
