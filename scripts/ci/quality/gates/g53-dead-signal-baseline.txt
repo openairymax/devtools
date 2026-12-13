@@ -2,23 +2,3 @@
 # 键：W <结构体>.<字段>（只读不写）/ C <符号> (<声明头>)
 # 收敛后以 --update-baseline 重生成；新增条目须在提交信息里
 # 给出 RATCHET-JUSTIFY 并说明为何不能在本轮修掉。
-C InterlockedExchangePointer (agentrt/commons/utils/include/atomic_compat_platform.h)
-C airy_json_key_legacy (agentrt/commons/utils/string/json_key.h)
-C airy_platform_getentropy (agentrt/commons/utils/compat/unistd.h)
-C async_storage_safe_delete_file (products/memoryrovol/src/layer1_raw/async_storage_utils.h)
-C async_storage_safe_read_file (products/memoryrovol/src/layer1_raw/async_storage_utils.h)
-C async_storage_safe_write_file (products/memoryrovol/src/layer1_raw/async_storage_utils.h)
-C container_get_info (products/cupolas/src/workbench/workbench_container.h)
-C container_get_stats (products/cupolas/src/workbench/workbench_container.h)
-C container_pull_image (products/cupolas/src/workbench/workbench_container.h)
-C container_start (products/cupolas/src/workbench/workbench_container.h)
-C memory_pool_defragment (products/memoryrovol/src/memory_pool.h)
-C memory_pool_get_free_block_count (products/memoryrovol/src/memory_pool.h)
-C sc_correct_detect_truncation (agentrt/atoms/coreloopthree/src/cognition/think/foundation/sc/stream_critic_internal.h)
-W cupolas_net_stats_t.cert_errors
-W cupolas_net_stats_t.firewall_blocks
-W cupolas_net_stats_t.hostname_mismatches
-W cupolas_net_stats_t.rate_limit_hits
-W cupolas_net_stats_t.tls_failures
-W cupolas_net_stats_t.tls_handshakes
-W plugin_stats_t.memory_bytes

@@ -39,10 +39,19 @@ SKIP_DIRS = {".git", "build", "third_party", "cmake", "packaging", "latest",
              "node_modules", "__pycache__", "tests"}
 SUFFIX = ("_stats_t", "_metrics_t", "_counters_t", "_state_t")
 EXTS = (".c", ".h")
-STRIP = re.compile(r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\])*\"", re.S)
+# 字符常量必须排在字符串之前：`'"'` 是「双引号这个字符」，不是一个字符串的
+# 开头。只认字符串的剥离会把 `if (*p == '"')` 之后直到下一个真正的 `"` 之间
+# 整段代码当作字符串正文吃掉——早先 async_storage_utils.c 与 stream_critic_
+# correct.c 因此被判「零引用」，实际是定义被吞掉了，是闸门自己在说谎。
+STRIP = re.compile(r"/\*.*?\*/|//[^\n]*|'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"", re.S)
 WORD = re.compile(r"[A-Za-z_]\w*")
 TYPEDEF = re.compile(r"typedef\s+struct\s*\{")
 PROTO = re.compile(r"^\s*(?:extern\s+)?([A-Za-z_][\w\s\*]*?[\s\*])([A-Za-z_]\w+)\s*\(", re.M)
+# `return Foo(...)`、`if (Foo(...))` 与 `static int Foo(...)` 在语法上是同一形状，
+# 头文件里出现语句级调用会把被调函数当成「本仓声明的原型」。基线里
+# InterlockedExchangePointer（winnt.h 的系统 API）就是这样被误判的。
+STATEMENTS = {"return", "if", "else", "while", "for", "switch", "case", "do",
+              "goto", "break", "continue", "sizeof", "defined", "assert"}
 ACCESS = re.compile(r"(?:\.|->)\s*([a-z_]\w*)")
 # 取地址即「被填充」：`&s->f` 传给 pthread_mutex_init / memcpy 时字段会变。
 # 只看紧邻的前缀（`&s` / `&(s`），且 `&&` 不算取地址。
@@ -171,6 +180,9 @@ def proto_syms(files):
             prefix, sym = match.group(1), match.group(2)
             if sym in KEYWORDS or "static" in prefix:
                 continue
+            if prefix.split():
+                if prefix.split()[0] in STATEMENTS:
+                    continue
             found.setdefault(sym, rel)
     return found
 
@@ -224,7 +236,8 @@ def save_baseline(path, keys):
 
 
 def selftest():
-    """六向自证：只读不写判红、被写放行、零调用原型判红、有引用放行、基线内放行、两侧漂移判红。"""
+    """七向自证：只读不写判红、被写放行、零调用原型判红、有引用放行、基线内放行、
+    两侧漂移判红、字符常量后的引用不被字符串剥离吞掉。"""
     def fail(msg):
         print(f"dead-signal 自检 FAIL：{msg}", file=sys.stderr)
         return 1
@@ -234,12 +247,16 @@ def selftest():
         head = (
             "typedef struct {\n    unsigned long live_hits;\n    unsigned long dead_hits;\n"
             "    unsigned long macro_hits;\n} demo_stats_t;\n\n"
-            "int demo_used(int a);\nint demo_unused(int a);\n"
+            "int demo_used(int a);\nint demo_unused(int a);\nint demo_quoted(int a);\n"
+            "static inline int demo_probe(int a)\n{\n    if (demo_sys_a(a))\n"
+            "        return demo_sys_b(a);\n    return 0;\n}\n"
         )
         body = (
             "unsigned long x;\nvoid f(demo_stats_t *s) {\n    s->live_hits += 1;\n"
             "    AIRY_MEMCPY(s->macro_hits, &x, 8);\n"
             "    x = s->dead_hits;\n    x = demo_used(1);\n}\n"
+            "void g(const char *p) {\n    if (*p == '\"' || *p == '\\'')\n"
+            "        x = demo_quoted(2);\n}\n"
         )
         test = "void t(demo_stats_t *s) { s->dead_hits = 1; }\n"
         open(os.path.join(tmp, "mod", "demo.h"), "w", encoding="utf-8").write(head)
@@ -264,7 +281,8 @@ def selftest():
                 if got != want:
                     return fail(f"{label}：期望 {want} 实际 {got}")
     print("dead-signal 自检：PASS（只读不写判红 / 被写放行 / 零调用判红 / "
-          "有引用放行 / 基线内放行 / 两侧漂移判红）")
+          "有引用放行 / 基线内放行 / 两侧漂移判红 / 字符常量后引用可见 / "
+          "语句级调用不算原型）")
     return 0
 
 
