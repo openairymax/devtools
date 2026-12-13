@@ -1232,7 +1232,12 @@
 # cli_daemons_count，仍在同口径）；+9 = 新件 12 条 include 指令（5 + 7）
 # 减去随实现移出的 3 条 cjson 条件编译行（#ifdef / #include / #endif）。
 # RATCHET-JUSTIFY: 26e6d5ebf +9 rpc 与 stats 命令拆件的 include 结构开销
+# 2026-12-13 G24 拆件：facade 86913 → 86917（+4）。cli_cmds.c 的 /chain 与
+# /hall 视图/审计段（426 行）迁至 cmd/cli_cmd_chain.c，函数体逐字未改；
+# +4 = 新件 5 条 include 指令减原文件随渲染移出而失去使用点的 <stdlib.h>
+# 一条，无一行新逻辑。
+# RATCHET-JUSTIFY: 6effbbaaa +4 chain 与 hall 视图拆件的 include 结构开销
 core=77362
-facade=86913
+facade=86917
 cupolas=19440
 target=79999
