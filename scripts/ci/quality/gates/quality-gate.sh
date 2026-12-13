@@ -1765,6 +1765,32 @@ gate_macro52() {
     esac
 }
 
+# Gate 53: 死信号反查（0.1.21 §45.91）
+# 「设计中有、运行中为空」的两类信号：统计/状态结构体的字段全仓只有读点没有
+# 写点（读到的恒为初值），头文件声明的函数在全部 .c 中零词引用（实现再完整
+# 也不执行）。两类都曾被当成已实现（A2A 三个 task 计数与累计时延、cupolas
+# 守卫聚合层初始化），静态调用面审计抓不到，只能在装配态上被杀掉。
+# 既有条目在基线冻结（只许减不许增），基线外新增即红；判据自带六向自证。
+gate_dead_signal() {
+    section "Gate 53: Dead-Signal Audit (0.1.21 §45.91)"
+    local ds_script="${SCRIPT_DIR}/g53-dead-signal.sh"
+    if [ ! -x "$ds_script" ]; then
+        log_err "dead-signal gate script not found: ${ds_script}"
+        check_gate "DeadSignal" 1
+        return 1
+    fi
+    local rc=0
+    bash "$ds_script" --selftest 2>&1 | gate_view || rc=$?
+    if [ "$rc" -eq 0 ]; then
+        bash "$ds_script" 2>&1 | gate_view | tail -20 || rc=$?
+    fi
+    case "$rc" in
+        0) check_gate "DeadSignal" 0 ;;
+        2) log_warn "DeadSignal: env error (rc=2)"; check_gate "DeadSignal" 2 ;;
+        *) check_gate "DeadSignal" 1 ;;
+    esac
+}
+
 # ============================================================================
 # 主函数
 # ============================================================================
@@ -1789,6 +1815,7 @@ main() {
     local skip_inv10=false
     local skip_l9=false
     local skip_macro52=false
+    local skip_dead_signal=false
     local skip_stub_scan=false
     local skip_file_length=false
     local skip_clone=false
@@ -1898,6 +1925,10 @@ main() {
                 ;;
             --skip-macro52)
                 skip_macro52=true
+                shift
+                ;;
+            --skip-dead-signal)
+                skip_dead_signal=true
                 shift
                 ;;
             --skip-stub-scan)
@@ -2065,6 +2096,7 @@ main() {
                 echo "  43. Kill Switch Four Channels (0.1.20, Gate 40 gate:lab env/file/sentry/CLI)"
                 echo "  44. Ecosystem Four-Module Contract (0.1.20, Gate 46 vocab/contract/registry/skill)"
                 echo "  45. Test-Macro False-Green (0.1.21, Gate 52 unconditional-pass macros)"
+                echo "  46. Dead-Signal Audit (0.1.21, Gate 53 stats-only-read + zero-call prototypes)"
                 echo ""
                 echo "Options:"
                 echo "  --security-scan      Run only security scan"
@@ -2086,6 +2118,7 @@ main() {
                 echo "  --skip-inv10          Skip G50 INV-10 atomic-write (0.1.21 L-4) check"
                 echo "  --skip-l9             Skip G51 L-9 patch-reflow (0.1.21) check"
                 echo "  --skip-macro52        Skip Gate 52 test-macro false-green (0.1.21 S30-P1-13) check"
+                echo "  --skip-dead-signal    Skip Gate 53 dead-signal (0.1.21 §45.91) check"
                 echo "  --skip-stub-scan      Skip G6 stub scan (zero-tolerance) check"
                 echo "  --skip-file-length    Skip G24 file-length (SSoT: FILE_MAX_LINES) check"
                 echo "  --skip-clone          Skip G26 clone/duplication (target <3%) check"
@@ -2160,6 +2193,7 @@ main() {
         $skip_inv10 || gate_inv10
         $skip_l9 || gate_l9_reflow
         $skip_macro52 || gate_macro52
+        $skip_dead_signal || gate_dead_signal
         $skip_stub_scan || gate_stub_scan
         $skip_file_length || gate_file_length
         $skip_clone || gate_clone
