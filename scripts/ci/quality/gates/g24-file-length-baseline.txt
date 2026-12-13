@@ -125,5 +125,4 @@ tools/airy_cli/src/cmd/airy_cli_cmd_system.c
 tools/airy_cli/src/cmd/cli_cmds.c
 tools/airy_cli/src/cmd/cli_gw.c
 tools/airy_cli/src/core/cli_dag.c
-tools/airy_cli/src/core/cli_term.c
 tools/airy_cli/src/core/main.c

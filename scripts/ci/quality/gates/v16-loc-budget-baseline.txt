@@ -1216,7 +1216,11 @@
 # cli_render_board.c，函数体逐字未改；+9 全部是两件新文件的 include 指令，
 # 无一行新逻辑、无重复实现。
 # RATCHET-JUSTIFY: 37ba1bcc2 +9 计划与看板渲染拆件的 include 结构开销
+# 2026-12-13 G24 拆件：facade 86884 → 86893（+9）。cli_term.c 的主题块
+# （202 行）整件迁至 cli_theme.c，函数体逐字未改；+9 = 7 条 include 指令
+# + 2 条条件编译护栏，无一行新逻辑。
+# RATCHET-JUSTIFY: fb5dd026d +9 主题探测拆件的 include 结构开销
 core=77362
-facade=86884
+facade=86893
 cupolas=19440
 target=79999
