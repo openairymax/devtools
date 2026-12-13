@@ -18,7 +18,6 @@ atoms/coreloopthree/src/hook/hook_executor.c
 atoms/coreloopthree/src/loop/loop.c
 atoms/coreloopthree/src/memory/memrpc_provider.c
 atoms/coreloopthree/src/orchestrator/orchestrator.c
-atoms/coreloopthree/src/orchestrator/orchestrator_phase_llm.c
 atoms/syscall/src/agent/agent.c
 atoms/taskflow/include/taskflow_advanced.h
 atoms/taskflow/src/graph_engine.c
