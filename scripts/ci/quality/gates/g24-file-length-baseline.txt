@@ -115,7 +115,6 @@ products/cupolas/src/workbench/workbench_limits.c
 products/gateway-dispatch/src/gateway_dispatch_hall.c
 products/gateway-dispatch/src/gateway_dispatch_handler.c
 products/language-policy/src/calibrator.c
-products/memoryrovol/src/forgetting/decay.c
 products/memoryrovol/src/layer1_raw/advanced_storage.c
 products/memoryrovol/src/layer4_pattern/clustering.c
 products/memoryrovol/src/layer4_pattern/persistence.c
