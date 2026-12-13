@@ -1211,7 +1211,12 @@
 # 逐字搬至 cli_gw_fail.c，函数体零改动；+4 全部是新件的 include 指令与
 # 契约头引用，无一行新逻辑、无重复实现。
 # RATCHET-JUSTIFY: 24c818299 +4 网关失败载荷渲染拆件的 include 结构开销
+# 2026-12-13 G24 拆件：facade 86875 → 86884（+9）。cli_render.c 的静态计划
+# 列表（152 行）与单行看板（58 行）整件迁至 cli_render_plan.c /
+# cli_render_board.c，函数体逐字未改；+9 全部是两件新文件的 include 指令，
+# 无一行新逻辑、无重复实现。
+# RATCHET-JUSTIFY: 37ba1bcc2 +9 计划与看板渲染拆件的 include 结构开销
 core=77362
-facade=86875
+facade=86884
 cupolas=19440
 target=79999
