@@ -27,7 +27,6 @@ commons/platform/src/platform_paths.c
 commons/platform/src/platform_process.c
 commons/platform/src/platform_sandbox.c
 commons/platform/src/platform_sync.c
-commons/utils/cache/cache_common.c
 commons/utils/error/error_codes.h
 commons/utils/error/handler.c
 commons/utils/execution/checkpoint_persist.c
@@ -115,7 +114,6 @@ products/memoryrovol/src/layer1_raw/advanced_storage.c
 protocols/common/src/unified_protocol.c
 protocols/core/registry/src/protocol_registry.c
 protocols/standards/a2a/src/a2a_v03_adapter_auth.c
-protocols/standards/a2a/src/a2a_v03_adapter_route.c
 protocols/standards/mcp/src/mcp_transport.c
 protocols/standards/mcp/src/mcp_v1_adapter.c
 tools/airy_cli/src/chat/cli_chat_tools.c
