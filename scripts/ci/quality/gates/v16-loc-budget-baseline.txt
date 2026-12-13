@@ -1255,7 +1255,28 @@
 # 删除等清理构成净减。
 # RATCHET-JUSTIFY: 5522295b +76 gateway_d 度量域落地（并发与时延成为真实读数）
 # RATCHET-JUSTIFY: 5522295b +64 cupolas 网络限速与 TLS 校验落到真实判定
-core=77363
-facade=86993
+# 2026-12-14 G24 拆件：core 77363 -> 77372（+9），facade 86993 -> 87036（+43），
+# cupolas 不动。构成是本轮五个单文件体量拆件的 include 结构开销：函数体逐字
+# 未改，公开契约仍在原头面导出，新件只多出各自的 include 指令与头面声明，
+# 无一行新逻辑，也无实现副本。逐笔归因（有效行，按 --report 同口径实测）：
+#   ① daemons b4ff2f0c +10：maths_d 内置函数表迁至 expr/maths_funcs.c/.h；
+#   ② daemons bca7104e +13：gateway_d 的 MCP JSON-RPC 信封迁至
+#      protocol/gateway_mcp_jsonrpc.c/.h；
+#   ③ daemons 6ff11515 +3：providers 的字节累积与控制帧发射迁至
+#      core/streambuf.c；
+#   ④ commons 90922df9 +9：cache 的字符串键值编解码迁至 utils/cache/
+#      cache_string.c 与 cache_internal.h（账一）；
+#   ⑤ protocols c876da1 +17：A2A 结果投影迁至 standards/a2a/src/
+#      a2a_v03_wire.c/.h。
+# 五处拆件的动因都是 G24 单文件 500 行上限：拆分把「因不同原因变更」的代码
+# 分开，代价是 include 结构开销。增长即增长，不称"减重"；账一仍在
+# target=79999 之下（余量 2627 行）。
+# RATCHET-JUSTIFY: b4ff2f0c +10 maths_d 内置函数表拆件的新件 include 结构开销
+# RATCHET-JUSTIFY: bca7104e +13 gateway_d MCP 信封拆件的新件 include 结构开销
+# RATCHET-JUSTIFY: 6ff11515 +3 providers 字节累积与控制帧发射拆件的结构开销
+# RATCHET-JUSTIFY: 90922df9 +9 cache 字符串键值编解码拆件的 include 结构开销
+# RATCHET-JUSTIFY: c876da1 +17 A2A 结果投影拆件的新件 include 结构开销
+core=77372
+facade=87036
 cupolas=19504
 target=79999
