@@ -119,7 +119,6 @@ products/memoryrovol/src/forgetting/decay.c
 products/memoryrovol/src/layer1_raw/advanced_storage.c
 products/memoryrovol/src/layer4_pattern/clustering.c
 products/memoryrovol/src/layer4_pattern/persistence.c
-products/memoryrovol/src/monitoring.c
 products/memoryrovol/src/retrieval/cache.c
 protocols/common/src/unified_protocol.c
 protocols/core/registry/src/protocol_registry.c
