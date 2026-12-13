@@ -120,7 +120,6 @@ products/memoryrovol/src/garbage_collector.c
 products/memoryrovol/src/layer1_raw/advanced_storage.c
 products/memoryrovol/src/layer1_raw/storage.c
 products/memoryrovol/src/layer2_feature/embedder.c
-products/memoryrovol/src/layer2_feature/index.c
 products/memoryrovol/src/layer4_pattern/clustering.c
 products/memoryrovol/src/layer4_pattern/miner.c
 products/memoryrovol/src/layer4_pattern/persistence.c
