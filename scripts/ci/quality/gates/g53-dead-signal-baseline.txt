@@ -15,8 +15,6 @@ C container_start (products/cupolas/src/workbench/workbench_container.h)
 C memory_pool_defragment (products/memoryrovol/src/memory_pool.h)
 C memory_pool_get_free_block_count (products/memoryrovol/src/memory_pool.h)
 C sc_correct_detect_truncation (agentrt/atoms/coreloopthree/src/cognition/think/foundation/sc/stream_critic_internal.h)
-W airy_svc_stats_t.avg_time_ms
-W airy_svc_stats_t.current_concurrent
 W cupolas_net_stats_t.cert_errors
 W cupolas_net_stats_t.firewall_blocks
 W cupolas_net_stats_t.hostname_mismatches
