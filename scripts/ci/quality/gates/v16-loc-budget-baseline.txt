@@ -1276,7 +1276,15 @@
 # RATCHET-JUSTIFY: 6ff11515 +3 providers 字节累积与控制帧发射拆件的结构开销
 # RATCHET-JUSTIFY: 90922df9 +9 cache 字符串键值编解码拆件的 include 结构开销
 # RATCHET-JUSTIFY: c876da1 +17 A2A 结果投影拆件的新件 include 结构开销
+# 2026-12-14 G24 拆件：facade 87036 -> 87041（+5），core 与 cupolas 不动。
+# 构成是 protocols/common/src/unified_protocol.c（538 → 469）把「消息对象」
+# 侧面迁到同目录 unified_message.c：unified_message_destroy / umsg_to_json /
+# uword_count / protocol_type_from_string 四个函数体逐字未改，公开声明仍在
+# protocols/include/unified_protocol.h；新件只多出 include 指令与文件头，
+# 净增 5 有效行。协议栈创建、适配器登记与收发路由留在原文件，两侧按
+# 「对象 vs 链路」分界，不是按行数对半切。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: 见下笔 unified_message.c 拆件的 include 结构开销
 core=77372
-facade=87036
+facade=87041
 cupolas=19504
 target=79999
