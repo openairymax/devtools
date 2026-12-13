@@ -1206,7 +1206,12 @@
 # cupolas_api 的 dome_guard_deny 把"启用态管理器缺失/检查出错"纳入阻断（+3）。
 # 该增量只落在安全面既有判定路径上，未新增抽象层或并行实现。
 # RATCHET-JUSTIFY: 1aa4457 +15 守卫求值失败按阻断建议落结果并闭合放行路径
+# 2026-12-13 G24 拆件：facade 86871 → 86875（+4）。cli_gw_rpc.c 的失败载荷
+# 可读化整块（stage 中文位 / reason·hint 翻译 / 旧式载荷渲染 / fail_line）
+# 逐字搬至 cli_gw_fail.c，函数体零改动；+4 全部是新件的 include 指令与
+# 契约头引用，无一行新逻辑、无重复实现。
+# RATCHET-JUSTIFY: 24c818299 +4 网关失败载荷渲染拆件的 include 结构开销
 core=77362
-facade=86871
+facade=86875
 cupolas=19440
 target=79999
