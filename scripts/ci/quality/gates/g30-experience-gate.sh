@@ -369,6 +369,12 @@ check_cli_golden() {
 # [T11] TUI 协议面：方法名（含动态拼接模板）与 `"jsonrpc"` 信封字面量计数。
 # 输出首行 `jsonrpc <N>`，其余每行一个方法名，供检查与基线生成共用同一提取器
 # ——两处各写一份正则时，判据与台账会以不同速度漂移。
+#
+# 信封计数只统计**生产代码**：测试夹具必须能写出任意线上响应（含 5xx 非 JSON
+# 体）才能锁住诊断语义，把它们算进欠账会让「补回归」与「降欠账」互相冲突；
+# 注释行同理只描述约定不产生传输，计入会掩盖真实的手写信封。
+# 方法名提取覆盖两代构造点：`rpc_call(...)` 直发与 `rpc_envelope(<id>, "<方法>")`
+# ——信封收敛到单点后，若提取器不跟着认识新构造点，新增方法将不再进账。
 rpc_surface() {
     python3 - "$TUI_DIR/src" <<'PY'
 import pathlib
@@ -379,13 +385,19 @@ root = pathlib.Path(sys.argv[1])
 literal = [re.compile(r'rpc_call\(\s*"([A-Za-z0-9_.\-]+)"'),
            re.compile(r'cmd_ops_call\(\s*"([A-Za-z0-9_.\-]+)"'),
            re.compile(r'"method"\s*:\s*"([A-Za-z0-9_.\-]+)"'),
-           re.compile(r'send_query\(\s*"([A-Za-z0-9_.\-]+)"')]
+           re.compile(r'send_query\(\s*"([A-Za-z0-9_.\-]+)"'),
+           re.compile(r'rpc_envelope\(\s*-?\d+\s*,\s*"([A-Za-z0-9_.\-]+)"')]
 dynamic = re.compile(r'rpc_call\(\s*&?format!\(\s*"([^"]*)"')
 tokens = set()
 envelopes = 0
 for path in sorted(root.rglob('*.rs')):
     text = path.read_text(encoding='utf-8', errors='ignore')
-    envelopes += text.count('"jsonrpc"')
+    rel = path.relative_to(root).parts
+    if not any(part == 'tests' or part.startswith('tests') for part in rel):
+        for line in text.splitlines():
+            if line.lstrip().startswith('//'):
+                continue
+            envelopes += line.count('"jsonrpc"')
     for pat in literal:
         tokens.update(m.group(1) for m in pat.finditer(text))
     tokens.update('DYNAMIC:' + m.group(1) for m in dynamic.finditer(text))
