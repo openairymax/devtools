@@ -23,6 +23,4 @@ W cupolas_net_stats_t.hostname_mismatches
 W cupolas_net_stats_t.rate_limit_hits
 W cupolas_net_stats_t.tls_failures
 W cupolas_net_stats_t.tls_handshakes
-W cupolas_runtime_prot_state_t.code_hash
-W cupolas_runtime_prot_state_t.data_hash
 W plugin_stats_t.memory_bytes

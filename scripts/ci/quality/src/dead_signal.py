@@ -52,7 +52,15 @@ ADDR = re.compile(r"(?<!&)&\s*\(?\s*[\w\[\]\.>-]*$")
 WRITERS = {"memset", "memcpy", "memmove", "strcpy", "strncpy", "strcat", "strncat",
            "sprintf", "snprintf", "vsnprintf", "sscanf", "safe_strcpy", "safe_strncpy",
            "strlcpy", "strlcat", "bzero", "explicit_bzero", "secure_zero"}
-DEST = re.compile(r"([a-z_]\w*)\s*\(\s*[A-Za-z_]\w*$")
+# 工程里的写入族一律经大写宏收口（AIRY_MEMCPY/AIRY_MEMSET/…）。只认小写标识符
+# 会把 `AIRY_MEMCPY(s->h, …)` 判成只读——基线最初就把运行时完整性双哈希误
+# 判成死字段，正是这条缺口；宏按 `_MEMCPY` 这类后缀认，避免把任意大写调用
+# 当成写点而掩盖真缺陷。
+WRITE_SUFFIX = tuple("_" + name.upper() for name in WRITERS)
+UPPER_WRITERS = {name.upper() for name in WRITERS}
+# 首个实参：最后一个 `(` 之后到字段前缀之间只有一条成员链（无逗号），说明字段
+# 就是首参（目的地）；`memcpy(base, s->f, n)` 里字段是源，不算写。
+ARG0 = re.compile(r"([A-Za-z_]\w*)\s*\(\s*([\w.>\-\[\]]*)$")
 # 赋值点：允许下标（`->arr[i] = v` 与 `->arr[i]++` 都是写，数组字段的常态写点）。
 ASSIGN = re.compile(r"^(?:\s*\[[^\]\n]*\])*\s*(?:[-+*/%&|^]?=|\+\+|--)")
 FIELD = re.compile(r"^\s*(?:const\s+)?[A-Za-z_][\w\s\*]*?\b([a-z_]\w*)\s*(?:\[[^\]]*\])?\s*;", re.M)
@@ -125,6 +133,12 @@ def stats_fields(files):
     return found
 
 
+def is_writer(name):
+    """小写写入族或其大写宏形态（`AIRY_MEMCPY` 之类）都算写点。"""
+    upper = name.upper()
+    return name in WRITERS or upper in UPPER_WRITERS or upper.endswith(WRITE_SUFFIX)
+
+
 def access_tally(files):
     """一次遍历得到 {字段: [读点, 写点]}；写点含赋值/自增/取地址（经指针填充）。
 
@@ -139,8 +153,8 @@ def access_tally(files):
                 slot[1] += 1
                 continue
             head = text[:match.start()].rstrip()
-            dest = DEST.search(head[-80:])
-            if ADDR.search(head) or (dest and dest.group(1) in WRITERS):
+            dest = ARG0.search(head[-80:])
+            if ADDR.search(head) or (dest and is_writer(dest.group(1))):
                 slot[1] += 1
             else:
                 slot[0] += 1
@@ -219,10 +233,12 @@ def selftest():
         os.makedirs(os.path.join(tmp, "mod", "tests"))
         head = (
             "typedef struct {\n    unsigned long live_hits;\n    unsigned long dead_hits;\n"
-            "} demo_stats_t;\n\nint demo_used(int a);\nint demo_unused(int a);\n"
+            "    unsigned long macro_hits;\n} demo_stats_t;\n\n"
+            "int demo_used(int a);\nint demo_unused(int a);\n"
         )
         body = (
             "unsigned long x;\nvoid f(demo_stats_t *s) {\n    s->live_hits += 1;\n"
+            "    AIRY_MEMCPY(s->macro_hits, &x, 8);\n"
             "    x = s->dead_hits;\n    x = demo_used(1);\n}\n"
         )
         test = "void t(demo_stats_t *s) { s->dead_hits = 1; }\n"
