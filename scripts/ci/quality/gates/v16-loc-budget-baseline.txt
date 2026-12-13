@@ -1174,7 +1174,14 @@
 # 转调与轮换幂等/诊断判据（+6），加 include/utils.h 的声明与 stdio 引入（+2）。
 # 无一处与既有实现重复，增量全部是「三端同一轮换语义」的落地成本。
 # RATCHET-JUSTIFY: fd7ac7a +36 日志追加打开带 delete-share（Windows 轮换与 POSIX 同语义）
+# 2026-12-13 S-P0-04 残项落账：facade 86685 → 86719（+34）。model.yaml 的
+# tool_rounds 此前只被 llm_d 与 Python 侧消费，CLI 对话循环写死常量上限——
+# 用户改模型行不改变轮次预算，属「配置写了而运行期不读」。本次把取值贯通
+# 到消费点：cli_model_yaml.c +26（mr_rounds 解析 1..64、越界归 0，cli_mdl_rounds
+# 公开查询）、cli_chat.c +6（max_rounds 形参与 tool_budget 取值）、两个头文件
+# 各 +1（声明）。无一处重复实现，增量即单一取值源贯通到消费点的成本。
+# RATCHET-JUSTIFY: 06ebc1754 +34 CLI 对话轮次上限改读模型行 tool_rounds
 core=77362
-facade=86685
+facade=86719
 cupolas=19425
 target=79999
