@@ -1443,7 +1443,12 @@
 # 内部契约头 heapstore_log_internal.h；主文件降至 422 行，净 +13 为文件头、
 # 内部头守卫与跨文件原型声明。属 G24 拆件的结构开销，不称"减重"。
 # RATCHET-JUSTIFY: 812cdaa +13 heapstore_log 查询域拆件的文件头与内部头开销
-core=77444
+# 2026-12-14 G24 拆件（commons f327938a）：core 77444 -> 77452（+8）。
+# 583 行 handler.c 拆出国际化域 handler_i18n.c（180 行），主文件降至 423 行；
+# 净 +8 为拆件文件头、独立翻译单元包含区与 CMake 注释账。属 G24 拆件的
+# 结构开销，不称"减重"。
+# RATCHET-JUSTIFY: f327938a +8 错误处理国际化域拆件的文件头与包含区开销
+core=77452
 facade=87178
 cupolas=20004
 target=79999

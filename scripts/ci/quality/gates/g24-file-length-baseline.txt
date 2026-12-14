@@ -21,7 +21,6 @@ commons/platform/src/platform_process.c
 commons/platform/src/platform_sandbox.c
 commons/platform/src/platform_sync.c
 commons/utils/error/error_codes.h
-commons/utils/error/handler.c
 commons/utils/execution/checkpoint_persist.c
 commons/utils/include/atomic_compat_platform.h
 commons/utils/ipc/circuit_breaker.c
