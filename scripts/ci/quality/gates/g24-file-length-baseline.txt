@@ -83,7 +83,6 @@ products/cupolas/src/policy/dynamic_policy_engine.c
 products/cupolas/src/sanitizer/sanitizer_core.c
 products/cupolas/src/security/cupolas_network_security.c
 products/cupolas/src/security/cupolas_network_security.h
-products/cupolas/src/security/cupolas_vault_io.c
 products/cupolas/src/utils/cupolas_utils.h
 products/cupolas/src/workbench/workbench_container.c
 products/gateway-dispatch/src/gateway_dispatch_hall.c
