@@ -67,7 +67,6 @@ heapstore/src/heapstore_migration.c
 heapstore/src/heapstore_registry_sqlite.c
 heapstore/src/heapstore_trace.c
 products/cognition/src/coordinator/coord_dual.c
-products/cognition/src/ext/cognitive_evolution.c
 products/cognition/src/grad/grad_coordinator.c
 products/cognition/src/grad/grad_internal.h
 products/cognition/src/grad/grad_llm_s1_arbiter.c
