@@ -1398,7 +1398,11 @@
 # maths_d maths_service.c 552→386 行，统计引擎与模式识别拆出 maths_stats.c，
 # 净增 4 行为新文件头注释与包含声明的固定开销。
 # RATCHET-JUSTIFY: 211f1442 +4 maths_d 统计域按纯计算拆件
+# daemons 779bbc28：maths_stats.c 补 expr_eval.h 与 airy_memory.h 两个
+# 必需包含声明（拆件遗漏致 -Werror 判红，CI job 151671479256 实证），
+# facade 87110 -> 87112（+2）。
+# RATCHET-JUSTIFY: 779bbc28 +2 maths_stats 补两个必需公共包含
 core=77386
-facade=87110
+facade=87112
 cupolas=19994
 target=79999
