@@ -1377,7 +1377,12 @@
 # 平台层，公共层收敛为配置/判定/回调编排，并新增 test_workbench_limits 单测
 # （测试不入账）。+385 为双平台层与编排补齐的净行，增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: 3c4601b +385 资源限制平台层重写与统计/判定/执行补齐
+# 2026-12-14 严格合规构建修复（products 4c56cc6）：cupolas 19956 -> 19989（+33）。
+# 严格模式毒化 memset/sscanf/fscanf/malloc/free，/proc 解析改写为手工字段
+# 定界与 strtoul、零填充改用 __builtin_memset、macOS 进程表用 AIRY_MALLOC；
+# 净增 33 有效行为合规解析逻辑，增长即增长。
+# RATCHET-JUSTIFY: 4c56cc6 +33 严格合规构建下 /proc 解析与内存分配收敛
 core=77386
 facade=87102
-cupolas=19956
+cupolas=19989
 target=79999
