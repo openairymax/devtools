@@ -4,7 +4,6 @@ atoms/corekern/src/mem/alloc.c
 atoms/corekern/src/observability/observability.c
 atoms/coreloopthree/include/cognition.h
 atoms/coreloopthree/src/adapter/tool_svc_adapter.c
-atoms/coreloopthree/src/cognition/think/engine.c
 atoms/coreloopthree/src/cognition/think/engine_dispatch.c
 atoms/coreloopthree/src/cognition/think/engine_process.c
 atoms/coreloopthree/src/cognition/think/planner/llm_client.c
