@@ -1301,7 +1301,11 @@
 # 修法是给取包域开窄缝头 market_fetch.h（只声明 mkt_fetch_pkg，扇入 2），
 # 不是给门禁加豁免。13 行 = 窄缝头的 SPDX/文件头/守卫 + 安装侧受理判据。
 # RATCHET-JUSTIFY: 61326922 +13 取包域窄缝头（为满足 G13 fail-closed）
+# 2026-12-14 G24 拆件收口续：facade 87059 -> 87063（+4）。
+# 受理判据留在状态机后 install_agent 的 CCN 到 17，越 PASS 线；抽
+# mkt_pkg_stage() 修根因而非登记 Complexity 豁免，净增 4 有效行。
+# RATCHET-JUSTIFY: f9c28648 +4 取包分流抽函数（为满足 Complexity 门禁）
 core=77372
-facade=87059
+facade=87063
 cupolas=19504
 target=79999
