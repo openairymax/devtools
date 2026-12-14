@@ -1523,7 +1523,17 @@ main() {
 
     # 版本取自安装态 release.env（current 软链）或源码树 VERSION，禁止
     # 字面量——0.1.21 实机复现：安装 0.1.21 后 banner 仍打印 v0.1.9。
-    _airy_ver="$(sed -n 's/^AIRY_VERSION=//p' "${AIRY_HOME}/current/release.env" 2>/dev/null | head -1)"
+    # 读 release.env 必须先判在不在：set -e 会把「文件不存在导致 sed 退出 2」
+    # 当成致命错误，回退分支永远走不到；0.1.21 发行包实测即如此——解包目录
+    # 没有 current/release.env，bootstrap 只打两行 WARN 就以 2 静默退出，
+    # 用户看不到任何红因。
+    _airy_ver=""
+    if [[ -f "${AIRY_HOME}/current/release.env" ]]; then
+        _airy_ver="$(sed -n 's/^AIRY_VERSION=//p' "${AIRY_HOME}/current/release.env" | head -1)"
+    fi
+    # 未安装、只解包的发行物没有 current/release.env，但包根自带 VERSION；
+    # 少了这一档 banner 会打成 "unknown"，与实物版本不符。
+    [ -n "${_airy_ver}" ] || _airy_ver="$(cat "${AIRY_HOME}/VERSION" 2>/dev/null || true)"
     [ -n "${_airy_ver}" ] || _airy_ver="$(cat "${AIRYMAXHUB_ROOT}/VERSION" 2>/dev/null || true)"
     case "${_airy_ver}" in
         "")  _airy_ver="unknown" ;;
