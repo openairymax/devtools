@@ -37,7 +37,6 @@ commons/utils/observability/trace.c
 commons/utils/observability/unified_metrics.c
 commons/utils/quality/airy_quality.h
 commons/utils/types/types.h
-daemons/agent_d/src/rpc/agent_run_rpc.c
 daemons/agent_d/src/run/agent_run_exec.c
 daemons/agent_d/src/run/agent_run_loop.c
 daemons/agent_d/src/service/service_child_win.c

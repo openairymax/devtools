@@ -1315,7 +1315,12 @@
 # 下沉 plugin_types.h；净增 24 有效行来自两处 include 与新头的守卫/声明，
 # 同时把 plugin_service.h 的 src 面扇入从 7 压回 4（G13 存量超限 4 -> 3）。
 # RATCHET-JUSTIFY: 95d14ebb +24 插件注册表投影拆件的头与 include 开销
+# 2026-12-14 G24 拆件（agent_d run 入参面）：facade 87087 -> 87102（+15）。
+# agent_run_rpc.c（549 行）按「线协议 vs 处理面」拆出 agent_run_args.c/h，
+# 净增 15 有效行是两处 include、新头声明与原地面 <string.h> 的去留差；
+# G24 台账同时收敛一项（agent_run_rpc.c 已降到 370 行）。
+# RATCHET-JUSTIFY: b8e8d754 +15 agent_d 入参面拆件的头与 include 开销
 core=77372
-facade=87087
+facade=87102
 cupolas=19505
 target=79999
