@@ -10,7 +10,6 @@ atoms/coreloopthree/src/config/config_loader.c
 atoms/coreloopthree/src/config/prompt_loader.c
 atoms/coreloopthree/src/dispatch/roadmap/roadmap_sched.c
 atoms/coreloopthree/src/dispatch/roadmap/rs_multiplan.c
-atoms/coreloopthree/src/dispatch/roadmap/rs_semantic_cache.c
 atoms/coreloopthree/src/loop/loop.c
 atoms/coreloopthree/src/memory/memrpc_provider.c
 atoms/coreloopthree/src/orchestrator/orchestrator.c

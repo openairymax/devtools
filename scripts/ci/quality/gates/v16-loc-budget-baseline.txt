@@ -1422,7 +1422,13 @@
 # 接口），有效行净 +22 为新头守卫、文件头与两文件包含衔接行，属 G24 拆件的
 # 必然结构开销；公共 API 与行为不变。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: 051d6012 +22 agent.c 执行域拆件的守卫与包含衔接行
-core=77412
+# 2026-12-14 G24 拆件（atoms 146dc031）：core 77412 -> 77431（+19）。
+# 547 行 rs_semantic_cache.c 拆出 rs_semantic_cache_match.c（匹配与槽位域），
+# 键比较宏与跨文件原型并入 rs_semantic_cache_internal.h，有效行净 +19 为
+# 文件头、常量与跨文件原型声明，属 G24 拆件的必然结构开销；公共 API 与
+# 行为不变。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: 146dc031 +19 rs_semantic_cache 匹配域拆件的文件头与原型开销
+core=77431
 facade=87137
 cupolas=20004
 target=79999
