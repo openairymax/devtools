@@ -1412,7 +1412,12 @@
 # 有效行净 +4 为新头守卫与包含衔接行，属 G24 拆件的必然结构开销；
 # 行为与 API 不变。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: 30e2818f +4 airy_quality 头拆件的守卫与包含衔接行
+# 2026-12-14 cupolas_network_security.h 头拆件（products aa9f5cb0）：cupolas 19994 -> 20004（+10）。
+# 533 行头拆出 cupolas_network_security_types.h（256 行）与伞头（305 行），
+# 有效行净 +10 为新头守卫、说明注释与包含衔接行，属 G24 拆件的必然结构开销；
+# 行为与 API 不变。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: aa9f5cb0 +10 network security 类型头拆件的守卫与包含衔接行
 core=77390
 facade=87137
-cupolas=19994
+cupolas=20004
 target=79999
