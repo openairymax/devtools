@@ -28,7 +28,6 @@ commons/utils/execution/checkpoint_persist.c
 commons/utils/include/atomic_compat_platform.h
 commons/utils/ipc/circuit_breaker.c
 commons/utils/observability/alert_manager.c
-commons/utils/observability/trace.c
 commons/utils/observability/unified_metrics.c
 commons/utils/quality/airy_quality.h
 commons/utils/types/types.h

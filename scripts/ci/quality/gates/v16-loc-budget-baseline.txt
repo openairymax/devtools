@@ -1358,7 +1358,13 @@
 # platform_paths.c（607 行）按「解析域 / 文件系统副作用域」拆为
 # platform_paths.c（407 行）与 platform_paths_fs.c（209 行），解析结果
 # 经公共访问器取得；G24 台账同时退役一项（102 -> 101）。
-core=77394
+# 2026-12-14 G24 拆件（commons 追踪体系）：core 77394 -> 77386（-8）。
+# trace.c（535 行）按「内核 / 导出域」拆为 trace.c（315 行）、trace_export.c
+# （178 行）与内部契约 trace_internal.h（70 行）；同时删去 tr_mtx_* 四层
+# 包装，互斥原语直接用 platform.h 的 airy_mtx_t。全局状态仍单点定义在
+# trace.c，导出域经 tr_state() 取句柄，避免两份状态导致导出空转。
+# G24 台账再退役一项（101 -> 100）。
+core=77386
 facade=87102
 cupolas=19602
 target=79999
