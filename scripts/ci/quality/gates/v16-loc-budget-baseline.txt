@@ -1382,7 +1382,11 @@
 # 定界与 strtoul、零填充改用 __builtin_memset、macOS 进程表用 AIRY_MALLOC；
 # 净增 33 有效行为合规解析逻辑，增长即增长。
 # RATCHET-JUSTIFY: 4c56cc6 +33 严格合规构建下 /proc 解析与内存分配收敛
+# 2026-12-14 G24 拆件（products 25b8e8a）：cupolas 19989 -> 19992（+3）。
+# cupolas_runtime_protection_check.c 的 CFI 域拆到 cupolas_runtime_protection_cfi.c，
+# 源文件 555→484 行；净增 3 行为新文件头注释与包含声明的固定开销。
+# RATCHET-JUSTIFY: 25b8e8a +3 运行时保护 CFI/seccomp 按功能域拆件
 core=77386
 facade=87102
-cupolas=19989
+cupolas=19992
 target=79999
