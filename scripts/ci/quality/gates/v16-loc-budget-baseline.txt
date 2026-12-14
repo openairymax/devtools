@@ -1310,7 +1310,12 @@
 # 判定」四个纯函数迁到 cupolas_signature_label.c，机制侧撤掉 <time.h>；
 # 净增 1 有效行是新件的 include。G24 台账同时收敛一项（116 -> 115）。
 # RATCHET-JUSTIFY: 85b218f +1 cupolas 签名投影拆件的 include 开销
+# 2026-12-14 G24 拆件（tool_d 插件面）：facade 87063 -> 87087（+24）。
+# plugin_service.c（503 行）按「变更 vs 投影」拆成 service/query 两件，类型面
+# 下沉 plugin_types.h；净增 24 有效行来自两处 include 与新头的守卫/声明，
+# 同时把 plugin_service.h 的 src 面扇入从 7 压回 4（G13 存量超限 4 -> 3）。
+# RATCHET-JUSTIFY: 95d14ebb +24 插件注册表投影拆件的头与 include 开销
 core=77372
-facade=87063
+facade=87087
 cupolas=19505
 target=79999
