@@ -1438,7 +1438,12 @@
 # airy_cli_boot.h（38 行）；主文件降至 435 行，净 +21 为新文件头、跨文件
 # 原型声明与包含面开销。属 G24 拆件的结构开销，不称"减重"。
 # RATCHET-JUSTIFY: 0cee756f +21 airy_cli 启动阶段域拆件的文件头与契约头开销
-core=77431
+# 2026-12-14 G24 拆件（heapstore 812cdaa）：core 77431 -> 77444（+13）。
+# 560 行 heapstore_log.c 拆出只读查询域 heapstore_log_query.c（155 行）与
+# 内部契约头 heapstore_log_internal.h；主文件降至 422 行，净 +13 为文件头、
+# 内部头守卫与跨文件原型声明。属 G24 拆件的结构开销，不称"减重"。
+# RATCHET-JUSTIFY: 812cdaa +13 heapstore_log 查询域拆件的文件头与内部头开销
+core=77444
 facade=87178
 cupolas=20004
 target=79999

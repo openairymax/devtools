@@ -56,7 +56,6 @@ ecosystem/skills/plugins/text_summarization/src/plugin_text_summarization.c
 ecosystem/skills/plugins/web_search/src/plugin_web_search.c
 gateway/src/gateway/http1/http_gateway.c
 gateway/src/gateway/http1/http_gateway_routes.c
-heapstore/src/heapstore_log.c
 heapstore/src/heapstore_migration.c
 heapstore/src/heapstore_registry_sqlite.c
 heapstore/src/heapstore_trace.c
