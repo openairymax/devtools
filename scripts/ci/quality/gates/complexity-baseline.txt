@@ -6,7 +6,7 @@ agent-workload/agentrt/atoms/corekern/src/observability/observability.c::airy_pe
 agent-workload/agentrt/atoms/coreloopthree/src/cognition/think/engine_checkpoint.c::airy_cognition_restore_checkpoint
 agent-workload/agentrt/atoms/coreloopthree/src/orchestrator/orchestrator_memory.c::hits_json
 agent-workload/agentrt/atoms/coreloopthree/src/orchestrator/orchestrator_phase_cog.c::node_json
-agent-workload/agentrt/atoms/syscall/src/agent/agent.c::agent_unit_execute
+agent-workload/agentrt/atoms/syscall/src/agent/agent_exec.c::agent_unit_execute
 agent-workload/agentrt/atoms/syscall/src/agent/task.c::topological_sort
 agent-workload/agentrt/atoms/syscall/src/skill/skill_text.c::skill_execute_text_process
 agent-workload/agentrt/atoms/taskflow/src/graph_engine_traverse.c::graph_traverse

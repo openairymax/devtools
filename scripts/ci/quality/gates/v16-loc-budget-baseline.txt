@@ -1417,7 +1417,12 @@
 # 有效行净 +10 为新头守卫、说明注释与包含衔接行，属 G24 拆件的必然结构开销；
 # 行为与 API 不变。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: aa9f5cb0 +10 network security 类型头拆件的守卫与包含衔接行
-core=77390
+# 2026-12-14 G24 拆件（atoms 051d6012）：core 77390 -> 77412（+22）。
+# 546 行 agent.c 拆出 agent_exec.c（执行域）与 agent_internal.h（目录内私有
+# 接口），有效行净 +22 为新头守卫、文件头与两文件包含衔接行，属 G24 拆件的
+# 必然结构开销；公共 API 与行为不变。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: 051d6012 +22 agent.c 执行域拆件的守卫与包含衔接行
+core=77412
 facade=87137
 cupolas=20004
 target=79999

@@ -14,7 +14,6 @@ atoms/coreloopthree/src/dispatch/roadmap/rs_semantic_cache.c
 atoms/coreloopthree/src/loop/loop.c
 atoms/coreloopthree/src/memory/memrpc_provider.c
 atoms/coreloopthree/src/orchestrator/orchestrator.c
-atoms/syscall/src/agent/agent.c
 atoms/taskflow/include/taskflow_advanced.h
 atoms/taskflow/src/graph_engine.c
 commons/platform/src/platform.c
