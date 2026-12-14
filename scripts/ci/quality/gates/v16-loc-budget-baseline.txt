@@ -1394,7 +1394,11 @@
 # daemons daemon_main.h 拆出 daemon_declare.h，522→264 行；净增 4 行为
 # 新头守卫、文件头注释与纳入声明的固定开销。
 # RATCHET-JUSTIFY: f77afce0 +4 引导机制头按符号声明域拆件
+# 2026-12-14 G24 拆件（daemons 211f1442）：facade 87106 -> 87110（+4）。
+# maths_d maths_service.c 552→386 行，统计引擎与模式识别拆出 maths_stats.c，
+# 净增 4 行为新文件头注释与包含声明的固定开销。
+# RATCHET-JUSTIFY: 211f1442 +4 maths_d 统计域按纯计算拆件
 core=77386
-facade=87106
+facade=87110
 cupolas=19994
 target=79999
