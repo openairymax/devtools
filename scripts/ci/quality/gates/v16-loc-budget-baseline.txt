@@ -1320,7 +1320,9 @@
 # 净增 15 有效行是两处 include、新头声明与原地面 <string.h> 的去留差；
 # G24 台账同时收敛一项（agent_run_rpc.c 已降到 370 行）。
 # RATCHET-JUSTIFY: b8e8d754 +15 agent_d 入参面拆件的头与 include 开销
-core=77372
+# r96：hook 面判定合并与上下文投影归位（`hook_executor.c` 537 → 487 行），
+# 投影改用导出面既有的类型名表，core 净减 3 行 → 77369，随本批次收敛。
+core=77369
 facade=87102
 cupolas=19505
 target=79999
