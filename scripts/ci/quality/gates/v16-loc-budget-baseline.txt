@@ -1402,7 +1402,12 @@
 # 必需包含声明（拆件遗漏致 -Werror 判红，CI job 151671479256 实证），
 # facade 87110 -> 87112（+2）。
 # RATCHET-JUSTIFY: 779bbc28 +2 maths_stats 补两个必需公共包含
+# 2026-12-14 maths_d 复杂度整改（daemons 1c436415）：facade 87112 -> 87137（+25）。
+# maths_stats.c 的 maths_stats_dispatch（CCN 17）与 maths_d_recognize（CCN 25）
+# 越过 CCN 15 阈值触发 Quality Gates 判红；改表驱动操作查找与小 helper 拆解，
+# 行为与错误文案不变，属复杂度门禁整改的必然行数开销。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: 1c436415 +25 maths_stats 表驱动与 helper 拆解降复杂度
 core=77386
-facade=87112
+facade=87137
 cupolas=19994
 target=79999
