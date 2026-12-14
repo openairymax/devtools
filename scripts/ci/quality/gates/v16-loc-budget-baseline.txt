@@ -1366,5 +1366,5 @@
 # G24 台账再退役一项（101 -> 100）。
 core=77386
 facade=87102
-cupolas=19583
+cupolas=19566
 target=79999
