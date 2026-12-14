@@ -1284,7 +1284,14 @@
 # 净增 5 有效行。协议栈创建、适配器登记与收发路由留在原文件，两侧按
 # 「对象 vs 链路」分界，不是按行数对半切。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: 见下笔 unified_message.c 拆件的 include 结构开销
+# 2026-12-14 G24 拆件：facade 87041 -> 87044（+3），core 与 cupolas 不动。
+# 构成是 daemons/market_d/src/service/market_service_install.c（505 → 420）把
+# 「取包」侧面迁到同目录 market_install_fetch.c（98 行）：curl/tar 子进程装载、
+# POSIX/Windows 分支与包源判定逐字未改，接口收窄为 (repo, dir, id)；新件净增
+# 3 有效行（include 指令与文件头）。安装状态机留在原文件，两侧按「状态机 vs
+# 取包」分界，不是按行数对半切。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: 1813f1e3 +3 market_d 取包拆件的 include 结构开销
 core=77372
-facade=87041
+facade=87044
 cupolas=19504
 target=79999
