@@ -1390,7 +1390,11 @@
 # cupolas_vault_io.c 的导入域拆到 cupolas_vault_import.c，源文件 564→180 行；
 # 净增 2 行为新文件头注释与包含声明的固定开销。
 # RATCHET-JUSTIFY: 6016b87 +2 vault 导出/导入按功能域拆件
+# 2026-12-14 G24 拆件（agentrt f77afce0）：facade 87102 -> 87106（+4）。
+# daemons daemon_main.h 拆出 daemon_declare.h，522→264 行；净增 4 行为
+# 新头守卫、文件头注释与纳入声明的固定开销。
+# RATCHET-JUSTIFY: f77afce0 +4 引导机制头按符号声明域拆件
 core=77386
-facade=87102
+facade=87106
 cupolas=19994
 target=79999
