@@ -40,7 +40,6 @@ daemons/common/src/svc/svc_model_defaults.c
 daemons/gateway_d/src/svc.c
 daemons/llm_d/src/rpc/methods.c
 daemons/llm_d/src/rpc/service.c
-daemons/maths_d/src/core/maths_service.c
 daemons/mem_d/src/engine/cache.c
 daemons/mem_d/src/engine/compress.c
 daemons/mem_d/src/engine/ledger.c
