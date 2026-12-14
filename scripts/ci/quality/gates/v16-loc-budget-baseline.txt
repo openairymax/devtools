@@ -1458,7 +1458,13 @@
 # 降至 494 行；净 +14 为新文件头、独立包含守卫与自包含包含面开销。属 G24
 # 拆件结构开销，公共包含面与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: c9cb9c70 +14 oom daemon 回调域头拆件的文件头与包含守卫开销
+# 2026-12-15 G24 拆件（protocols 7e73bbe）：facade 87178 -> 87191（+13）。
+# 564 行 protocol_registry.c 拆出查询与报告域 protocol_registry_query.c
+# （255 行）与共享结构头 proto_registry_internal.h（27 行），主文件降至
+# 324 行；净 +13 为新文件头、内部头守卫与独立翻译单元包含区开销。属 G24
+# 拆件结构开销，公共头与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: 7e73bbe +13 协议注册查询域拆件的文件头与内部头开销
 core=77471
-facade=87178
+facade=87191
 cupolas=20004
 target=79999

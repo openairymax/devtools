@@ -74,7 +74,6 @@ products/cupolas/src/workbench/workbench_container.c
 products/gateway-dispatch/src/gateway_dispatch_hall.c
 products/language-policy/src/calibrator.c
 products/memoryrovol/src/layer1_raw/advanced_storage.c
-protocols/core/registry/src/protocol_registry.c
 protocols/standards/a2a/src/a2a_v03_adapter_auth.c
 protocols/standards/mcp/src/mcp_transport.c
 tools/airy_cli/src/chat/cli_chat_tools.c
