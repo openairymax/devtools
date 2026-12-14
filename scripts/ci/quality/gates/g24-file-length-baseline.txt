@@ -78,7 +78,6 @@ products/cognition/src/grad/grad_llm_s2_plan.c
 products/cognition/src/grad/grad_verdict.c
 products/cognition/src/grad/grad_verifier.c
 products/cognition/src/planner/ml_planner.c
-products/cognition/src/planner/reflective.c
 products/cupolas/daemon/src/service.c
 products/cupolas/daemon/src/svc_canary.c
 products/cupolas/src/audit/audit_logger.c
@@ -89,9 +88,7 @@ products/cupolas/src/sanitizer/sanitizer_core.c
 products/cupolas/src/security/cupolas_network_security.c
 products/cupolas/src/security/cupolas_network_security.h
 products/cupolas/src/security/cupolas_runtime_protection_check.c
-products/cupolas/src/security/cupolas_runtime_protection.h
 products/cupolas/src/security/cupolas_vault_io.c
-products/cupolas/src/security/cupolas_vault_keyring.c
 products/cupolas/src/utils/cupolas_utils.h
 products/cupolas/src/workbench/workbench_container.c
 products/cupolas/src/workbench/workbench_limits.c
