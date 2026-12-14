@@ -659,17 +659,32 @@ check_daemon_health_tcp() {
     return $?
 }
 
-# 进程归属校验：进程表里必须存在本部署目录（AGENTRT_BINDIR）拉起的同名
-# daemon。仅端口/socket 可达不足以证明归属——其他 AIRY_HOME 的同名实例
-# 占用同一端口时，本实例 bind 失败退出，探针仍会打到别家端口并误判
-# ONLINE（2026-12-07 285H 实证：旧 p021-home 集群占用 8080，新集群
-# gateway_d 缺失，bootstrap 仍报 All daemons ONLINE）。
+# 本部署二进制的合法落点：-b 指定的外部构建树，以及 sup_bin_link 归位后的
+# 安装根 bin。两处都是「本 AIRY_HOME 的二进制」——supervisor 固定按
+# $AIRY_HOME/bin/<name> 解析子进程，只认 AGENTRT_BINDIR 会把监管域实例
+# 判成别家（2026-12-14 285H 实证：-b 指外部构建树时 sup_bin_link 已把实体
+# 复制归位，健康检查仍按构建树匹配进程，monit_d 启动健康却判 FAILED，
+# bootstrap 在 Layer 0 整体回滚）。
+deploy_bin_dirs() {
+    printf '%s\n' "${AGENTRT_BINDIR}"
+    [[ "${AIRY_HOME}/bin" == "${AGENTRT_BINDIR}" ]] || printf '%s\n' "${AIRY_HOME}/bin"
+}
+
+# 进程归属校验：进程表里必须存在本部署目录拉起的同名 daemon。仅端口/socket
+# 可达不足以证明归属——其他 AIRY_HOME 的同名实例占用同一端口时，本实例
+# bind 失败退出，探针仍会打到别家端口并误判 ONLINE（2026-12-07 285H 实证：
+# 旧 p021-home 集群占用 8080，新集群 gateway_d 缺失，bootstrap 仍报
+# All daemons ONLINE）。
 # pgrep 缺失的受限环境放弃归属校验，保持原有可达性语义。
 daemon_owned_alive() {
     local name="$1"
     local bin_name="${DAEMON_BIN_NAME[$name]:-$name}"
     command -v pgrep >/dev/null 2>&1 || return 0
-    pgrep -f "${AGENTRT_BINDIR}/${bin_name}" >/dev/null 2>&1
+    local dir
+    while IFS= read -r dir; do
+        pgrep -f "${dir}/${bin_name}" >/dev/null 2>&1 && return 0
+    done < <(deploy_bin_dirs)
+    return 1
 }
 
 # 端口监听者 PID（ss 不可用或无权限时输出空串）
@@ -679,13 +694,17 @@ port_listener_pid() {
         | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2 || true
 }
 
-# PID 是否属于本部署目录（/proc/<pid>/exe 解析后指向 AGENTRT_BINDIR）
+# PID 是否属于本部署目录（/proc/<pid>/exe 解析后指向 deploy_bin_dirs 之一）
 pid_belongs_to_deploy() {
     local pid="$1"
     [[ -n "$pid" ]] || return 1
-    local exe
+    local exe dir
     exe="$(readlink -f "/proc/${pid}/exe" 2>/dev/null || true)"
-    [[ -n "$exe" && "$exe" == "${AGENTRT_BINDIR}/"* ]]
+    [[ -n "$exe" ]] || return 1
+    while IFS= read -r dir; do
+        [[ "$exe" == "${dir}/"* ]] && return 0
+    done < <(deploy_bin_dirs)
+    return 1
 }
 
 check_daemon_health() {
@@ -928,14 +947,16 @@ sup_write_decl() {
 }
 
 # supervisor 以 $AIRY_HOME/bin/<name> 固定解析子进程（decl.c add_proc），
-# -b 指定外部二进制目录时把实体复制归位（含 supervisor_d 自身），保证
-# 监管域可达且安装根自持。
+# -b 指定外部二进制目录时把实体复制归位（含 supervisor_d 自身与直启域
+# maths_d），保证监管域与直启域都可达、安装根自持。直启域漏归位会让
+# 「-b 首启成功、下次无 -b 启动 maths_d 缺件」以另一种形态复发。
 sup_bin_link() {
     local home_bin="${AIRY_HOME}/bin"
     [[ "${AGENTRT_BINDIR}" == "${home_bin}" ]] && return 0
     mkdir -p "$home_bin"
     local d
-    for d in "${SUP_BIN_NAME}" "${SUP_CORE_DAEMONS[@]}" "${SUP_AUX_DAEMONS[@]}"; do
+    for d in "${SUP_BIN_NAME}" "${SUP_CORE_DAEMONS[@]}" "${SUP_AUX_DAEMONS[@]}" \
+             "${SUP_DIRECT_DAEMONS[@]}"; do
         [[ -x "${AGENTRT_BINDIR}/${d}" ]] || continue
         sup_bin_put "${AGENTRT_BINDIR}/${d}" "${home_bin}/${d}"
     done
