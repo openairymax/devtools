@@ -1347,7 +1347,14 @@
 # 各自单独包含都自洽。逻辑与声明逐字保留，净增 5 有效行是守卫与 include 的
 # 结构开销。G24 台账同时退役一项（103 -> 102）。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: 61f883d8 +5 heapstore 指标契约独立成头的守卫与 include 开销
-core=77388
+# 2026-12-14 并发首启竞态修复（heapstore 0405e5e）：core 77388 -> 77395（+7）。
+# 285H 实机 5 个 core daemon 并发首启复现 schema version check FAILED 与
+# registry init failed(err=-8)：临时文件固定名被先到者 rename 走后 rename
+# ENOENT，且 SQLite 建表无忙等直接 SQLITE_BUSY。修法是临时名带 pid 与
+# sqlite3_busy_timeout，净增 7 有效行（含 _WIN32 分支的 pid 取法与一处
+# include），回归用例在 tests/ 不入账。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: 0405e5e +7 heapstore 并发首启竞态修复的 pid 隔离与忙等设置
+core=77395
 facade=87102
 cupolas=19602
 target=79999
