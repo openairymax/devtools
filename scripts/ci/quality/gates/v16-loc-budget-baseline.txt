@@ -1433,7 +1433,12 @@
 # 构造域）与 service_child_win_internal.h；主文件降至 453 行，净 +20 为
 # 新文件头、内部契约头与包含面开销。属 G24 拆件的结构开销，不称"减重"。
 # RATCHET-JUSTIFY: 8ca6bbe2 +20 service_child_win 命令行构造域拆件的文件头与内部头开销
+# 2026-12-14 G24 拆件（agentrt 0cee756f）：facade 87157 -> 87178（+21）。
+# 552 行 airy_cli main.c 拆出启动阶段 airy_cli_boot.c（140 行）与公共契约头
+# airy_cli_boot.h（38 行）；主文件降至 435 行，净 +21 为新文件头、跨文件
+# 原型声明与包含面开销。属 G24 拆件的结构开销，不称"减重"。
+# RATCHET-JUSTIFY: 0cee756f +21 airy_cli 启动阶段域拆件的文件头与契约头开销
 core=77431
-facade=87157
+facade=87178
 cupolas=20004
 target=79999
