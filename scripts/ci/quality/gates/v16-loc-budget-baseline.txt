@@ -1291,7 +1291,12 @@
 # 3 有效行（include 指令与文件头）。安装状态机留在原文件，两侧按「状态机 vs
 # 取包」分界，不是按行数对半切。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: 1813f1e3 +3 market_d 取包拆件的 include 结构开销
+# 2026-12-14 G24 拆件续：facade 87044 -> 87046（+2）。
+# protocols/standards/mcp/src/mcp_v1_adapter.c（524 → 375）把四个 register_*
+# 登记域迁到 mcp_v1_adapter_registry.c（162 行），与 a2a 适配器的
+# 「一域一件」体例对齐；净增 2 有效行来自新件的 include 与文件头。
+# RATCHET-JUSTIFY: 13c8f2f +2 mcp 登记域拆件的 include 结构开销
 core=77372
-facade=87044
+facade=87046
 cupolas=19504
 target=79999
