@@ -1334,7 +1334,14 @@
 # （run 49214161856 里 cupolas_net_stats_tests 两次 0.00s 退出）。写法已在
 # 0c1ba88 -> 3c2ce5c 收敛 6 行，剩余 27 行为该修复的最小实现面。
 # RATCHET-JUSTIFY: 3c2ce5c +27 TLS 握手期 SIGPIPE 屏蔽的最小实现面
+# 2026-12-14 G24 拆件（cupolas 两件）：cupolas 19532 -> 19602（+70）。
+# runtime_protection.h 511 行按四个实现单元切成 types/memory/check/integrity
+# 四张契约 + 伞头（+46：五处 include、守卫与 extern "C" 的结构开销，声明逐字
+# 保留，包含关系单向）；vault_keyring.c 513 行把 secret-service 后端拆成独立
+# TU、共享常量与 kr_write_all 下沉内部头（+24：两侧 include 与内部头守卫）。
+# 增长即增长，不称"减重"；G24 台账同时退役三项（106 -> 103）。
+# RATCHET-JUSTIFY: 27a5dd7 +70 Runtime Protection/keyring 拆件的头与 include 开销
 core=77383
 facade=87102
-cupolas=19532
+cupolas=19602
 target=79999
