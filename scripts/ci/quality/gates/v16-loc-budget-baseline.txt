@@ -1296,7 +1296,12 @@
 # 登记域迁到 mcp_v1_adapter_registry.c（162 行），与 a2a 适配器的
 # 「一域一件」体例对齐；净增 2 有效行来自新件的 include 与文件头。
 # RATCHET-JUSTIFY: 13c8f2f +2 mcp 登记域拆件的 include 结构开销
+# 2026-12-14 G24 拆件收口：facade 87046 -> 87059（+13）。
+# 拆件把 market_service_internal.h 的 src 面扇入抬到 6，触发 G13 fail-closed；
+# 修法是给取包域开窄缝头 market_fetch.h（只声明 mkt_fetch_pkg，扇入 2），
+# 不是给门禁加豁免。13 行 = 窄缝头的 SPDX/文件头/守卫 + 安装侧受理判据。
+# RATCHET-JUSTIFY: 61326922 +13 取包域窄缝头（为满足 G13 fail-closed）
 core=77372
-facade=87046
+facade=87059
 cupolas=19504
 target=79999
