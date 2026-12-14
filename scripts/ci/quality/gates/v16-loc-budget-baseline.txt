@@ -1428,7 +1428,12 @@
 # 文件头、常量与跨文件原型声明，属 G24 拆件的必然结构开销；公共 API 与
 # 行为不变。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: 146dc031 +19 rs_semantic_cache 匹配域拆件的文件头与原型开销
+# 2026-12-14 G24 拆件（daemons 8ca6bbe2）：facade 87137 -> 87157（+20）。
+# 542 行 service_child_win.c 拆出 service_child_win_cmd.c（Windows 命令行
+# 构造域）与 service_child_win_internal.h；主文件降至 453 行，净 +20 为
+# 新文件头、内部契约头与包含面开销。属 G24 拆件的结构开销，不称"减重"。
+# RATCHET-JUSTIFY: 8ca6bbe2 +20 service_child_win 命令行构造域拆件的文件头与内部头开销
 core=77431
-facade=87137
+facade=87157
 cupolas=20004
 target=79999
