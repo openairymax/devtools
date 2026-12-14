@@ -1369,7 +1369,15 @@
 # 链尾前提（含失败回滚与 OOM 兜底统一入口）；+5 为加锁提交函数与错误码头
 # 的净行，测试在 tests/ 不入账。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: e596815 +5 审计链封链与写盘原子提交的提交函数与失败回滚
+# 2026-12-14 资源限制平台层重写（products 3c4601b）：cupolas 19571 -> 19956（+385）。
+# 根因缺陷无法局部修补：原实现把 rlim_cur 误设硬上限、CPU 毫秒放大千倍、线程
+# 数误用 RLIMIT_NPROC、统计字段大面积空缺、check 不按模式区分且回调不触发、
+# detach 误杀自身、cpu_weight 未落 OS。拆出 POSIX（setrlimit/setpriority 与
+# /proc、Mach、sysctl 采集）与 Windows（Job Object、优先级类、Win32 采集）双
+# 平台层，公共层收敛为配置/判定/回调编排，并新增 test_workbench_limits 单测
+# （测试不入账）。+385 为双平台层与编排补齐的净行，增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: 3c4601b +385 资源限制平台层重写与统计/判定/执行补齐
 core=77386
 facade=87102
-cupolas=19571
+cupolas=19956
 target=79999
