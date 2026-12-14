@@ -34,7 +34,6 @@ commons/utils/types/types.h
 daemons/agent_d/src/run/agent_run_exec.c
 daemons/agent_d/src/run/agent_run_loop.c
 daemons/agent_d/src/service/service_child_win.c
-daemons/common/include/daemon_main.h
 daemons/common/src/daemon/daemon_rpc_client.c
 daemons/common/src/security/daemon_security_rotate.c
 daemons/common/src/svc/svc_model_defaults.c
