@@ -1341,7 +1341,13 @@
 # TU、共享常量与 kr_write_all 下沉内部头（+24：两侧 include 与内部头守卫）。
 # 增长即增长，不称"减重"；G24 台账同时退役三项（106 -> 103）。
 # RATCHET-JUSTIFY: 27a5dd7 +70 Runtime Protection/keyring 拆件的头与 include 开销
-core=77383
+# 2026-12-14 G24 拆件（heapstore 运维面契约）：core 77383 -> 77388（+5）。
+# heapstore.h 520 行过 G24 硬线，把指标/熔断的两组结构与四个原语迁到
+# heapstore_metrics.h（51 行），核心头在枚举定义完成后反向包含，两条入口
+# 各自单独包含都自洽。逻辑与声明逐字保留，净增 5 有效行是守卫与 include 的
+# 结构开销。G24 台账同时退役一项（103 -> 102）。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: 61f883d8 +5 heapstore 指标契约独立成头的守卫与 include 开销
+core=77388
 facade=87102
 cupolas=19602
 target=79999
