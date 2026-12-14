@@ -87,7 +87,6 @@ products/cupolas/src/security/cupolas_runtime_protection_check.c
 products/cupolas/src/security/cupolas_vault_io.c
 products/cupolas/src/utils/cupolas_utils.h
 products/cupolas/src/workbench/workbench_container.c
-products/cupolas/src/workbench/workbench_limits.c
 products/gateway-dispatch/src/gateway_dispatch_hall.c
 products/language-policy/src/calibrator.c
 products/memoryrovol/src/layer1_raw/advanced_storage.c
