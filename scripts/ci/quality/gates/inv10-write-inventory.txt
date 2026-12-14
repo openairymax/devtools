@@ -49,5 +49,5 @@ agent-workload/products/cupolas/src/audit/audit_overflow_io.c	5bd38b35	append	ov
 agent-workload/products/cupolas/src/audit/audit_rotator.c	5c579bc5	append	cupolas_audit_open_current_file：审计日志追加打开，尺寸用于轮转判据
 agent-workload/products/cupolas/src/security/cupolas_runtime_protection_memory.c	3c751d9f	exempt	写 /proc/sys/kernel/randomize_va_space 内核开关，非文件数据持久化
 agent-workload/products/cupolas/src/security/cupolas_vault_keyring.c	6f218edb	reviewed	kr 文件降级后端：凭据以 0600 直写目标路径，写失败即 unlink 半成品，不覆盖既有凭证状态（与 vault_export 同口径）
-agent-workload/products/cupolas/src/security/cupolas_vault_keyring.c	fdab434a	exempt	secret-tool 子进程 stdout/stderr 重定向 /dev/null，评审结果经 pipe 回传
+agent-workload/products/cupolas/src/security/cupolas_vault_keyring_secret.c	fdab434a	exempt	secret-tool 子进程 stdout/stderr 重定向 /dev/null，评审结果经 pipe 回传
 agent-workload/products/cupolas/src/security/cupolas_vault_io.c	2c7dd723	reviewed	cupolas_vault_export：一次性加密容器直接写调用方路径，各失败分支 remove 半成品，不覆盖既有凭证状态
