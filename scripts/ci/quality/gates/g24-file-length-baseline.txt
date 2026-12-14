@@ -19,7 +19,6 @@ atoms/taskflow/include/taskflow_advanced.h
 atoms/taskflow/src/graph_engine.c
 commons/platform/src/platform.c
 commons/platform/src/platform_compat.c
-commons/platform/src/platform_paths.c
 commons/platform/src/platform_process.c
 commons/platform/src/platform_sandbox.c
 commons/platform/src/platform_sync.c

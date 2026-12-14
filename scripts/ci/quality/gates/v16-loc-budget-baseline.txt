@@ -1354,7 +1354,11 @@
 # sqlite3_busy_timeout，净增 7 有效行（含 _WIN32 分支的 pid 取法与一处
 # include），回归用例在 tests/ 不入账。增长即增长，不称"减重"。
 # RATCHET-JUSTIFY: 0405e5e +7 heapstore 并发首启竞态修复的 pid 隔离与忙等设置
-core=77395
+# 2026-12-14 G24 拆件（commons 路径体系）：core 77395 -> 77394（-1）。
+# platform_paths.c（607 行）按「解析域 / 文件系统副作用域」拆为
+# platform_paths.c（407 行）与 platform_paths_fs.c（209 行），解析结果
+# 经公共访问器取得；G24 台账同时退役一项（102 -> 101）。
+core=77394
 facade=87102
 cupolas=19602
 target=79999
