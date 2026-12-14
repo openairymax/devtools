@@ -1322,7 +1322,19 @@
 # RATCHET-JUSTIFY: b8e8d754 +15 agent_d 入参面拆件的头与 include 开销
 # r96：hook 面判定合并与上下文投影归位（`hook_executor.c` 537 → 487 行），
 # 投影改用导出面既有的类型名表，core 净减 3 行 → 77369，随本批次收敛。
-core=77369
+# 2026-12-14 G24 拆件（cognition 双思考族）：core 77369 -> 77383（+14）。
+# llm_client.c 508 行过 G24 硬线，把 #ifndef MEMORYROVOL_OSS 整族迁到
+# llm_dual_think.c（205 行），共享面收敛到新内部头 llm_client_internal.h；
+# 逻辑逐行保留，净增 14 有效行是两处 include、新头守卫与跨件声明的结构开销。
+# G24 台账同时退役一项（107 -> 106）。增长即增长，不称"减重"。
+# RATCHET-JUSTIFY: f64f5aaf +14 双思考族拆件的 include 与内部头开销
+# 2026-12-14 TLS 握手 SIGPIPE 修复：cupolas 19505 -> 19532（+27）。
+# 这不是结构开销，是真实健壮性新增：握手前 SIG_BLOCK、挂起时 sigwait 取走、
+# 再恢复原掩码，修的是「对端先关连接就让调用进程被杀」的真实缺陷
+# （run 49214161856 里 cupolas_net_stats_tests 两次 0.00s 退出）。写法已在
+# 0c1ba88 -> 3c2ce5c 收敛 6 行，剩余 27 行为该修复的最小实现面。
+# RATCHET-JUSTIFY: 3c2ce5c +27 TLS 握手期 SIGPIPE 屏蔽的最小实现面
+core=77383
 facade=87102
-cupolas=19505
+cupolas=19532
 target=79999
