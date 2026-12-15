@@ -1,4 +1,3 @@
-atoms/corekern/src/ipc/binder_channel.c
 atoms/corekern/src/observability/observability.c
 atoms/coreloopthree/include/cognition.h
 atoms/coreloopthree/src/adapter/tool_svc_adapter.c
