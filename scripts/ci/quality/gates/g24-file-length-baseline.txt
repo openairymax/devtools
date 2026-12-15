@@ -33,7 +33,6 @@ daemons/mem_d/src/engine/cache.c
 daemons/mem_d/src/engine/compress.c
 daemons/monit_d/src/service/service_agent_trace.c
 daemons/notify_d/src/service/notify_service.c
-daemons/providers/src/core/http.c
 daemons/supervisor_d/src/proc/proc.c
 daemons/think_d/src/service/think_service.c
 daemons/tool_d/src/builtin/builtin_net_search.c

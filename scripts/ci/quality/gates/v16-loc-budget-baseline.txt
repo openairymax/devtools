@@ -1520,7 +1520,12 @@ core=77553
 # 下沉为窄头 network_prelude.h，builtin_net_guard.c 改引窄头；净 +4 为独立
 # 头文件守卫与包含区开销，无功能变化，公共头与 ABI 不变。
 # RATCHET-JUSTIFY: 15064468 +4 网络平台底屏窄头拆件的守卫与包含区开销
-facade=87270
+# 2026-12-15 G24 拆件（daemons 64592e69）：facade 87270 -> 87280（+10）。
+# 594 行 providers/src/core/http.c 拆出请求装配与出网分发域 http_exec.c
+# （183 行），主文件降至 433 行；净 +10 为独立翻译单元文件头与包含区开销。
+# 公共头 provider_http.h 与传输 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: 64592e69 +10 请求装配与出网分发域拆件的包含区开销
+facade=87280
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
