@@ -1582,7 +1582,12 @@ core=77617
 # src 面 6 -> 5）。净 +46 为独立翻译单元文件头、窄头守卫与包含区开销。
 # 公共头经 gateway_service.h 传递包含，配置语义与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 553f0739 +46 配置域拆件与 G13 配置窄头的文件头、守卫与包含区开销
-facade=87385
+# 2026-12-15 G24 拆件（daemons 55a18061）：facade 87385 -> 87391（+6）。
+# 631 行 tool_d/src/builtin/builtin_net_search.c 拆出纯文本/查询/JSON 解析域
+# builtin_net_parse.c（366 行），主文件降至 290 行；净 +6 为独立翻译单元文件头
+# 与包含区开销。公共头与搜索语义/错误语义不变，不称"减重"。
+# RATCHET-JUSTIFY: 55a18061 +6 搜索文本解析域拆件的文件头与包含区开销
+facade=87391
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
