@@ -32,7 +32,6 @@ daemons/tool_d/src/job/tool_job.c
 ecosystem/skills/plugins/data_analysis/src/plugin_data_analysis.c
 ecosystem/skills/plugins/security_audit/src/plugin_security_audit.c
 ecosystem/skills/plugins/web_search/src/plugin_web_search.c
-gateway/src/gateway/http1/http_gateway_routes.c
 products/cognition/src/coordinator/coord_dual.c
 products/cognition/src/grad/grad_coordinator.c
 products/cognition/src/grad/grad_internal.h
