@@ -57,7 +57,6 @@ products/cognition/src/grad/grad_verdict.c
 products/cognition/src/grad/grad_verifier.c
 products/cupolas/daemon/src/service.c
 products/cupolas/src/guards/guard_core.c
-products/cupolas/src/guards/safety_guard_check.c
 products/cupolas/src/utils/cupolas_utils.h
 products/cupolas/src/workbench/workbench_container.c
 products/language-policy/src/calibrator.c

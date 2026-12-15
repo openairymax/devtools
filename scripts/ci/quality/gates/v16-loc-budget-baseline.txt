@@ -1536,5 +1536,8 @@ facade=87270
 # 共享头 sanitizer_internal.h，主文件降至 377 行；净 +14 为拆件文件头、
 # 内部头守卫与独立翻译单元包含区开销。公共头与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 821a622 +14 转义域拆件的文件头与内部头开销
-cupolas=20039
+# 2026-12-15 G24 拆件（products a2d3fa9a）：cupolas 20039 -> 20031（-8）。
+# 697 行 safety_guard_check.c 拆出默认守卫策略域 safety_guard_defaults.c
+# （305 行），主文件降至 388 行；默认分发聚合取代原类型分派表，净 -8。
+cupolas=20031
 target=79999
