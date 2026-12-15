@@ -1633,7 +1633,13 @@ core=77629
 # 于内部复用头。净 +28 为拆件文件头、契约头守卫、声明区与独立翻译
 # 单元包含区开销。公共头、作业语义与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 065771e3 +28 作业句柄落盘域拆件的文件头、契约头与包含区开销
-facade=87460
+# 2026-12-15 G24 拆件（daemons 0c14a904）：facade 87460 -> 87470（+10）。
+# 689 行 notify_d/src/service/notify_service.c 拆出广播域 notify_broadcast.c
+# （205 行）与 RPC 分派域 notify_rpc.c（297 行），主文件降至 210 行；跨件
+# 仅经公共头衔接、无内部契约头。净 +10 为拆件文件头与独立翻译单元包含区
+# 开销。公共头、通知语义与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: 0c14a904 +10 通知广播与分派域拆件的文件头与包含区开销
+facade=87470
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
