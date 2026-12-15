@@ -13,8 +13,9 @@
 #
 # 断言（封闭世界，新增阶段未分类即红）：
 #   A1 阶段域完备：grad_stage_e 恰 8 值 0..7 且 stats 有 stage 申报位
-#   A2 生产者可达：7 个非 NONE 阶段在 grad_run/grad_coordinator 均有赋值；
-#      未收敛且无更早归因时出口兜底申报 loop（否则"哪一步"留空）
+#   A2 生产者可达：7 个非 NONE 阶段在 grad_run 与协调器域（grad_coordinator/
+#      grad_coord_exec/grad_coord_arb/grad_coord_hist）均有赋值；未收敛且无
+#      更早归因时出口兜底申报 loop（否则"哪一步"留空）
 #   B1 用例完备：≥5 种失败组合、≥4 个不同阶段各有构造用例
 #   B2 三元组齐备：每个断言 status 的用例必须同时断言返回码与 stage
 #      （只断言 status 则"哪一步失败"无人取证）
@@ -38,7 +39,11 @@ PROJECT_ROOT="${G35_ROOT:-$(cd "$SCRIPT_DIR/../../../../.." && pwd)}"
 AW="${PROJECT_ROOT}/agent-workload"
 HDR="${AW}/agentrt/atoms/coreloopthree/include/grad.h"
 RUN="${AW}/products/cognition/src/grad/grad_run.c"
-COORD="${AW}/products/cognition/src/grad/grad_coordinator.c"
+COORD_DIR="${AW}/products/cognition/src/grad"
+COORD="${COORD_DIR}/grad_coordinator.c"
+COORD_EXEC="${COORD_DIR}/grad_coord_exec.c"
+COORD_ARB="${COORD_DIR}/grad_coord_arb.c"
+COORD_HIST="${COORD_DIR}/grad_coord_hist.c"
 CASES="${AW}/products/cognition/tests/unit/test_grad_run.c"
 RUNNER="${AW}/products/cognition/tests/unit/test_grad.c"
 BUILD="${AW}/products/cognition/CMakeLists.txt"
@@ -66,7 +71,8 @@ fail() {
 }
 
 section "0.1.20 G35 partial-failure semantics gate"
-for f in "$HDR" "$RUN" "$COORD" "$CASES" "$RUNNER" "$BUILD" "$EVENT"; do
+for f in "$HDR" "$RUN" "$COORD" "$COORD_EXEC" "$COORD_ARB" "$COORD_HIST" \
+         "$CASES" "$RUNNER" "$BUILD" "$EVENT"; do
     [ -f "$f" ] || { log_err "受审文件缺失: ${f}"; exit 2; }
 done
 [ -n "$BUILD_ROOT" ] || {
@@ -115,8 +121,11 @@ grep -qE 'uint8_t[[:space:]]+stage;' "$HDR" \
     || fail "A1 stats 未提供 stage 申报位（归因无落地字段）"
 
 # ── A2: 生产者可达（7 个非 NONE 阶段均有赋值 + 出口兜底）────
+# 协调器域分层后按域文件集合扫描：grad_coordinator.c 生命周期、
+# grad_coord_exec.c 执行环、grad_coord_arb.c 仲裁阶段、grad_coord_hist.c 历史环。
 section "A2: producer reachability"
-PROD_SET="$(grep -hoE 'stats\.stage *= *GRAD_STAGE_[A-Z_]+' "$RUN" "$COORD" \
+PROD_SET="$(grep -hoE 'stats\.stage *= *GRAD_STAGE_[A-Z_]+' \
+    "$RUN" "$COORD" "$COORD_EXEC" "$COORD_ARB" "$COORD_HIST" \
     | grep -oE 'GRAD_STAGE_[A-Z_]+' | sort -u || true)"
 if [ -z "$PROD_SET" ]; then
     fail "A2 生产者无阶段赋值，扫描口径异常"
@@ -127,11 +136,21 @@ for s in $STAGES; do
 done
 log_ok "A2 生产者可达阶段 $(printf '%s\n' "$PROD_SET" | wc -l | tr -d ' ') 值"
 # 出口兜底：未收敛且此前无更早归因 → loop。缺此则"哪一步"留空。
-grep -qF 'if (!coord->stats.converged && coord->stats.stage == GRAD_STAGE_NONE)' "$COORD" \
+# 兜底与其下一行须在同一域文件内配对，避免跨文件假配对。
+FB_FILE=""
+for cf in "$COORD" "$COORD_EXEC" "$COORD_ARB" "$COORD_HIST"; do
+    if grep -qF 'if (!coord->stats.converged && coord->stats.stage == GRAD_STAGE_NONE)' "$cf"; then
+        FB_FILE="$cf"
+        break
+    fi
+done
+[ -n "$FB_FILE" ] \
     || fail "A2 出口缺未收敛兜底（未收敛却无阶段归因）"
-grep -A1 -F 'if (!coord->stats.converged && coord->stats.stage == GRAD_STAGE_NONE)' "$COORD" \
-    | grep -qF 'coord->stats.stage = GRAD_STAGE_LOOP;' \
-    || fail "A2 兜底未申报 loop（未收敛归因缺失）"
+if [ -n "$FB_FILE" ]; then
+    grep -A1 -F 'if (!coord->stats.converged && coord->stats.stage == GRAD_STAGE_NONE)' "$FB_FILE" \
+        | grep -qF 'coord->stats.stage = GRAD_STAGE_LOOP;' \
+        || fail "A2 兜底未申报 loop（未收敛归因缺失）"
+fi
 
 # ── 用例取证：status / stage / 返回码三路函数级配对 ─────────
 STATUS_PAIRS="$(pair_scan 'stats[.]status == GRAD_STATUS_[A-Z_]+' | sort -u)"

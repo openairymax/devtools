@@ -35,6 +35,9 @@ AW="${AHUB}/agent-workload"
 SRC_HDR="${AW}/agentrt/atoms/coreloopthree/include/grad.h"
 SRC_RUN="${AW}/products/cognition/src/grad/grad_run.c"
 SRC_COORD="${AW}/products/cognition/src/grad/grad_coordinator.c"
+SRC_COORD_EXEC="${AW}/products/cognition/src/grad/grad_coord_exec.c"
+SRC_COORD_ARB="${AW}/products/cognition/src/grad/grad_coord_arb.c"
+SRC_COORD_HIST="${AW}/products/cognition/src/grad/grad_coord_hist.c"
 SRC_CASES="${AW}/products/cognition/tests/unit/test_grad_run.c"
 SRC_RUNNER="${AW}/products/cognition/tests/unit/test_grad.c"
 SRC_BUILD="${AW}/products/cognition/CMakeLists.txt"
@@ -67,12 +70,13 @@ if [ -z "$BUILD" ] || [ ! -d "$BUILD" ]; then
     exit 2
 fi
 
-for f in "$SRC_HDR" "$SRC_RUN" "$SRC_COORD" "$SRC_CASES" "$SRC_RUNNER" \
+for f in "$SRC_HDR" "$SRC_RUN" "$SRC_COORD" "$SRC_COORD_EXEC" \
+         "$SRC_COORD_ARB" "$SRC_COORD_HIST" "$SRC_CASES" "$SRC_RUNNER" \
          "$SRC_BUILD" "$SRC_EVENT"; do
     [ -f "$f" ] || { log_err "受审源文件缺席: ${f}"; exit 2; }
 done
 
-# 快照树：仅复制受审七件，路径与生产同构。
+# 快照树：仅复制受审十件（含协调器域四件），路径与生产同构。
 BASE_REL="agent-workload"
 make_base() {
     local root="$1"
@@ -84,6 +88,9 @@ make_base() {
     cp "$SRC_EVENT" "$root/$BASE_REL/agentrt/atoms/coreloopthree/src/cognition/think/engine_process_grad.c"
     cp "$SRC_RUN" "$root/$BASE_REL/products/cognition/src/grad/grad_run.c"
     cp "$SRC_COORD" "$root/$BASE_REL/products/cognition/src/grad/grad_coordinator.c"
+    cp "$SRC_COORD_EXEC" "$root/$BASE_REL/products/cognition/src/grad/grad_coord_exec.c"
+    cp "$SRC_COORD_ARB" "$root/$BASE_REL/products/cognition/src/grad/grad_coord_arb.c"
+    cp "$SRC_COORD_HIST" "$root/$BASE_REL/products/cognition/src/grad/grad_coord_hist.c"
     cp "$SRC_CASES" "$root/$BASE_REL/products/cognition/tests/unit/test_grad_run.c"
     cp "$SRC_RUNNER" "$root/$BASE_REL/products/cognition/tests/unit/test_grad.c"
     cp "$SRC_BUILD" "$root/$BASE_REL/products/cognition/CMakeLists.txt"
@@ -143,16 +150,16 @@ expect_red "T4 stage asserts gone" "B1:" "$TMP/t4"
 # ── T5: 阶段零赋值 → A2 ─────────────────────────────────────
 section "T5: stage assignment removed must map red"
 cp -a "$TMP/base" "$TMP/t5"
-mutate "$TMP/t5/$P/src/grad/grad_coordinator.c" \
+mutate "$TMP/t5/$P/src/grad/grad_coord_exec.c" \
     '/stats\.stage = GRAD_STAGE_VERIFY;/d'
 expect_red "T5 stage unreachable" "A2:" "$TMP/t5"
 
 # ── T6: 出口兜底缺席 → A2 ───────────────────────────────────
 section "T6: exit fallback removed must map red"
 cp -a "$TMP/base" "$TMP/t6"
-mutate "$TMP/t6/$P/src/grad/grad_coordinator.c" \
+mutate "$TMP/t6/$P/src/grad/grad_coord_exec.c" \
     '/stats\.stage == GRAD_STAGE_NONE)/d'
-mutate "$TMP/t6/$P/src/grad/grad_coordinator.c" \
+mutate "$TMP/t6/$P/src/grad/grad_coord_exec.c" \
     '/stats\.stage = GRAD_STAGE_LOOP;/d'
 expect_red "T6 fallback absent" "A2:" "$TMP/t6"
 
