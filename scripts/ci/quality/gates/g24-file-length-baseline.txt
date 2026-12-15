@@ -13,7 +13,6 @@ atoms/taskflow/src/graph_engine.c
 commons/platform/src/platform.c
 commons/platform/src/platform_compat.c
 commons/platform/src/platform_process.c
-commons/platform/src/platform_sandbox.c
 commons/platform/src/platform_sync.c
 commons/utils/error/error_codes.h
 commons/utils/include/atomic_compat_platform.h
