@@ -3,7 +3,6 @@ atoms/corekern/src/observability/observability.c
 atoms/coreloopthree/include/cognition.h
 atoms/coreloopthree/src/adapter/tool_svc_adapter.c
 atoms/coreloopthree/src/cognition/think/engine_dispatch.c
-atoms/coreloopthree/src/config/config_loader.c
 atoms/coreloopthree/src/config/prompt_loader.c
 atoms/coreloopthree/src/dispatch/roadmap/roadmap_sched.c
 atoms/coreloopthree/src/dispatch/roadmap/rs_multiplan.c

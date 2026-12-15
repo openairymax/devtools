@@ -1485,7 +1485,12 @@
 # ledger_internal.h（63 行），主文件降至 354 行；净 +16 为独立翻译单元
 # 头文件、内部头守卫与包含区开销。公共头与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: d0ca5474 +16 台账追加域拆件的文件头与内部头开销
-core=77490
+# 2026-12-15 G24 拆件（atoms ebae2272）：core 77490 -> 77525（+35）。
+# 574 行 config_loader.c 拆出看门狗域 config_watch.c（320 行）与内部共享
+# 接口头 config_loader_internal.h（63 行），主文件降至 264 行；净 +35 为
+# 独立翻译单元头文件、内部头守卫与包含区开销。公共头与 ABI 不变。
+# RATCHET-JUSTIFY: ebae2272 +35 配置看门狗域拆件的文件头与内部头开销
+core=77525
 facade=87265
 cupolas=20004
 target=79999
