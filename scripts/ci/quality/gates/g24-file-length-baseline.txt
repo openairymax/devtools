@@ -38,7 +38,6 @@ daemons/think_d/src/service/think_service.c
 daemons/tool_d/src/builtin/builtin_net_search.c
 daemons/tool_d/src/core/executor.c
 daemons/tool_d/src/job/tool_job.c
-daemons/tool_d/src/rpc/tool_rpc.c
 ecosystem/skills/plugins/data_analysis/src/plugin_data_analysis.c
 ecosystem/skills/plugins/security_audit/src/plugin_security_audit.c
 ecosystem/skills/plugins/web_search/src/plugin_web_search.c
