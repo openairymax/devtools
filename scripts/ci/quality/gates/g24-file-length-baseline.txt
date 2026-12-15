@@ -35,7 +35,6 @@ ecosystem/skills/plugins/web_search/src/plugin_web_search.c
 products/cognition/src/coordinator/coord_dual.c
 products/cognition/src/grad/grad_coordinator.c
 products/cognition/src/grad/grad_internal.h
-products/cognition/src/grad/grad_llm_s1_arbiter.c
 products/cognition/src/grad/grad_llm_s2_plan.c
 products/cognition/src/grad/grad_verifier.c
 products/cupolas/daemon/src/service.c
