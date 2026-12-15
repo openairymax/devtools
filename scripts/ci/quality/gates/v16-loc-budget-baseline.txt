@@ -1496,6 +1496,10 @@
 # 公共头与 ABI 不变。
 # RATCHET-JUSTIFY: 40f3857a +5 输出校验域拆件的文件头开销
 core=77530
-facade=87265
+# 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
+# 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
+# 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
+# RATCHET-JUSTIFY: b69eb882 +1 收发 IO 域拆件的文件头开销
+facade=87266
 cupolas=20004
 target=79999
