@@ -1615,7 +1615,12 @@ core=77629
 # 降至 344 行；净 +21 为拆件文件头、契约头守卫与独立翻译单元包含区开销。
 # 公共头与 CLI 协议/渲染语义不变，不称"减重"。
 # RATCHET-JUSTIFY: 985412730 +21 DAG 执行域拆件的文件头、契约头与包含区开销
-facade=87412
+# 2026-12-15 G24 拆件补正（agentrt 0691a0f1e）：facade 87412 -> 87413（+1）。
+# cli_dag_int.h 直接声明 cJSON 指针类型，补自带 <cjson/cJSON.h> 包含，
+# 消除对调用方包含顺序的隐式依赖；净 +1 为契约头自包含包含区开销。
+# 公共头与 CLI 协议/渲染语义不变，不称"减重"。
+# RATCHET-JUSTIFY: 0691a0f1e +1 DAG 契约头自包含 cJSON 类型声明的包含区开销
+facade=87413
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
