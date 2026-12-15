@@ -1656,5 +1656,11 @@ facade=87413
 # 降至 270 行；净 +30 为拆件文件头、内部契约头守卫与独立翻译单元包含区
 # 开销。公共头、管理器私有布局与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: f67eb9ee +30 守卫管理器核心域拆件的文件头、契约头与包含区开销
-cupolas=20088
+# 2026-12-15 G24 拆件（products dc693fa5）：cupolas 20088 -> 20131（+43）。
+# 725 行 daemon/src/service.c 拆出凭据保险库域 service_vault.c、网络访问
+# 控制域 service_net.c、授权面 service_entitlement.c 与内部共享头
+# service_int.h，主文件降至 286 行；净 +43 为拆件文件头、内部契约头
+# 与独立翻译单元包含区开销。公共头、服务私有布局与行为不变，不称"减重"。
+# RATCHET-JUSTIFY: dc693fa5 +43 服务核心域拆件的文件头、契约头与包含区开销
+cupolas=20131
 target=79999
