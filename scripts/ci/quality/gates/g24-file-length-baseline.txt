@@ -58,7 +58,6 @@ products/cognition/src/grad/grad_llm_s2_plan.c
 products/cognition/src/grad/grad_verdict.c
 products/cognition/src/grad/grad_verifier.c
 products/cupolas/daemon/src/service.c
-products/cupolas/daemon/src/svc_canary.c
 products/cupolas/src/guards/guard_core.c
 products/cupolas/src/guards/safety_guard_check.c
 products/cupolas/src/policy/dynamic_policy_engine.c

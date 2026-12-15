@@ -1506,5 +1506,10 @@ core=77530
 # 头文件守卫与包含区开销，无功能变化，公共头与 ABI 不变。
 # RATCHET-JUSTIFY: 15064468 +4 网络平台底屏窄头拆件的守卫与包含区开销
 facade=87270
-cupolas=20004
+# 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
+# 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
+# 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
+# 内部头守卫与独立翻译单元包含区开销。公共头与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: 97e7eb2c +17 金丝雀影子采样域拆件的文件头与内部头开销
+cupolas=20021
 target=79999
