@@ -1538,7 +1538,13 @@
 # 调用 airy_rmp_review/airy_rmp_collect 需在 roadmap_sched_internal.h 补
 # 跨文件原型声明（5 行）；公共 API/ABI 与实现语义不变，不称"减重"。
 # RATCHET-JUSTIFY: a930327e +5 评审跨文件入口声明的原型声明开销
-core=77596
+# 2026-12-15 G24 拆件（commons 3001d91c）：core 77596 -> 77617（+21）。
+# 647 行 unified_metrics.c 拆出导出域 metrics_export.c（223 行）与内部契约头
+# unified_metrics_internal.h（38 行），主文件降至 448 行；G24 台账 53 -> 52。
+# 净 +21 为独立翻译单元文件头与包含区、内部状态布局契约头及状态句柄
+# 入口声明开销。公共 API/ABI、Prometheus/JSON 导出语义不变，不称"减重"。
+# RATCHET-JUSTIFY: 3001d91c +21 指标导出域拆件的文件头与内部契约头开销
+core=77617
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
