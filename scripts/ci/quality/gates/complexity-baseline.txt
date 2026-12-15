@@ -78,10 +78,10 @@ agent-workload/agentrt/daemons/mem_d/src/svc.c::cfg_keys
 agent-workload/agentrt/daemons/mem_d/src/svc.c::load_daemon_config
 agent-workload/agentrt/daemons/monit_d/src/info/info_rpc.c::info_rpc_collect
 agent-workload/agentrt/daemons/monit_d/src/service/service_agent_trace.c::monitor_service_check_loop
-agent-workload/agentrt/daemons/monit_d/src/service/service_agent_trace.c::monitor_service_export_agent_trace
+agent-workload/agentrt/daemons/monit_d/src/service/service_trace_export.c::monitor_service_export_agent_trace
 agent-workload/agentrt/daemons/monit_d/src/service/service_agent_trace.c::monitor_service_start_agent_trace
 agent-workload/agentrt/daemons/monit_d/src/service/service_agent_trace.c::monitor_service_update_agent_state
-agent-workload/agentrt/daemons/monit_d/src/service/service_agent_trace.c::trace_json_put_string
+agent-workload/agentrt/daemons/monit_d/src/service/service_trace_export.c::trace_json_put_string
 agent-workload/agentrt/daemons/monit_d/src/service/service_subsystems.c::monitor_service_generate_report
 agent-workload/agentrt/daemons/monit_d/src/service/service_subsystems.c::monit_svc_tick
 agent-workload/agentrt/daemons/providers/src/core/registry.c::provider_build
