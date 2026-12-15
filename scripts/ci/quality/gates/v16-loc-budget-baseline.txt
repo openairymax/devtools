@@ -1584,5 +1584,11 @@ facade=87385
 # 2026-12-15 G24 拆件（products a2d3fa9a）：cupolas 20039 -> 20031（-8）。
 # 697 行 safety_guard_check.c 拆出默认守卫策略域 safety_guard_defaults.c
 # （305 行），主文件降至 388 行；默认分发聚合取代原类型分派表，净 -8。
-cupolas=20031
+# 2026-12-15 G24 拆件（products 44884eb3）：cupolas 20031 -> 20058（+27）。
+# 625 行 workbench_container.c 拆出容器命令构造域
+# workbench_container_cmd.c（166 行）与内部头 workbench_container_cmd.h，
+# 主文件降至 491 行；净 +27 为拆件文件头、内部头契约与独立翻译单元包含区
+# 开销。该模块为未纳入构建的实验性备用实现，公共头与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: 44884eb3 +27 容器命令构造域拆件的文件头与内部头开销
+cupolas=20058
 target=79999
