@@ -1480,7 +1480,12 @@
 # 内部接口头 alloc_internal.h（18 行），主文件降至 465 行；净 +19 为独立
 # 翻译单元头文件、内部头守卫与包含区开销。公共头与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 0329427a +19 分配释放入口域拆件的文件头与内部头开销
+# 2026-12-15 G24 拆件（daemons d0ca5474）：facade 87249 -> 87265（+16）。
+# 567 行 ledger.c 拆出追加域 ledger_append.c（186 行）与内部结构头
+# ledger_internal.h（63 行），主文件降至 354 行；净 +16 为独立翻译单元
+# 头文件、内部头守卫与包含区开销。公共头与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: d0ca5474 +16 台账追加域拆件的文件头与内部头开销
 core=77490
-facade=87249
+facade=87265
 cupolas=20004
 target=79999
