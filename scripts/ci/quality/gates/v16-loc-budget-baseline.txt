@@ -1495,7 +1495,12 @@
 # 主文件降至 434 行；净 +5 为独立翻译单元头文件与内部头注释更新开销。
 # 公共头与 ABI 不变。
 # RATCHET-JUSTIFY: 40f3857a +5 输出校验域拆件的文件头开销
-core=77530
+# 2026-12-15 G24 拆件（heapstore ee807c6）：core 77530 -> 77547（+17）。
+# 589 行 heapstore_trace.c 拆出只读查询域 heapstore_trace_query.c 与共享头
+# heapstore_trace_internal.h，主文件降至 476 行；净 +17 为文件头、内部头守卫
+# 与独立翻译单元包含区开销。公共头与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: ee807c6 +17 追踪查询域拆件的内部头与查询单元开销
+core=77547
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。

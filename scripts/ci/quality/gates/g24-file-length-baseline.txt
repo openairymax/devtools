@@ -49,7 +49,6 @@ gateway/src/gateway/http1/http_gateway.c
 gateway/src/gateway/http1/http_gateway_routes.c
 heapstore/src/heapstore_migration.c
 heapstore/src/heapstore_registry_sqlite.c
-heapstore/src/heapstore_trace.c
 products/cognition/src/coordinator/coord_dual.c
 products/cognition/src/grad/grad_coordinator.c
 products/cognition/src/grad/grad_internal.h
