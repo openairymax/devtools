@@ -1566,7 +1566,13 @@
 # （290 行），主文件降至 419 行；净 +3 为独立翻译单元文件头与包含区
 # 开销。公开头与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 22893e8 +3 路由处理器域拆件的文件头与包含区开销
-core=77629
+# 2026-12-15 G24 拆件（atoms ad8b7abf）：core 77629 -> 77648（+19）。
+# 662 行 tool_svc_adapter.c 拆出 JSON 构造与结果解析域
+# tool_svc_adapter_json.c（212 行）与内部契约头 tool_svc_adapter_int.h，
+# 主文件降至 470 行；净 +19 为拆件文件头、内部头守卫与独立翻译单元包含区
+# 开销。公共头与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: ad8b7abf +19 JSON 构造解析域拆件的文件头与内部头开销
+core=77648
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
