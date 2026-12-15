@@ -26,7 +26,6 @@ daemons/agent_d/src/run/agent_run_loop.c
 daemons/common/src/daemon/daemon_rpc_client.c
 daemons/common/src/security/daemon_security_rotate.c
 daemons/common/src/svc/svc_model_defaults.c
-daemons/gateway_d/src/svc.c
 daemons/llm_d/src/rpc/methods.c
 daemons/llm_d/src/rpc/service.c
 daemons/mem_d/src/engine/cache.c

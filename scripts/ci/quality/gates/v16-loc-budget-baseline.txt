@@ -1541,7 +1541,14 @@ core=77553
 # 主文件降至 470 行；净 +39 为独立翻译单元文件头、包含区与内部契约头开销。
 # 执行主链与审批/沙箱编排不变，公共头与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 94b94432 +39 执行观测与内置分派域拆件的文件头与内部头开销
-facade=87339
+# 2026-12-15 G24 拆件（daemons 553f0739）：facade 87339 -> 87385（+46）。
+# 598 行 gateway_d/src/svc.c 拆出默认配置与 key=value 加载域
+# svc_config.c（160 行，按键域分治降圈复杂度），主文件降至 489 行；同时
+# 把配置类型与入口下沉为窄头 gateway_config.h 以守住 G13 扇入（gateway_service.h
+# src 面 6 -> 5）。净 +46 为独立翻译单元文件头、窄头守卫与包含区开销。
+# 公共头经 gateway_service.h 传递包含，配置语义与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: 553f0739 +46 配置域拆件与 G13 配置窄头的文件头、守卫与包含区开销
+facade=87385
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
