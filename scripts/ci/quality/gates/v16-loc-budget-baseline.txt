@@ -1521,5 +1521,10 @@ facade=87270
 # cupolas_network_security_probe.c（163 行），主文件降至 428 行；净 +2 为
 # 内部头导出统计计数入口与声明区开销。公共头与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 29638451 +2 网络探测域拆件的内部头声明开销
-cupolas=20023
+# 2026-12-15 G24 拆件（products 7c4c1d98）：cupolas 20023 -> 20025（+2）。
+# 580 行 dynamic_policy_engine.c 拆出规则评估域 dpolicy_eval.c（228 行），
+# 主文件降至 365 行；净 +2 为内部头导出 glob 匹配与包含区开销。公共头与
+# ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: 7c4c1d98 +2 规则评估域拆件的内部头声明开销
+cupolas=20025
 target=79999
