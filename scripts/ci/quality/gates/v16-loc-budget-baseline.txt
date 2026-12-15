@@ -1490,7 +1490,12 @@
 # 接口头 config_loader_internal.h（63 行），主文件降至 264 行；净 +35 为
 # 独立翻译单元头文件、内部头守卫与包含区开销。公共头与 ABI 不变。
 # RATCHET-JUSTIFY: ebae2272 +35 配置看门狗域拆件的文件头与内部头开销
-core=77525
+# 2026-12-15 G24 拆件（atoms 40f3857a）：core 77525 -> 77530（+5）。
+# 576 行 prompt_loader.c 拆出输出校验域 prompt_loader_validate.c（157 行），
+# 主文件降至 434 行；净 +5 为独立翻译单元头文件与内部头注释更新开销。
+# 公共头与 ABI 不变。
+# RATCHET-JUSTIFY: 40f3857a +5 输出校验域拆件的文件头开销
+core=77530
 facade=87265
 cupolas=20004
 target=79999
