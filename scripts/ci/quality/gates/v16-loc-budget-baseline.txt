@@ -1660,7 +1660,16 @@ core=77648
 # 开销（新文件经内部头消费共享契约头，不抬升其 src 面扇入）。公共头、
 # 引擎接线与结果语义不变，不称"减重"。
 # RATCHET-JUSTIFY: ac5a825b +25 GCCP 会话与配置序列化域拆件的文件头、内部头与包含区开销
-facade=87508
+# 2026-12-16 G24 拆件（daemons 4f16c31b）：facade 87508 -> 87512（+4）。
+# 962 行 llm_d/src/rpc/service.c 拆出降级位阶与端点登记域
+# service_endpoint.c（117 行）、观测面统计域 service_stats.c（241 行）、
+# 模型清单与角色槽位域 service_slots.c（259 行）与内部共享头
+# service_int.h（41 行），主文件降至 371 行；跨件仅经 service_int.h 衔接，
+# 不新增内部头扇入（service.h/llm_router.h/pricing_api.h 均由该头统一
+# 消费，src 面 load 保持 5）。净 +4 = 拆件文件头与独立翻译单元包含区
+# 开销 +3 与台账登记行 +1。公共头、服务私有布局与行为不变，不称"减重"。
+# RATCHET-JUSTIFY: 4f16c31b +4 service 核心/端点/统计/槽位域拆件与台账登记开销
+facade=87512
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
