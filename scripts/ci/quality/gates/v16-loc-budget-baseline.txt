@@ -1500,6 +1500,11 @@ core=77530
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
 # RATCHET-JUSTIFY: b69eb882 +1 收发 IO 域拆件的文件头开销
-facade=87266
+# 2026-12-15 G13 扇入收口（daemons 15064468）：facade 87266 -> 87270（+4）。
+# network_common_internal.h 加入 network_io.c 后 src 面扇入 6>5，把平台底屏
+# 下沉为窄头 network_prelude.h，builtin_net_guard.c 改引窄头；净 +4 为独立
+# 头文件守卫与包含区开销，无功能变化，公共头与 ABI 不变。
+# RATCHET-JUSTIFY: 15064468 +4 网络平台底屏窄头拆件的守卫与包含区开销
+facade=87270
 cupolas=20004
 target=79999
