@@ -1469,7 +1469,13 @@
 # （196 行），主文件降至 462 行，内部头补 4 个跨文件声明；净 +7 为
 # 独立翻译单元头文件与内部声明开销。纯算法域外移，公共头与 ABI 不变。
 # RATCHET-JUSTIFY: ed02d48 +7 A2A 认证加密原语域拆件的文件头与内部声明开销
+# 2026-12-15 G24 拆件（protocols 6868d03）：facade 87198 -> 87249（+51）。
+# 665 行 mcp_transport.c 拆出 POSIX I/O 实现域 mcp_transport_posix.c
+# （499 行）与共享传输状态头 mcp_transport_internal.h（48 行），主文件降至
+# 211 行；净 +51 为独立翻译单元头文件、内部头守卫与包含区开销。纯 I/O
+# 域外移，公共头与 ABI 不变。
+# RATCHET-JUSTIFY: 6868d03 +51 MCP 传输 I/O 域拆件的文件头与内部头开销
 core=77471
-facade=87198
+facade=87249
 cupolas=20004
 target=79999
