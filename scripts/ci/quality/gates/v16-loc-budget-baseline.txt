@@ -1639,7 +1639,14 @@ core=77629
 # 仅经公共头衔接、无内部契约头。净 +10 为拆件文件头与独立翻译单元包含区
 # 开销。公共头、通知语义与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 0c14a904 +10 通知广播与分派域拆件的文件头与包含区开销
-facade=87470
+# 2026-12-15 G24 拆件（daemons ce08673b）：facade 87470 -> 87483（+13）。
+# 676 行 monit_d/src/service/service_agent_trace.c 拆出导出域
+# service_trace_export.c（162 行）与查询/句柄域 service_trace_query.c
+# （179 行），主文件降至 366 行；跨件仅经 internal 头衔接、无新增契约头。
+# 净 +13 为拆件文件头与独立翻译单元包含区开销。公共头与 ABI 不变，
+# 不称"减重"。
+# RATCHET-JUSTIFY: ce08673b +13 追踪导出与查询域拆件的文件头与包含区开销
+facade=87483
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
