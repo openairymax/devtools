@@ -61,7 +61,6 @@ products/cupolas/src/guards/guard_core.c
 products/cupolas/src/guards/safety_guard_check.c
 products/cupolas/src/policy/dynamic_policy_engine.c
 products/cupolas/src/sanitizer/sanitizer_core.c
-products/cupolas/src/security/cupolas_network_security.c
 products/cupolas/src/utils/cupolas_utils.h
 products/cupolas/src/workbench/workbench_container.c
 products/gateway-dispatch/src/gateway_dispatch_hall.c
