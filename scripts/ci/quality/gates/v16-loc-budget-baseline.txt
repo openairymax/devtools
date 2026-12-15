@@ -1652,14 +1652,15 @@ core=77648
 # 净 +13 为拆件文件头与独立翻译单元包含区开销。公共头与 ABI 不变，
 # 不称"减重"。
 # RATCHET-JUSTIFY: ce08673b +13 追踪导出与查询域拆件的文件头与包含区开销
-# 2026-12-16 G24 拆件（daemons 4de8d756）：facade 87483 -> 87511（+28）。
+# 2026-12-16 G24 拆件（daemons ac5a825b）：facade 87483 -> 87508（+25）。
 # 1014 行 think_d/src/service/think_service.c 拆出 GCCP 会话与事件环域
 # think_service_gccp.c（287 行）、配置自证与结果序列化域
 # think_service_json.c（287 行）与内部契约头 think_service_int.h（49 行），
-# 主文件降至 464 行；净 +28 为拆件文件头、内部头守卫与独立翻译单元包含区
-# 开销。公共头、引擎接线与结果语义不变，不称"减重"。
-# RATCHET-JUSTIFY: 4de8d756 +28 GCCP 会话与配置序列化域拆件的文件头、内部头与包含区开销
-facade=87511
+# 主文件降至 462 行；净 +25 为拆件文件头、内部头守卫与独立翻译单元包含区
+# 开销（新文件经内部头消费共享契约头，不抬升其 src 面扇入）。公共头、
+# 引擎接线与结果语义不变，不称"减重"。
+# RATCHET-JUSTIFY: ac5a825b +25 GCCP 会话与配置序列化域拆件的文件头、内部头与包含区开销
+facade=87508
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
