@@ -33,7 +33,6 @@ ecosystem/skills/plugins/data_analysis/src/plugin_data_analysis.c
 ecosystem/skills/plugins/web_search/src/plugin_web_search.c
 products/cognition/src/grad/grad_internal.h
 products/cupolas/daemon/src/service.c
-products/cupolas/src/guards/guard_core.c
 products/cupolas/src/utils/cupolas_utils.h
 products/memoryrovol/src/layer1_raw/advanced_storage.c
 tools/airy_cli/src/chat/cli_chat_tools.c
