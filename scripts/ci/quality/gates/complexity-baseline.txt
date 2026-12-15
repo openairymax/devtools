@@ -107,9 +107,9 @@ agent-workload/agentrt/daemons/think_d/src/lang/lang_svc.c::lang_svc_process
 agent-workload/agentrt/daemons/think_d/src/review/review_svc.c::review_t2
 agent-workload/agentrt/daemons/think_d/src/service/review_schema.c::rv_schema_parse
 agent-workload/agentrt/daemons/think_d/src/service/think_orch.c::think_service_orchestrate
-agent-workload/agentrt/daemons/think_d/src/service/think_service.c::think_fail_attr
+agent-workload/agentrt/daemons/think_d/src/service/think_service_gccp.c::think_fail_attr
 agent-workload/agentrt/daemons/think_d/src/service/think_service.c::think_service_process
-agent-workload/agentrt/daemons/think_d/src/service/think_service.c::think_slot_load
+agent-workload/agentrt/daemons/think_d/src/service/think_service_json.c::think_slot_load
 agent-workload/agentrt/daemons/think_d/src/svc.c::cfg_load
 agent-workload/agentrt/daemons/tool_d/src/builtin/builtin_net_guard.c::allow_match
 agent-workload/agentrt/daemons/tool_d/src/builtin/builtin_net_guard.c::net_ssrf_check

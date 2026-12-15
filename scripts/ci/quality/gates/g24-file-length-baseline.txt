@@ -24,7 +24,6 @@ daemons/llm_d/src/rpc/service.c
 daemons/mem_d/src/engine/cache.c
 daemons/mem_d/src/engine/compress.c
 daemons/supervisor_d/src/proc/proc.c
-daemons/think_d/src/service/think_service.c
 ecosystem/skills/plugins/data_analysis/src/plugin_data_analysis.c
 ecosystem/skills/plugins/web_search/src/plugin_web_search.c
 products/cognition/src/grad/grad_internal.h
