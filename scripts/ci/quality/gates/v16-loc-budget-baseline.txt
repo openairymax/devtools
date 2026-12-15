@@ -1500,7 +1500,12 @@
 # heapstore_trace_internal.h，主文件降至 476 行；净 +17 为文件头、内部头守卫
 # 与独立翻译单元包含区开销。公共头与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: ee807c6 +17 追踪查询域拆件的内部头与查询单元开销
-core=77547
+# 2026-12-15 G24 拆件（heapstore e3b0dcf5）：core 77547 -> 77552（+5）。
+# 594 行 heapstore_registry_sqlite.c 拆出在线备份域
+# heapstore_registry_backup.c（188 行），主文件降至 431 行；净 +5 为独立
+# 翻译单元文件头与包含区开销。公共头与备份语义不变，不称"减重"。
+# RATCHET-JUSTIFY: e3b0dcf5 +5 在线备份域拆件的文件头开销
+core=77552
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。

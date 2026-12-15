@@ -137,7 +137,7 @@ agent-workload/agentrt/heapstore/scripts/performance_regression_detector.py::gen
 agent-workload/agentrt/heapstore/src/heapstore_core_error.c::heapstore_strerror
 agent-workload/agentrt/heapstore/src/heapstore_migration.c::heapstore_migration_get_version
 agent-workload/agentrt/heapstore/src/heapstore_migration.c::mig_drop_columns
-agent-workload/agentrt/heapstore/src/heapstore_registry_sqlite.c::heapstore_backup
+agent-workload/agentrt/heapstore/src/heapstore_registry_backup.c::heapstore_backup
 agent-workload/agentrt/heapstore/src/heapstore_trace.c::heapstore_trace_export_to_json
 agent-workload/agentrt/heapstore/src/utils.c::heapstore_dir_clean
 agent-workload/agentrt/heapstore/src/utils.c::heapstore_dir_size
