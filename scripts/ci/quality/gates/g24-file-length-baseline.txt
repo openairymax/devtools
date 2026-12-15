@@ -37,4 +37,3 @@ products/cupolas/src/guards/guard_core.c
 products/cupolas/src/utils/cupolas_utils.h
 products/memoryrovol/src/layer1_raw/advanced_storage.c
 tools/airy_cli/src/chat/cli_chat_tools.c
-tools/airy_cli/src/core/cli_dag.c
