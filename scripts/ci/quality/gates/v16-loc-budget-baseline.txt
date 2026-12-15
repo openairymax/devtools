@@ -1531,5 +1531,10 @@ facade=87270
 # 主文件降至 365 行；净 +2 为内部头导出 glob 匹配与包含区开销。公共头与
 # ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 7c4c1d98 +2 规则评估域拆件的内部头声明开销
-cupolas=20025
+# 2026-12-15 G24 拆件（products 821a622）：cupolas 20025 -> 20039（+14）。
+# 672 行 sanitizer_core.c 拆出字符转义域 sanitizer_escape.c（314 行）与内部
+# 共享头 sanitizer_internal.h，主文件降至 377 行；净 +14 为拆件文件头、
+# 内部头守卫与独立翻译单元包含区开销。公共头与 ABI 不变，不称"减重"。
+# RATCHET-JUSTIFY: 821a622 +14 转义域拆件的文件头与内部头开销
+cupolas=20039
 target=79999
