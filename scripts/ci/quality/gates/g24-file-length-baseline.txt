@@ -1,7 +1,6 @@
 atoms/coreloopthree/include/cognition.h
 atoms/coreloopthree/src/cognition/think/engine_dispatch.c
 atoms/coreloopthree/src/memory/memrpc_provider.c
-atoms/coreloopthree/src/orchestrator/orchestrator.c
 daemons/agent_d/src/run/agent_run_exec.c
 daemons/agent_d/src/run/agent_run_loop.c
 ecosystem/skills/plugins/data_analysis/src/plugin_data_analysis.c
