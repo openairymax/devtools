@@ -3,7 +3,6 @@ atoms/coreloopthree/include/cognition.h
 atoms/coreloopthree/src/cognition/think/engine_dispatch.c
 atoms/coreloopthree/src/memory/memrpc_provider.c
 atoms/coreloopthree/src/orchestrator/orchestrator.c
-atoms/taskflow/include/taskflow_advanced.h
 atoms/taskflow/src/graph_engine.c
 commons/platform/src/platform.c
 commons/platform/src/platform_compat.c
