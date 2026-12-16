@@ -41,9 +41,9 @@ agent-workload/agentrt/daemons/common/src/daemon/daemon_boot.c::daemon_boot
 agent-workload/agentrt/daemons/common/src/daemon/daemon_dep.c::daemon_dep_state
 agent-workload/agentrt/daemons/common/src/daemon/daemon_event_driver.c::daemon_event_driver_create
 agent-workload/agentrt/daemons/common/src/daemon/daemon_rpc_client.c::daemon_rpc_call_cancelable
-agent-workload/agentrt/daemons/common/src/daemon/daemon_rpc_client.c::rpc_drain
-agent-workload/agentrt/daemons/common/src/daemon/daemon_rpc_client.c::rpc_recv_resp
 agent-workload/agentrt/daemons/common/src/daemon/daemon_rpc_client.c::rpc_stream_idle
+agent-workload/agentrt/daemons/common/src/daemon/daemon_rpc_flow.c::rpc_drain
+agent-workload/agentrt/daemons/common/src/daemon/daemon_rpc_flow.c::rpc_recv_resp
 agent-workload/agentrt/daemons/common/src/security/daemon_security_acl.c::acl_action_mask
 agent-workload/agentrt/daemons/common/src/security/daemon_security_acl.c::daemon_security_load_rules_file
 agent-workload/agentrt/daemons/common/src/security/daemon_security_audit.c::daemon_audit_log_event

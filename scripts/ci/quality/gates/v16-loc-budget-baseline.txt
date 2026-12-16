@@ -1733,7 +1733,15 @@ core=77681
 # 单元的文件头、内部契约头与包含区开销，非功能增长。公共头与行为不变，
 # 不称"减重"。
 # RATCHET-JUSTIFY: 17940907 +26 语义缓存分域拆件的文件头、契约头与包含区开销
-facade=87614
+# 2026-12-16 G24 拆件（daemons 456102a8）：facade 87614 -> 87663（+49）。
+# 708 行 daemon_rpc_client.c 拆出传输域 daemon_rpc_io.c（222 行）、流程
+# 域 daemon_rpc_flow.c（250 行）与内部契约头 daemon_rpc_int.h（77 行），
+# 主文件降至 274 行；跨件仅经 daemon_rpc_int.h 衔接，新头扇入 3 不越
+# G13 水位。传输原语、缓冲区、预算与收发回路逐行等价迁移，公共头
+# daemon_rpc_client.h 的 API/ABI 与行为不变；净 +49 为两个独立翻译单元
+# 的文件头、内部契约头守卫与包含区开销，非功能增长，不称"减重"。
+# RATCHET-JUSTIFY: 456102a8 +49 RPC 客户端分域拆件的文件头、契约头与包含区开销
+facade=87663
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
