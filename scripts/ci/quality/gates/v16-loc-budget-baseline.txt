@@ -1678,7 +1678,15 @@ core=77648
 # 与 handler 逻辑逐行未改，净 +12 为拆件文件头与独立翻译单元包含区
 # 开销，非功能增长。公共头、协议帧与行为不变，不称"减重"。
 # RATCHET-JUSTIFY: c70c5e94 +12 methods 错误/probe/流式域拆件的文件头与包含区开销
-facade=87524
+# 2026-12-16 G24 拆件（daemons 7f85267b）：facade 87524 -> 87545（+21）。
+# 779 行 common/src/svc/svc_model_defaults.c 拆出槽位读写与原子落盘域
+# svc_model_slots.c（342 行）与共享契约头 svc_model_int.h（33 行），主文件
+# 降至 460 行；YAML 打开/布尔助手经契约头导出，两 TU 共享，src 面 load
+# 保持基线。迁出的槽位表/解析/落盘逻辑逐行未改，净 +21 为拆件文件头、
+# 内部契约头与独立翻译单元包含区开销，非功能增长。公共头、配置格式与
+# 行为不变，不称"减重"。
+# RATCHET-JUSTIFY: 7f85267b +21 model.yaml 槽位读写域拆件的文件头/契约头与包含区开销
+facade=87545
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
