@@ -1584,7 +1584,14 @@
 # 单头引入兼容；净 +8 为拆件文件头、独立守卫与包含区开销，非功能增长。
 # 公共类型布局与 ABI 不变，不称"减重"。
 # RATCHET-JUSTIFY: 1c352eaa +8 types 扩展类型域拆件的文件头与包含区开销
-core=77669
+# 2026-12-16 G24 拆件（commons 13fc5149）：core 77669 -> 77681（+12）。
+# 752 行 commons/utils/error/error_codes.h 拆出 LLM 服务层
+# error_codes_llm.h（130 行）、执行工具层 error_codes_exec.h（65 行）与
+# 安全/沙箱及 Cupolas 专属层 error_codes_sec.h（150 行），主文件降至 459 行
+# 并通过包含保持单头引入兼容；净 +12 为拆件文件头、独立守卫与包含区
+# 开销，非功能增长。错误码取值、冲突检测式守卫与公共头引入语义不变。
+# RATCHET-JUSTIFY: 13fc5149 +12 error_codes 错误码域拆件的文件头与包含区开销
+core=77681
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
