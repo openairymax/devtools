@@ -1656,7 +1656,14 @@
 # 主文件降至 429 行；净 +36 为内部契约声明与独立翻译单元包含区开销，
 # 公共头与行为不变。
 # RATCHET-JUSTIFY: c50f86fa +36 记忆 RPC 提供商能力域拆件的契约头与包含区开销
-core=77851
+# 2026-12-16 G24 拆件（atoms a9ad4f22）：core 77851 -> 77888（+37）。
+# 824 行公共头 cognition.h 按接口域拆出 cognition_model.h（246 行）、
+# cognition_engine_api.h（395 行）、cognition_plan_api.h（137 行）、
+# cognition_intent_api.h（103 行），原文件收敛为 23 行聚合头；净 +37
+# 为四份独立头的 include guard、文件头与内部包含区开销，声明集合逐行
+# 等价，公共 API 与 ABI 不变。
+# RATCHET-JUSTIFY: a9ad4f22 +37 认知公共头四域拆分的守卫与文件头开销
+core=77888
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
