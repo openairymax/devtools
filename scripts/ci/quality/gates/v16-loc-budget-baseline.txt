@@ -1740,5 +1740,11 @@ facade=87545
 # service_int.h，主文件降至 286 行；净 +43 为拆件文件头、内部契约头
 # 与独立翻译单元包含区开销。公共头、服务私有布局与行为不变，不称"减重"。
 # RATCHET-JUSTIFY: dc693fa5 +43 服务核心域拆件的文件头、契约头与包含区开销
-cupolas=20131
+# 2026-12-16 G24 拆件（products 812b82f）：cupolas 20131 -> 20136（+5）。
+# 610 行 cupolas/src/utils/cupolas_utils.h 拆出宏域 cupolas_utils_macros.h
+# （263 行：日志/编译器提示/对齐/位操作/静态断言/弃用标记），主文件降至
+# 367 行并经包含保持单头引入兼容；净 +5 为拆件文件头、独立守卫与包含区
+# 开销，非功能增长。API 与行为不变，不称"减重"。
+# RATCHET-JUSTIFY: 812b82f4 +5 cupolas utils 宏域拆件的文件头与包含区开销
+cupolas=20136
 target=79999
