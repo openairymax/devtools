@@ -14,7 +14,7 @@ agent-workload/agentrt/commons/utils/io/file_utils.c	a1c34683	atomic	airy_io_wri
 agent-workload/agentrt/commons/utils/logging/logging_backend_file.c	a334b1dd	append	log_internal_file_open：日志文件追加打开，轮转前 fsync 旧文件
 agent-workload/agentrt/commons/utils/logging/logging_backend_file.c	a334b1dd	append	轮转后以追加模式重开日志文件
 agent-workload/agentrt/commons/utils/memory/memory_debug_core.c	3407a2ff	exempt	memory_dump_debug_info：内存调试转储，可选写文件或 stderr，仅在 debug_enabled 时启用
-agent-workload/agentrt/commons/utils/observability/alert_manager.c	614cbaa1	append	告警文件通道逐条追加 "[时间][级别] 名称: 消息"，不做原地覆盖
+agent-workload/agentrt/commons/utils/observability/alert_manager_alert.c	614cbaa1	append	告警文件通道逐条追加 "[时间][级别] 名称: 消息"，不做原地覆盖
 agent-workload/agentrt/commons/utils/sd/service_discovery_backend_file.c	8ee9d0f2	atomic	注册表快照：tmp 写入后 airy_file_rename 覆盖，读者看不到半截 JSON
 agent-workload/agentrt/daemons/agent_d/src/service/service_child_posix.c	31853db5	append	子进程 stderr 重定向到 agent 日志，启动 O_TRUNC 清空后仅顺序追加
 agent-workload/agentrt/daemons/channel_d/src/io/channel_io.c	85945171	exempt	chan_pipe_send：打开 FIFO 端点写 IPC 帧，非文件持久化
