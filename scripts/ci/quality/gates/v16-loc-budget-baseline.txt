@@ -1614,7 +1614,13 @@
 # 净 +4 为拆件文件头、平台守卫与内部头内联辅助的结构开销，非功能增长；
 # 公共接口与行为不变。
 # RATCHET-JUSTIFY: platform_process 拆分 +4 Windows 进程后端拆件的文件头、平台守卫与内部头内联辅助开销
-core=77722
+# 2026-12-16 G24 拆件（commons 74e6fc6b）：core 77722 -> 77740（+18）。
+# 687 行 atomic_compat_platform.h 拆出 atomic_compat_win.h 与
+# atomic_compat_fallback.h（按平台分支落盘），主头保留 C11 基础原语与平台
+# 选择；净 +18 为拆件文件头、独立守卫、GCC system_header 与包含区开销，
+# 非功能增长；公共头名与 ABI 不变。
+# RATCHET-JUSTIFY: 74e6fc6b +18 原子兼容头平台分支拆件的文件头、独立守卫与包含区开销
+core=77740
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。

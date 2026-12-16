@@ -4,7 +4,6 @@ atoms/coreloopthree/src/cognition/think/engine_dispatch.c
 atoms/coreloopthree/src/memory/memrpc_provider.c
 atoms/coreloopthree/src/orchestrator/orchestrator.c
 atoms/taskflow/src/graph_engine.c
-commons/utils/include/atomic_compat_platform.h
 commons/utils/ipc/circuit_breaker.c
 daemons/agent_d/src/run/agent_run_exec.c
 daemons/agent_d/src/run/agent_run_loop.c
