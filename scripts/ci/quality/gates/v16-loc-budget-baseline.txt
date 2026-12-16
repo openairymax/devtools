@@ -1620,7 +1620,13 @@
 # 选择；净 +18 为拆件文件头、独立守卫、GCC system_header 与包含区开销，
 # 非功能增长；公共头名与 ABI 不变。
 # RATCHET-JUSTIFY: 74e6fc6b +18 原子兼容头平台分支拆件的文件头、独立守卫与包含区开销
-core=77740
+# 2026-12-16 G24 拆件（commons 7e0fbdc6）：core 77740 -> 77746（+6）。
+# 776 行 circuit_breaker.c 拆出 circuit_breaker_state.c（321 行，主文件
+# 305 行），共享类型与状态机辅助迁入内部头 circuit_breaker_internal.h；
+# 净 +6 为拆件文件头、内部头注释与包含区开销，非功能增长；公共头与
+# API/ABI 不变。
+# RATCHET-JUSTIFY: 7e0fbdc6 +6 熔断器状态机拆件的文件头与内部头开销
+core=77746
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
