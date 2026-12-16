@@ -1720,7 +1720,11 @@ core=77681
 # 迁出的派生与环境清洗逻辑逐行未改，净 +17 为拆件文件头、契约头与独立
 # 翻译单元包含区开销，非功能增长。公共头与行为不变，不称"减重"。
 # RATCHET-JUSTIFY: 7bf2e1aa +17 进程派生域拆件的文件头、契约头与包含区开销
-facade=87587
+# 2026-12-16 补齐（daemons 09f8a3d7）：facade 87587 -> 87588（+1）。派生域
+# 翻译单元经契约头独立后须自带 stdlib.h（getenv/unsetenv），此前借原文件
+# 包含链间接可见；补齐为同一拆件缺陷收口。
+# RATCHET-JUSTIFY: 09f8a3d7 +1 派生域翻译单元补齐 stdlib 包含
+facade=87588
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
