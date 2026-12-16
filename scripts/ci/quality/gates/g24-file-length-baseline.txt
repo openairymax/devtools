@@ -1,4 +1,3 @@
-atoms/corekern/src/observability/observability.c
 atoms/coreloopthree/include/cognition.h
 atoms/coreloopthree/src/cognition/think/engine_dispatch.c
 atoms/coreloopthree/src/memory/memrpc_provider.c

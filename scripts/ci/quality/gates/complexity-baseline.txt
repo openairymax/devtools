@@ -2,7 +2,7 @@ agent-workload/agentrt/atoms/corekern/src/core/core_init.c::airy_init
 agent-workload/agentrt/atoms/corekern/src/ipc/binder_channel.c::airy_ipc_close
 agent-workload/agentrt/atoms/corekern/src/ipc/binder_channel.c::airy_ipc_create_channel
 agent-workload/agentrt/atoms/corekern/src/mem/oom_config.c::oom_cfg_parse_line
-agent-workload/agentrt/atoms/corekern/src/observability/observability.c::airy_performance_get_metrics
+agent-workload/agentrt/atoms/corekern/src/observability/observability_perf.c::airy_performance_get_metrics
 agent-workload/agentrt/atoms/coreloopthree/src/cognition/think/engine_checkpoint.c::airy_cognition_restore_checkpoint
 agent-workload/agentrt/atoms/coreloopthree/src/orchestrator/orchestrator_memory.c::hits_json
 agent-workload/agentrt/atoms/coreloopthree/src/orchestrator/orchestrator_phase_cog.c::node_json

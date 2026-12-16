@@ -1626,7 +1626,13 @@
 # 净 +6 为拆件文件头、内部头注释与包含区开销，非功能增长；公共头与
 # API/ABI 不变。
 # RATCHET-JUSTIFY: 7e0fbdc6 +6 熔断器状态机拆件的文件头与内部头开销
-core=77746
+# 2026-12-16 G24 拆件（atoms f19db45a）：core 77746 -> 77769（+23）。
+# 745 行 observability.c 拆出追踪域 observability_trace.c、性能采集域
+# observability_perf.c 与内部共享头 observability_internal.h，主件降至
+# 416 行；净 +23 为拆件文件头、内部契约头与独立翻译单元包含区开销。
+# 公共头与行为不变，不称"减重"。
+# RATCHET-JUSTIFY: f19db45a +23 观测追踪与性能采集域拆件的文件头、契约头与包含区开销
+core=77769
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
