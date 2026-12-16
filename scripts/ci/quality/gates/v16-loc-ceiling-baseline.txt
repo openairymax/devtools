@@ -260,7 +260,12 @@ tool_d|19767|table1-tool_d(0.1.20,ledger-356;P-D-cupolas-path@795191b;P-E-gen-bo
 #   句柄、记账收成 cost 句柄 + 落盘路径、生成参数改按值取默认模型与上限。
 #   增量是三个面的文件头、护卫宏与必要的取词件，属于让消费者不必摘入整张
 #   选路面/服务实例定义的结构代价，不是功能增长；豁免仍只减不增。
-llm_d|10618|table1-llm_d(0.1.21,slots-single-source@964ea9e;probe+stats@f0f75ae+7560b0d+e4a3ee2;local-adapter@74eaa74;context-cap@bece34f+31a495a;retry-classify@a50852d;stream-err-frames@2ade3b3;R18-probe-split@2b20ae1;sampling-single-source@51e3a4c;cache-scope@f81a984;p0-2-input-trim@1941035a;r49-loop-fix@6de689b6;d14-ccn@30f8c60e;memmove-trim@0bc7fb8f;+2-price-pattern@3efe002d;+6-token-saturate@09f109e6;+12-codepoint-tokens@afbb83ff;+38-cache-price@51126d0f;g13-narrow@794379eb)
+# 2026-12-16 G24 拆件结构分账：llm_d 10618 → 10685（+67，4f16c31b）。
+#   rpc/service.c（962 行）按域拆出 service_endpoint.c（117）、service_stats.c
+#   （241）、service_slots.c（259）与共享契约头 service_int.h（41），主文件
+#   降至 371 行；迁出逻辑逐行未改，增量全部是拆件必需的文件头、内部契约头
+#   与包含区开销，非功能增长。补偿义务不变：0.1.22 首行回收本批结构开销。
+llm_d|10685|table1-llm_d(0.1.21,slots-single-source@964ea9e;probe+stats@f0f75ae+7560b0d+e4a3ee2;local-adapter@74eaa74;context-cap@bece34f+31a495a;retry-classify@a50852d;stream-err-frames@2ade3b3;R18-probe-split@2b20ae1;sampling-single-source@51e3a4c;cache-scope@f81a984;p0-2-input-trim@1941035a;r49-loop-fix@6de689b6;d14-ccn@30f8c60e;memmove-trim@0bc7fb8f;+2-price-pattern@3efe002d;+6-token-saturate@09f109e6;+12-codepoint-tokens@afbb83ff;+38-cache-price@51126d0f;g13-narrow@794379eb;g24-split-rpc@4f16c31b)
 # 2026-12-01 r80 批登记：agent_d 12071 → 12089（+18）。
 #   agent_d（2cdaeaec）——O-10 复核不可达/跳过降级为 UNVERIFIED 并带原因；
 #     O-96 agent.run 响应补顶层 tokens（input/output/total + estimated 标记）。
