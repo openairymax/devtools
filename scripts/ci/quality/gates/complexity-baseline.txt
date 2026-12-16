@@ -101,7 +101,7 @@ agent-workload/agentrt/daemons/sched_d/tests/test_dag_failure.c::test_dag_semant
 agent-workload/agentrt/daemons/sched_d/tests/test_dag_parallel.c::test_dag_upstream_inject_par
 agent-workload/agentrt/daemons/supervisor_d/src/decl/decl.c::sup_decl_load
 agent-workload/agentrt/daemons/supervisor_d/src/proc/out_pump.c::pump_main
-agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c::spawn_posix
+agent-workload/agentrt/daemons/supervisor_d/src/proc/proc_spawn.c::spawn_posix
 agent-workload/agentrt/daemons/supervisor_d/src/proc/proc.c::sup_shutdown_all
 agent-workload/agentrt/daemons/think_d/src/lang/lang_svc.c::lang_svc_process
 agent-workload/agentrt/daemons/think_d/src/review/review_svc.c::review_t2
