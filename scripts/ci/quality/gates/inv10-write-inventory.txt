@@ -19,9 +19,9 @@ agent-workload/agentrt/commons/utils/sd/service_discovery_backend_file.c	8ee9d0f
 agent-workload/agentrt/daemons/agent_d/src/service/service_child_posix.c	31853db5	append	子进程 stderr 重定向到 agent 日志，启动 O_TRUNC 清空后仅顺序追加
 agent-workload/agentrt/daemons/channel_d/src/io/channel_io.c	85945171	exempt	chan_pipe_send：打开 FIFO 端点写 IPC 帧，非文件持久化
 agent-workload/agentrt/daemons/common/src/security/daemon_security.c	8ed14ae2	append	审计日志以追加模式打开，轮转由 aud_rot 负责
-agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate.c	1861b3ae	reviewed	rot_aes_unpack：解密输出写新建目标文件，GCM tag 校验通过才算成功，失败 rot_close_pair remove
-agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate.c	36eacfaa	reviewed	rot_compress_step：压缩到独占新建目标（"wbx" 防覆盖），失败由上层 remove 半成品
-agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate.c	4a4d676f	reviewed	rot_open_pair：轮转/解压输出写到新建目标名，失败由 rot_close_pair remove 半成品，成功后由 rot_file rename 落地
+agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate_codec.c	1861b3ae	reviewed	rot_aes_unpack：解密输出写新建目标文件，GCM tag 校验通过才算成功，失败 rot_close_pair remove
+agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate_base.c	36eacfaa	reviewed	rot_key_load：首建密钥独占新建（"wbx" 防覆盖），并发首建回落只读
+agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate_base.c	4a4d676f	reviewed	rot_open_pair：轮转/解压输出写到新建目标名，失败由 rot_close_pair remove 半成品，成功后由 rot_file rename 落地
 agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate.c	da7076dc	append	轮转结束后重开审计日志追加句柄（fopen "a"），失败则保留原文件继续追加
 agent-workload/agentrt/daemons/common/src/svc/svc_model_watch.c	2a769335	reviewed	mw_mark_set：runtime 目录单行 marker 整体覆写，仅进程间存活标记，崩溃后可重建
 agent-workload/agentrt/daemons/llm_d/src/accounting/cost_tracker.c	00085291	atomic	cost_write：tmp + fflush + (可选) fsync + airy_file_rename，失败保留 dirty 待重试

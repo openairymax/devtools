@@ -1741,7 +1741,16 @@ core=77681
 # daemon_rpc_client.h 的 API/ABI 与行为不变；净 +49 为两个独立翻译单元
 # 的文件头、内部契约头守卫与包含区开销，非功能增长，不称"减重"。
 # RATCHET-JUSTIFY: 456102a8 +49 RPC 客户端分域拆件的文件头、契约头与包含区开销
-facade=87663
+# 2026-12-16 G24 拆件（daemons d0d71907）：facade 87663 -> 87703（+40）。
+# 768 行 daemon_security_rotate.c 拆出基础域 daemon_security_rotate_base.c
+# （196 行）、编解码域 daemon_security_rotate_codec.c（261 行）与内部契约头
+# daemon_security_rotate_int.h（64 行），主文件降至 346 行；跨件仅经内部
+# 契约头衔接，新头扇入 3 不越 G13 水位。平台小件、密钥、成对流与 zstd/
+# AES-GCM 编解码逐行等价迁移，公共 aud_rot_* API/ABI 与行为不变；净 +40
+# 为两个独立翻译单元的文件头、内部契约头守卫与包含区开销，非功能增长，
+# 不称"减重"。
+# RATCHET-JUSTIFY: d0d71907 +40 审计轮转分域拆件的文件头、契约头与包含区开销
+facade=87703
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、

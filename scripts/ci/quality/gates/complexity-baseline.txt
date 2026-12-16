@@ -48,10 +48,10 @@ agent-workload/agentrt/daemons/common/src/security/daemon_security_acl.c::acl_ac
 agent-workload/agentrt/daemons/common/src/security/daemon_security_acl.c::daemon_security_load_rules_file
 agent-workload/agentrt/daemons/common/src/security/daemon_security_audit.c::daemon_audit_log_event
 agent-workload/agentrt/daemons/common/src/security/daemon_security.c::daemon_security_init
-agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate.c::rot_aes_pack
-agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate.c::rot_aes_unpack
+agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate_codec.c::rot_aes_pack
+agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate_codec.c::rot_aes_unpack
 agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate.c::rot_file
-agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate.c::rot_zstd_pack
+agent-workload/agentrt/daemons/common/src/security/daemon_security_rotate_codec.c::rot_zstd_pack
 agent-workload/agentrt/daemons/common/tests/test_agent_vocab.c::test_traversals
 agent-workload/agentrt/daemons/gateway_d/src/bootstrap/gw_cli.c::gw_parse_args
 agent-workload/agentrt/daemons/gateway_d/tests/test_gateway_hall_store.c::max_seq_file
