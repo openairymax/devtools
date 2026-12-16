@@ -64,8 +64,8 @@ agent-workload/agentrt/daemons/maths_d/src/core/maths_service.c::maths_d_rpc_cal
 agent-workload/agentrt/daemons/maths_d/src/core/maths_service.c::maths_plot_result
 agent-workload/agentrt/daemons/maths_d/tests/test_maths_service.c::test_plot_rpc
 agent-workload/agentrt/daemons/mem_d/src/engine/cache.c::cache_put_impl
-agent-workload/agentrt/daemons/mem_d/src/engine/compress.c::cmp_l3
-agent-workload/agentrt/daemons/mem_d/src/engine/compress.c::split_sentences
+agent-workload/agentrt/daemons/mem_d/src/engine/compress_stages.c::cmp_l3
+agent-workload/agentrt/daemons/mem_d/src/engine/compress_text.c::split_sentences
 agent-workload/agentrt/daemons/mem_d/src/engine/ledger.c::mem_ledger_mark
 agent-workload/agentrt/daemons/mem_d/src/engine/mem_persist.c::mem_tail_repair
 agent-workload/agentrt/daemons/mem_d/src/engine/vector.c::mem_vec_build

@@ -1705,7 +1705,14 @@ core=77681
 # 内部契约头与独立翻译单元包含区开销，非功能增长。公共头、配置格式与
 # 行为不变，不称"减重"。
 # RATCHET-JUSTIFY: 7f85267b +21 model.yaml 槽位读写域拆件的文件头/契约头与包含区开销
-facade=87545
+# 2026-12-16 G24 拆件（daemons 55bb53f3）：facade 87545 -> 87570（+25）。
+# 901 行 mem_d 引擎 compress.c 拆出文本域 compress_text.c（276 行）、
+# 分层阶段域 compress_stages.c（314 行）与内部契约头
+# compress_internal.h（60 行），主文件降至 308 行；三个新件对应三个
+# 独立翻译单元/守卫的文件头与包含区，净 +25 为拆件结构开销，非功能
+# 增长。公共头与行为不变，不称"减重"。
+# RATCHET-JUSTIFY: 55bb53f3 +25 提示词压缩文本域/阶段域拆件的文件头、契约头与包含区开销
+facade=87570
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
