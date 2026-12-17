@@ -29,7 +29,7 @@ agent-workload/agentrt/daemons/agent_d/src/run/agent_run_engine.c::agent_run_emi
 agent-workload/agentrt/daemons/agent_d/src/run/agent_run_exec_spec.c::agent_path_in
 agent-workload/agentrt/daemons/agent_d/src/run/agent_run_exec_tail.c::run_fill_meta
 agent-workload/agentrt/daemons/agent_d/src/run/agent_run_exec_chain.c::run_review
-agent-workload/agentrt/daemons/agent_d/src/run/agent_run_loop.c::run_appr_probe
+agent-workload/agentrt/daemons/agent_d/src/run/agent_run_loop_exec.c::run_appr_probe
 agent-workload/agentrt/daemons/agent_d/src/run/agent_run_loop.c::run_loop_rounds
 agent-workload/agentrt/daemons/agent_d/src/service/service_child.c::agent_bin_path_admissible
 agent-workload/agentrt/daemons/agent_d/src/service/service_child_posix.c::agent_spawn_child
