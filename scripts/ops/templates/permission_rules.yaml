@@ -431,8 +431,9 @@ rules:
   # ─── 网关外部调用方（"external"，localhost 个人运行时默认授权）─────
   # 对应 gateway_d GW_CAP_EXTRA_PERM 高敏能力清单；未授权则 fail-closed
   # 拒绝（0x5002 / -32603），CLI/TUI 的任务执行（agent.run）、任务取消、
-  # 记忆删除、凭证存储、插件管理、调度管理等能力将不可用。本地运行时
-  # 默认放行；生产部署建议对 cap:agent.run 显式评估后授权。
+  # 记忆删除、凭证存储、插件管理、调度管理、模型槽位管理等能力将不可用。
+  # 本地运行时默认放行；生产部署建议对 cap:agent.run / cap:llm.admin
+  # 显式评估后授权。
   - agent: "external"
     tool: "cap:agent.run"
     effect: "allow"
@@ -450,6 +451,9 @@ rules:
     effect: "allow"
   - agent: "external"
     tool: "cap:cupolas.admin"
+    effect: "allow"
+  - agent: "external"
+    tool: "cap:llm.admin"
     effect: "allow"
 
   # ── external 工具级授权（v1.5.2）────────────────────────────────
