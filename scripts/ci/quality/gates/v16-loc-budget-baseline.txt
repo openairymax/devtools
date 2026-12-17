@@ -1663,7 +1663,11 @@
 # 为四份独立头的 include guard、文件头与内部包含区开销，声明集合逐行
 # 等价，公共 API 与 ABI 不变。
 # RATCHET-JUSTIFY: a9ad4f22 +37 认知公共头四域拆分的守卫与文件头开销
-core=77888
+# 2026-12-17 记忆嵌入日志头修复（atoms b8d3ce71）：core 77888 -> 77889（+1）。
+# airy_mr_force_includes.h 在强制包含链最前补引 AgentRT 权威 logger.h，
+# 使嵌入构建的 AIRY_LOG_* 保持绑定 airy_log_write，修复测试目标链接失败。
+# RATCHET-JUSTIFY: b8d3ce71 +1 记忆嵌入构建强制包含链补齐日志头的一行
+core=77889
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
