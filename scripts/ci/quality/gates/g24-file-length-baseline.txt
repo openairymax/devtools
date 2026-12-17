@@ -1,4 +1,3 @@
 daemons/agent_d/src/run/agent_run_loop.c
-ecosystem/skills/plugins/data_analysis/src/plugin_data_analysis.c
 ecosystem/skills/plugins/web_search/src/plugin_web_search.c
 products/memoryrovol/src/layer1_raw/advanced_storage.c
