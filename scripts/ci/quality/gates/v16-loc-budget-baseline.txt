@@ -1850,7 +1850,14 @@ core=77889
 # 角色再落盘（不再把 env 覆盖固化进用户文件），test_slots 补对应回归断言（测试树不计
 # 入账）。净 +23 为 env 覆盖解析与 legacy 位接线的功能补实。
 # RATCHET-JUSTIFY: 18e37aac +23 llm_d 槽位 env 优先级与 legacy 告警接线
-facade=87888
+# 2026-12-17 C-19 槽位降级留证（daemons）：facade 87888 -> 87909（+21）。
+# 模型槽位降级时任务此前只落 review degraded 与 unverified 结论，hall 侧
+# 看不到槽位降级这一字段级原因，任务也可能记 completed。agent_d 新增
+# slots_degraded() 经 llm.slots_get 读 degraded，run_chain 据此把 rc 收紧为
+# UNVERIFIED 并以 grad_degraded 记 issue，看板与回放可直接判读降级归因。
+# 净 +21 为降级判定接线与未完成约束的功能补实（注释与空行不计入账）。
+# RATCHET-JUSTIFY: 0ad407d7fc13 +21 槽位降级 hall issue 与任务未完成约束
+facade=87909
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
