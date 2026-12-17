@@ -1844,7 +1844,13 @@ core=77889
 # API/ABI 不变。净 +84 为六个独立翻译单元的文件头、契约头守卫、包含区与
 # 去 static 原型开销（物理行 +190），非功能增长，不称"减重"。
 # RATCHET-JUSTIFY: dd72bd5e +84 agent.run 工具循环分域拆件的文件头、契约头与包含区开销
-facade=87865
+# 2026-12-17 C-19 槽位 env 覆盖修复（daemons 18e37aac）：facade 87865 -> 87888（+23）。
+# llm_d 启动与槽位设置路径补齐 env 槽位优先级（env > slots > 旧 think 键）、旧变量名
+# 命中时置 legacy_mask 并打印 deprecated 告警，llm_slots_set 改为先读文件现值只改目标
+# 角色再落盘（不再把 env 覆盖固化进用户文件），test_slots 补对应回归断言（测试树不计
+# 入账）。净 +23 为 env 覆盖解析与 legacy 位接线的功能补实。
+# RATCHET-JUSTIFY: 18e37aac +23 llm_d 槽位 env 优先级与 legacy 告警接线
+facade=87888
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
