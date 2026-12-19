@@ -1667,7 +1667,11 @@
 # airy_mr_force_includes.h 在强制包含链最前补引 AgentRT 权威 logger.h，
 # 使嵌入构建的 AIRY_LOG_* 保持绑定 airy_log_write，修复测试目标链接失败。
 # RATCHET-JUSTIFY: b8d3ce71 +1 记忆嵌入构建强制包含链补齐日志头的一行
-core=77889
+# 2026-12-18 finish_reason 终结字段回退（atoms 914f61b7）：core 77889 -> 77891（+2）。
+# llm 适配器恢复对顶层 finish_reason 终结字段的兼容读取，流式/非流式回包的
+# 终结判定不再依赖单一嵌套路径。净 +2 为兼容读取分支的功能补实。
+# RATCHET-JUSTIFY: 914f61b77000 +2 atoms 顶层 finish_reason 兼容读取分支
+core=77891
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -1857,7 +1861,17 @@ core=77889
 # UNVERIFIED 并以 grad_degraded 记 issue，看板与回放可直接判读降级归因。
 # 净 +21 为降级判定接线与未完成约束的功能补实（注释与空行不计入账）。
 # RATCHET-JUSTIFY: 0ad407d7fc13 +21 槽位降级 hall issue 与任务未完成约束
-facade=87909
+# 2026-12-18 GCCP 执行轮贯通修复链（daemons）：facade 87909 -> 87973（+64）。
+# 17f6f3de5686 解包 think.process 字符串回包后再解析计划（+5）；236d17e3c59a
+# 计划确认即逐条下发 step 帧，客户端在首个工具调用前即见步骤清单（+10）；
+# 29b58851f0a6 把 gccp_confirmed 端到端贯通到 think_d，预确认轮不再挂起、
+# 以 probe prefill 合成答案直达 confirm 产出计划，修复执行轮零工具调用停在
+# paused 的 L-8（+49，含两段式回归用例 pass4 与 README 契约表更新，测试树
+# 不计入账）。
+# RATCHET-JUSTIFY: 17f6f3de5686 +5 agent_d 解包 think.process 字符串回包
+# RATCHET-JUSTIFY: 236d17e3c59a +10 计划确认即下发 step 帧
+# RATCHET-JUSTIFY: 29b58851f0a6 +49 gccp_confirmed 贯通至 think_d 修复执行轮挂起
+facade=87973
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
