@@ -1,11 +1,12 @@
 # 0.1.21 G30 T11 TUI 协议面基线（X1-29a 退役进度台账；只降不升）
 # 首行 jsonrpc <N> = sdk/tui/src 生产代码内 "jsonrpc" 信封字面量出现次数
 # （不含测试夹具与注释行：二者不产生传输，计入会掩盖真实手写信封）；
-# 其余每行 = rpc_call/cmd_ops_call/rpc_envelope/"method"/send_query 中的协议方法名，
+# 其余每行 = rpc_call/post_rpc/cmd_ops_call/rpc_envelope/"method"/send_query 中的协议方法名，
 # DYNAMIC:<模板> 为 format! 拼接形态（health_check 类）。
 # 新增条目即 FAIL——X1-29a（GatewayClient 退役删除）完成前不得扩大协议面；
 # 缩减后运行 --update-baseline 收敛本台账。
-jsonrpc 1
+# 2026-12-19：JSON-RPC 信封直发收口到 agentrt-rs Client::rpc_call，TUI 归零。
+jsonrpc 0
 DYNAMIC:{ns}.health_check
 DYNAMIC:{}.health_check
 agent.cancel

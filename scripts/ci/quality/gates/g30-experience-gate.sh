@@ -373,8 +373,9 @@ check_cli_golden() {
 # 信封计数只统计**生产代码**：测试夹具必须能写出任意线上响应（含 5xx 非 JSON
 # 体）才能锁住诊断语义，把它们算进欠账会让「补回归」与「降欠账」互相冲突；
 # 注释行同理只描述约定不产生传输，计入会掩盖真实的手写信封。
-# 方法名提取覆盖两代构造点：`rpc_call(...)` 直发与 `rpc_envelope(<id>, "<方法>")`
-# ——信封收敛到单点后，若提取器不跟着认识新构造点，新增方法将不再进账。
+# 方法名提取覆盖三代构造点：`rpc_call(...)` 直发、`post_rpc("<方法>", ...)`
+# 与 `rpc_envelope(<id>, "<方法>")`——信封收敛到 agentrt-rs 单点后，若提取器
+# 不跟着认识新构造点，新增方法将不再进账。
 rpc_surface() {
     python3 - "$TUI_DIR/src" <<'PY'
 import pathlib
@@ -383,11 +384,12 @@ import sys
 
 root = pathlib.Path(sys.argv[1])
 literal = [re.compile(r'rpc_call\(\s*"([A-Za-z0-9_.\-]+)"'),
+           re.compile(r'post_rpc\(\s*"([A-Za-z0-9_.\-]+)"'),
            re.compile(r'cmd_ops_call\(\s*"([A-Za-z0-9_.\-]+)"'),
            re.compile(r'"method"\s*:\s*"([A-Za-z0-9_.\-]+)"'),
            re.compile(r'send_query\(\s*"([A-Za-z0-9_.\-]+)"'),
            re.compile(r'rpc_envelope\(\s*-?\d+\s*,\s*"([A-Za-z0-9_.\-]+)"')]
-dynamic = re.compile(r'rpc_call\(\s*&?format!\(\s*"([^"]*)"')
+dynamic = re.compile(r'(?:rpc_call|post_rpc)\(\s*&?format!\(\s*"([^"]*)"')
 tokens = set()
 envelopes = 0
 for path in sorted(root.rglob('*.rs')):
@@ -411,7 +413,7 @@ write_rpc_baseline() {
     {
         echo "# 0.1.21 G30 T11 TUI 协议面基线（X1-29a 退役进度台账；只降不升）"
         echo "# 首行 jsonrpc <N> = sdk/tui/src 内 \"jsonrpc\" 信封字面量出现次数；"
-        echo "# 其余每行 = rpc_call/cmd_ops_call/\"method\"/send_query 中的协议方法名，"
+        echo "# 其余每行 = rpc_call/post_rpc/cmd_ops_call/\"method\"/send_query 中的协议方法名，"
         echo "# DYNAMIC:<模板> 为 format! 拼接形态（health_check 类）。"
         echo "# 新增条目即 FAIL——X1-29a（GatewayClient 退役删除）完成前不得扩大协议面；"
         echo "# 缩减后运行 --update-baseline 收敛本台账。"
