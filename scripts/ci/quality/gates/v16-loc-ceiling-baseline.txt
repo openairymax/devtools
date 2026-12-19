@@ -270,7 +270,11 @@ tool_d|19767|table1-tool_d(0.1.20,ledger-356;P-D-cupolas-path@795191b;P-E-gen-bo
 #   （162）、methods_stream.c（239）与共享契约头 methods_int.h（55），主文件
 #   降至 306 行；迁出逻辑逐行未改，增量全部是拆件必需的文件头、内部契约头
 #   与包含区开销，非功能增长。补偿义务不变：0.1.22 首行回收本批结构开销。
-llm_d|10767|table1-llm_d(0.1.21,slots-single-source@964ea9e;probe+stats@f0f75ae+7560b0d+e4a3ee2;local-adapter@74eaa74;context-cap@bece34f+31a495a;retry-classify@a50852d;stream-err-frames@2ade3b3;R18-probe-split@2b20ae1;sampling-single-source@51e3a4c;cache-scope@f81a984;p0-2-input-trim@1941035a;r49-loop-fix@6de689b6;d14-ccn@30f8c60e;memmove-trim@0bc7fb8f;+2-price-pattern@3efe002d;+6-token-saturate@09f109e6;+12-codepoint-tokens@afbb83ff;+38-cache-price@51126d0f;g13-narrow@794379eb;g24-split-rpc@4f16c31b;g24-split-methods@c70c5e94)
+# 2026-12-18 env 槽位修复登记：llm_d 10767 → 10797（+30，18e37aac）。
+#   boot 路径应用 env 槽位覆盖（env > slots > 旧 think 键）且 llm_slots_set
+#   只改目标角色不再把 env 固化进用户文件；service_boot.c 53 行、service_slots.c
+#   9 行增量，test_slots.c 属测试树不计入。无拆件结构开销。
+llm_d|10797|table1-llm_d(0.1.21,slots-single-source@964ea9e;probe+stats@f0f75ae+7560b0d+e4a3ee2;local-adapter@74eaa74;context-cap@bece34f+31a495a;retry-classify@a50852d;stream-err-frames@2ade3b3;R18-probe-split@2b20ae1;sampling-single-source@51e3a4c;cache-scope@f81a984;p0-2-input-trim@1941035a;r49-loop-fix@6de689b6;d14-ccn@30f8c60e;memmove-trim@0bc7fb8f;+2-price-pattern@3efe002d;+6-token-saturate@09f109e6;+12-codepoint-tokens@afbb83ff;+38-cache-price@51126d0f;g13-narrow@794379eb;g24-split-rpc@4f16c31b;g24-split-methods@c70c5e94;env-slot-fix@18e37aac)
 # 2026-12-01 r80 批登记：agent_d 12071 → 12089（+18）。
 #   agent_d（2cdaeaec）——O-10 复核不可达/跳过降级为 UNVERIFIED 并带原因；
 #     O-96 agent.run 响应补顶层 tokens（input/output/total + estimated 标记）。
@@ -318,4 +322,9 @@ llm_d|10767|table1-llm_d(0.1.21,slots-single-source@964ea9e;probe+stats@f0f75ae+
 #   slots_degraded() 经 llm.slots_get 读取槽位降级态，run_chain 据此把任务
 #   终态收紧为 UNVERIFIED 并写 grad_degraded issue；新增 25 个物理行（含
 #   中文注释与空行），无拆件结构开销。
-agent_d|12861|table1-agent_d(0.1.21,review-host@961b4e3;retry-classify@a50852d;R18-run-split@7f86036+33732eb+50ebb4a;ledger-cases@688f52f;fail-relay@0ea80f4;degrade-relay@1d62897;name@1a99f96;persist-contract@de72ed2;session-carry@ccba91e;lean-persist@e993a4f;params-readonly@981f4dd;spawn-no-transport@b99a0d5;parent-task@99b25d7;session-cap-warn@e1ad43c;win-child-transport@afe6b50;mem-recall@3a2ad87;usage-unify@1d97e0a;child-hdr@8dee346;slot-recycle@e8a5191;env-reloc@193a71d;n7-rounds@5b0611c+9965352;n8-delegate@1d593f0+071532b;loop-evt-split@4d98c40;priv-env-contract@20c9288c;n9-identity-split@5c08f1f1;p1-7-parallel@99f01678;r49-loop-fix@6de689b6;d14-ccn@30f8c60e;o2-rounds-cap@550549a3;o96-tokens@68227ff1;o51-trace@2ed17dfc+c715cc3d;o64-review-degrade@f47fecba;r80-o10-unverified+o96-tokens@2cdaeaec;0.1.21-closeout@3d245151+ba2cc3af;r107-child-env@93138dd5;run-rc-split@b79d4ff7;run-drain-split@0038b2bb;g24-split-struct@7a9dacd99;g24-split-win-cmd@8ca6bbe2;g24-split-exec@7b1faae1;g24-split-loop@dd72bd5e;C19-slots-degraded)
+# 2026-12-18 GCCP 执行轮贯通修复登记：agent_d 12861 → 12892（+31）。
+#   17f6f3de +6（解包 think.process 字符串回包）、236d17e3 +13（计划确认即
+#   下发 step 帧）、29b58851 +6（gccp_confirmed 贯通）、547b89f9 +6（拆出
+#   chain_issue_rec，物理行含注释与空行；65d86201 为纯重命名 0 增量）。
+#   测试树不计入；无拆件结构开销。
+agent_d|12892|table1-agent_d(0.1.21,review-host@961b4e3;retry-classify@a50852d;R18-run-split@7f86036+33732eb+50ebb4a;ledger-cases@688f52f;fail-relay@0ea80f4;degrade-relay@1d62897;name@1a99f96;persist-contract@de72ed2;session-carry@ccba91e;lean-persist@e993a4f;params-readonly@981f4dd;spawn-no-transport@b99a0d5;parent-task@99b25d7;session-cap-warn@e1ad43c;win-child-transport@afe6b50;mem-recall@3a2ad87;usage-unify@1d97e0a;child-hdr@8dee346;slot-recycle@e8a5191;env-reloc@193a71d;n7-rounds@5b0611c+9965352;n8-delegate@1d593f0+071532b;loop-evt-split@4d98c40;priv-env-contract@20c9288c;n9-identity-split@5c08f1f1;p1-7-parallel@99f01678;r49-loop-fix@6de689b6;d14-ccn@30f8c60e;o2-rounds-cap@550549a3;o96-tokens@68227ff1;o51-trace@2ed17dfc+c715cc3d;o64-review-degrade@f47fecba;r80-o10-unverified+o96-tokens@2cdaeaec;0.1.21-closeout@3d245151+ba2cc3af;r107-child-env@93138dd5;run-rc-split@b79d4ff7;run-drain-split@0038b2bb;g24-split-struct@7a9dacd99;g24-split-win-cmd@8ca6bbe2;g24-split-exec@7b1faae1;g24-split-loop@dd72bd5e;C19-slots-degraded;exec-round-chain@17f6f3de+236d17e3+29b58851;ccn-split@547b89f9)

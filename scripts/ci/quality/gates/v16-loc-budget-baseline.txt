@@ -1871,7 +1871,12 @@ core=77891
 # RATCHET-JUSTIFY: 17f6f3de5686 +5 agent_d 解包 think.process 字符串回包
 # RATCHET-JUSTIFY: 236d17e3c59a +10 计划确认即下发 step 帧
 # RATCHET-JUSTIFY: 29b58851f0a6 +49 gccp_confirmed 贯通至 think_d 修复执行轮挂起
-facade=87973
+# 2026-12-18 门禁红因修复落账（daemons）：facade 87973 -> 87976（+3）。
+# 65d86201 把合成答案函数名收到 15 字节界内（纯重命名，0 行增量）；
+# 547b89f9 把 run_chain 的 issue 留痕分支拆为 chain_issue_rec，消除
+# Complexity 降级，净 +3 有效行。
+# RATCHET-JUSTIFY: 547b89f9 +3 拆出 chain_issue_rec 消 Complexity 降级
+facade=87976
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
