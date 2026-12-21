@@ -1675,7 +1675,10 @@
 # SSE 长流按 MHD 回调契约补心跳注释与分片暂存，执行计划帧确认后立即下发；
 # 同批把暂存路径抽为 rs_stage 去重并把心跳回调名收到 15 字节内（-1）。
 # RATCHET-JUSTIFY: 8a28d91a67a1 +53 gateway SSE 心跳与执行计划帧补实
-core=77944
+# Gateway 0d55bebb 拆分 rs_content_reader 降圈复杂度，helper 边界净增
+# 10 行有效行；core 77944 -> 77954（+10）。
+# RATCHET-JUSTIFY: 0d55bebb0e03 +10 拆分 SSE reader 消除 Complexity 降级
+core=77954
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
