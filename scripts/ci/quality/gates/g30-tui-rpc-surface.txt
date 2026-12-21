@@ -17,6 +17,7 @@ hall.board
 hall.replay
 hall.stream
 hall.tasks
+llm.complete
 llm.get_stats
 llm.list_models
 llm.slots_get
