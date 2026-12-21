@@ -1671,7 +1671,11 @@
 # llm 适配器恢复对顶层 finish_reason 终结字段的兼容读取，流式/非流式回包的
 # 终结判定不再依赖单一嵌套路径。净 +2 为兼容读取分支的功能补实。
 # RATCHET-JUSTIFY: 914f61b77000 +2 atoms 顶层 finish_reason 兼容读取分支
-core=77891
+# 2026-12-21 门禁红因修复落账（gateway 8a28d91a67a1）：core 77891 -> 77944（+53）。
+# SSE 长流按 MHD 回调契约补心跳注释与分片暂存，执行计划帧确认后立即下发；
+# 同批把暂存路径抽为 rs_stage 去重并把心跳回调名收到 15 字节内（-1）。
+# RATCHET-JUSTIFY: 8a28d91a67a1 +53 gateway SSE 心跳与执行计划帧补实
+core=77944
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -1876,7 +1880,12 @@ core=77891
 # 547b89f9 把 run_chain 的 issue 留痕分支拆为 chain_issue_rec，消除
 # Complexity 降级，净 +3 有效行。
 # RATCHET-JUSTIFY: 547b89f9 +3 拆出 chain_issue_rec 消 Complexity 降级
-facade=87976
+# 2026-12-21 门禁红因修复落账（daemons bbe72b99/d75a1432/9afacb4f/bf5b0da3/f4fb85b8）：
+# facade 87976 -> 88022（+46）。恢复令牌在计划前生效、续跑跳过已完成步骤、
+# 任务轮强制工具执行、聊天轮不进入计划门禁、run 事件输出完整计划 JSON，
+# 均为 0.1.21 运行闭环缺陷修复的真实行数，测试树不计入账。
+# RATCHET-JUSTIFY: f4fb85b80dd0 +46 agent_d 恢复闭环与完整计划事件补实
+facade=88022
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
