@@ -1891,7 +1891,12 @@ core=77954
 # 2026-12-21 克隆门禁归零清理（daemons 6e75b0a5）：facade 88022 -> 88015（-7）。
 # run_seed 两条首条 user 消息路径收敛到 run_seed_user，行为不变并消除克隆组；
 # 有效行净减 7，pin 随实测向下收敛。
-facade=88015
+# 2026-12-22 任务模式与流式交互闭环修复（daemons da8584a2fed2）：facade 88015 -> 88055（+40）。
+# 疑问句优先判 chat、显式 GCCP 确认保留、流式交互问题集透传、任务参数透传
+# agent/agent_file 均为真实入口闭环修复；同批拆分裁决规则并把同步回包收敛到
+# task_finish_sync，测试树不计入账。净 +40 有效行。
+# RATCHET-JUSTIFY: da8584a2fed2 +40 任务模式误判与 GCCP 交互闭环修复
+facade=88055
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
