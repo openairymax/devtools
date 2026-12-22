@@ -1952,7 +1952,14 @@ core=78413
 # 首轮注入轮次边界提示、模型误以为任务已完成而不调工具；新增 user 计数与
 # 角色分流 5 行是真实缺陷修复，无拆件结构开销。
 # RATCHET-JUSTIFY: f06e4bd857ed +5 run_has_turns 单轮历史判定缺陷修复
-facade=88107
+# 2026-12-22 C-15 任务入口与 run_start 截断修复（daemons 5e2430b9/72a163e8）：
+# facade 88107 -> 88109（+2）。前者让任务提交一律走计划-执行-验证思考链
+# （仅非任务直调保留旧编排，判据改动不改有效行）；后者把 run_start 前缀
+# 截断退到 UTF-8 字符边界，避免中文切半被事件校验丢弃整条链。有效行 +2
+# 均为真实缺陷修复，无拆件结构开销。
+# RATCHET-JUSTIFY: 5e2430b9 +0 任务提交改走思考链，判据改动不改有效行
+# RATCHET-JUSTIFY: 72a163e8 +2 run_start 前缀按 UTF-8 字符边界截断
+facade=88109
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
