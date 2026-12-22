@@ -1682,7 +1682,12 @@
 # 语义验证不可运行时不再跳过验收，grad.h 契约注释与 engine_process_grad.c
 # 失败分支补齐错误上升与未完成结论，净 +5 为真实门禁补实。
 # RATCHET-JUSTIFY: 2f42618f +5 GRAD 不可运行改 fail-closed 的错误上升分支
-core=77959
+# 2026-12-22 GCCP 逐问 step 生产接入（atoms 6ace5dba）：core 77959 -> 78015
+# （+56）。机制核 gccp_run 在 confirm 前调用 ops->step，按已答内容判断收敛
+# 或生成追问并经交互回调挂起；抽取 gccp_ask_followup 保持圈复杂度。净 +56
+# 为真实能力补实，此前生产路径从不调用 step。
+# RATCHET-JUSTIFY: 6ace5dba +56 GCCP step 追问闭环生产接入
+core=78015
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -1920,7 +1925,13 @@ core=77959
 # RATCHET-JUSTIFY: 3771834ff +42 status 读取大厅看板
 # RATCHET-JUSTIFY: d770a37b0 +1 拆分门禁回执
 # RATCHET-JUSTIFY: +11 拆分 task_submit/task_finish 消除 Complexity 降级
-facade=88284
+# 2026-12-22 resume 令牌签名与 GCCP 追问答案合并（daemons d25798ac/
+# d786bfa6）：facade 88284 -> 88643（+359），其中 +296 为 HMAC-SHA256
+# 自包含签名、密钥初始化与常量时间校验路径（修可伪造断点），+63 为跨
+# 追问轮答案累计合并与终态清理；daemon 测试不计入账。
+# RATCHET-JUSTIFY: d25798ac +296 resume 令牌 HMAC-SHA256 签名与密钥管理
+# RATCHET-JUSTIFY: d786bfa6 +63 GCCP 跨追问轮答案合并与终态清理
+facade=88643
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
