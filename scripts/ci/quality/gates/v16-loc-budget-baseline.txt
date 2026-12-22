@@ -1693,7 +1693,13 @@
 # 收敛为一份 commons 机制件；同批 facade -541（88643->88102），总 SLOC 净减
 # 152 行。core 增量为机制集中的真实成本，非功能扩张；克隆门禁 dup 10->0。
 # RATCHET-JUSTIFY: 0.1.21-crypto-ssot +389 三份 SHA-256 副本收敛为 commons 机制件（facade 同批 -541，总净减 152）
-core=78404
+# 2026-12-22 CCN 门禁修复（atoms 拆件）：core 78404 -> 78413（+9）。
+# engine_phase0.c::gccp_run CCN=17 触发 Complexity 新 WARN，抽出
+# gccp_cfm_apply（confirm 结果落地）与 gccp_pend（两段交互挂起）两个
+# 小于 15 字节名的静态助手，gccp_run 降至 CCN≤15；净 +9 行是拆件的
+# 真实成本，行为与调用序不变。
+# RATCHET-JUSTIFY: complexity-split +9 gccp_run CCN 17->15 拆出 gccp_cfm_apply/gccp_pend 两助手
+core=78413
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
