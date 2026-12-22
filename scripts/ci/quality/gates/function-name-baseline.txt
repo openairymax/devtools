@@ -53,7 +53,6 @@ a2a_v03_get_adapter
 a2a_v03_get_agent_card
 a2a_v03_get_agent_count
 a2a_v03_get_capabilities
-a2a_v03_get_stats
 a2a_v03_get_task
 a2a_v03_get_task_count
 a2a_v03_invalidate_token
@@ -816,7 +815,6 @@ async_execute_worker
 async_request_worker
 attach_one_client
 attest_feed_item
-attest_first_call
 attest_item_open
 auth_addr_loopback_cases
 auth_decide_matrix
@@ -894,7 +892,6 @@ build_memory_context
 build_name_to_index_map
 build_planning_prompt
 build_rich_checkpoint_state
-build_route_request
 build_tool_execute_json
 build_tool_register_json
 build_two_node_dag
@@ -981,7 +978,6 @@ check_query_view
 check_rate_limit
 check_subsystem_health
 check_time_windows
-check_window_reset
 chunked_resp_handler
 circ_cfg_applied
 clean_baseline_dirs
@@ -1061,7 +1057,6 @@ config_value_get_int
 config_value_get_int64
 config_value_get_string
 config_value_get_type
-config_watch_thread
 consensus_members
 control_process_once
 copy_filter_text
@@ -2203,7 +2198,6 @@ network_send_all
 network_set_event_callback
 network_set_rw_timeout
 network_set_timeout
-note_failure_locked
 notify_d_broadcast_event
 notify_d_conn_thread
 notify_d_destroy
@@ -2568,7 +2562,6 @@ rpc_expect_success
 rpc_list_response
 rpc_resources_list
 rpc_resources_read
-rpc_tool_missing
 rs_absorb_result
 rs_bigram_jaccard
 rs_blueprint_stale
@@ -2577,15 +2570,9 @@ rs_content_reader
 rs_daemon_method
 rs_env_multi_plan
 rs_l2_symbols_linked
-rs_mp_all_reviewed
-rs_mp_batch_free
 rs_mp_delegate_ok
 rs_mp_free_task_ids
-rs_mp_json_manual
-rs_mp_parse_review
-rs_mp_ranked_json
 rs_mp_review_json
-rs_mp_verdict_ok
 rs_resolve_agent_sock
 rs_sm_clear_affected
 rs_sm_fix_visited
@@ -2763,7 +2750,6 @@ secrets_file_open
 secrets_lock_ensure
 seed_corrupt_file
 select_agent_for_task
-select_provider_via_router
 sel_has_requirement
 send_process_fail
 serialize_task_plan
@@ -2774,7 +2760,6 @@ set_default_config
 set_nonblocking_mode
 set_socket_timeout
 sgb_cfg_defaults
-sha256_transform
 shell_priv_tok_ok
 shell_run_privileged
 shim_cond_native
@@ -3109,7 +3094,6 @@ transformer_jsonrpc_to_a2a_task
 transformer_jsonrpc_to_mcp_request
 transformer_mcp_to_jsonrpc_response
 transformer_mcp_tools_list_to_jsonrpc
-transition_state
 trigger_feedback
 trim_input_window
 trim_release_msg

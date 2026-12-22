@@ -1687,7 +1687,13 @@
 # 或生成追问并经交互回调挂起；抽取 gccp_ask_followup 保持圈复杂度。净 +56
 # 为真实能力补实，此前生产路径从不调用 step。
 # RATCHET-JUSTIFY: 6ace5dba +56 GCCP step 追问闭环生产接入
-core=78015
+# 2026-12-22 密码机制 SSoT 收敛（agentrt commons 新增 airy_sha256/airy_b64url/
+# airy_secret 三件）：core 78015 -> 78404（+389）。agent_d 续跑令牌、airy_cli
+# status 文件实测、mem_d 缓存键三份 SHA-256/HMAC/base64url/密钥管理私有副本
+# 收敛为一份 commons 机制件；同批 facade -541（88643->88102），总 SLOC 净减
+# 152 行。core 增量为机制集中的真实成本，非功能扩张；克隆门禁 dup 10->0。
+# RATCHET-JUSTIFY: 0.1.21-crypto-ssot +389 三份 SHA-256 副本收敛为 commons 机制件（facade 同批 -541，总净减 152）
+core=78404
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -1931,7 +1937,11 @@ core=78015
 # 追问轮答案累计合并与终态清理；daemon 测试不计入账。
 # RATCHET-JUSTIFY: d25798ac +296 resume 令牌 HMAC-SHA256 签名与密钥管理
 # RATCHET-JUSTIFY: d786bfa6 +63 GCCP 跨追问轮答案合并与终态清理
-facade=88643
+# 2026-12-22 密码机制 SSoT 收敛 --converge：facade 88643 -> 88102（-541）。
+# seed.c 续跑令牌签名/密钥/base64url 域移入 commons（690->346 物理行），
+# cli_status.c 与 mem_d cache_sha.c 的内嵌 SHA-256 副本删除改调机制件；
+# 测试树不计入账。
+facade=88102
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
