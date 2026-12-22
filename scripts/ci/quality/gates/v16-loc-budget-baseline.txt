@@ -1947,7 +1947,12 @@ core=78413
 # seed.c 续跑令牌签名/密钥/base64url 域移入 commons（690->346 物理行），
 # cli_status.c 与 mem_d cache_sha.c 的内嵌 SHA-256 副本删除改调机制件；
 # 测试树不计入账。
-facade=88102
+# 2026-12-22 单轮请求历史判定修复（daemons f06e4bd857ed）：facade 88102 ->
+# 88107（+5）。run_has_turns() 原先把单条 user 消息误判为多轮历史，导致
+# 首轮注入轮次边界提示、模型误以为任务已完成而不调工具；新增 user 计数与
+# 角色分流 5 行是真实缺陷修复，无拆件结构开销。
+# RATCHET-JUSTIFY: f06e4bd857ed +5 run_has_turns 单轮历史判定缺陷修复
+facade=88107
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
