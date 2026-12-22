@@ -1678,7 +1678,11 @@
 # Gateway 0d55bebb 拆分 rs_content_reader 降圈复杂度，helper 边界净增
 # 10 行有效行；core 77944 -> 77954（+10）。
 # RATCHET-JUSTIFY: 0d55bebb0e03 +10 拆分 SSE reader 消除 Complexity 降级
-core=77954
+# 2026-12-22 GRAD 失败改 fail-closed（atoms 2f42618f）：core 77954 -> 77959（+5）。
+# 语义验证不可运行时不再跳过验收，grad.h 契约注释与 engine_process_grad.c
+# 失败分支补齐错误上升与未完成结论，净 +5 为真实门禁补实。
+# RATCHET-JUSTIFY: 2f42618f +5 GRAD 不可运行改 fail-closed 的错误上升分支
+core=77959
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -1896,7 +1900,27 @@ core=77954
 # agent/agent_file 均为真实入口闭环修复；同批拆分裁决规则并把同步回包收敛到
 # task_finish_sync，测试树不计入账。净 +40 有效行。
 # RATCHET-JUSTIFY: da8584a2fed2 +40 任务模式误判与 GCCP 交互闭环修复
-facade=88055
+# 2026-12-22 任务入口与门禁闭环修复（daemons +84 / tools +145）：facade 88055 -> 88284（+229）。
+# daemons 自 da8584a2fed2 实测 66521 起：ec416172 -1（去重成功回包）、
+# faf2f4e6 +53（拒绝非检查点续跑令牌）、12dd87d4 +11（会话记忆来源字段）、
+# 1995daf8 +69（mem_d 读取 cache 与 ledger 配置段）、9bac1443 +12（mem.compress
+# 压缩上限入参）、c85fbc25 -13（agent.run 经统一任务门禁并收敛重复分支）、
+# 9560253f -47（精简 RPC 参数与恢复令牌 API），净 +84；其余提交为工作流/
+# .mailmap 清理，不计入账。
+# tools 自 12712 起：8e31f0c51 +11（run_end 帧保留门禁状态）、e6c0bbd17 +20
+# （needs_criteria 作为门禁回合）、1dce260fc +60（CLI 统一经 task.submit）、
+# 3771834ff +42（status 读取大厅看板）、d770a37b0 +1（拆分门禁回执），
+# 同批把 task.submit 提交与终态收口拆为 task_submit/task_finish，把
+# cli_run_task_pipeline 圈复杂度从 19 降至 8 并消除 Complexity 降级（+11）。
+# 以上均为 0.1.21 闭环修复的真实行数，测试树不计入账。
+# RATCHET-JUSTIFY: daemons +84 agent 入口/GRAD/配置/恢复令牌闭环修复
+# RATCHET-JUSTIFY: 8e31f0c51 +11 run_end 帧保留门禁状态
+# RATCHET-JUSTIFY: e6c0bbd17 +20 needs_criteria 门禁回合
+# RATCHET-JUSTIFY: 1dce260fc +60 CLI 统一 task.submit 入口
+# RATCHET-JUSTIFY: 3771834ff +42 status 读取大厅看板
+# RATCHET-JUSTIFY: d770a37b0 +1 拆分门禁回执
+# RATCHET-JUSTIFY: +11 拆分 task_submit/task_finish 消除 Complexity 降级
+facade=88284
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
