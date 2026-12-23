@@ -1699,7 +1699,11 @@
 # 小于 15 字节名的静态助手，gccp_run 降至 CCN≤15；净 +9 行是拆件的
 # 真实成本，行为与调用序不变。
 # RATCHET-JUSTIFY: complexity-split +9 gccp_run CCN 17->15 拆出 gccp_cfm_apply/gccp_pend 两助手
-core=78413
+# 2026-12-24 quality-gate 收口（heapstore 7a5213d80de6）：core 78413 -> 78430
+# （+17）。heapstore_trace.c 为追踪 span flush 增加 fsync 落盘保障，是真实
+# 可观测性缺陷修复的物理行；其余 core 桶无净增，本次改名不改变行数。
+# RATCHET-JUSTIFY: 7a5213d80de6 +17 heapstore 追踪 flush fsync 落盘修复
+core=78430
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -1959,7 +1963,13 @@ core=78413
 # 均为真实缺陷修复，无拆件结构开销。
 # RATCHET-JUSTIFY: 5e2430b9 +0 任务提交改走思考链，判据改动不改有效行
 # RATCHET-JUSTIFY: 72a163e8 +2 run_start 前缀按 UTF-8 字符边界截断
-facade=88109
+# 2026-12-24 quality-gate 收口（daemons 00f74a65/c071a882、airy_cli 拆件）：
+# facade 88109 -> 89487（+1378）。构成为 0.1.21 真实功能落地（desktop
+# provider 保存/删除托管层 g7、mem_d 可缓存方法模式、事件输入 query 面）
+# 与前次拆件尚未登记的行；本次把 1265 行 provider store 单文件拆为四件并
+# 收敛名称，净增仅文件头/内部契约头开销，行为不变。属清理过渡登记。
+# RATCHET-JUSTIFY: 0.1.21-prov-store +1378 provider 托管层/记忆缓存/事件查询面功能落地与 G24 拆件
+facade=89487
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、

@@ -1264,7 +1264,6 @@ frame_parser_init
 frame_parser_take_frame
 free_pricing_rules
 free_provider_configs
-free_provider_fields
 fs_confine_check_prefix
 fs_confine_realpath
 fs_confine_workspace
