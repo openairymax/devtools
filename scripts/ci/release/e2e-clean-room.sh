@@ -117,8 +117,20 @@ if [ -n "$PREV" ] && [ -f "$PREV" ]; then
         fi
         CUR="$(sed -n 's/^AIRY_VERSION=//p' "$AH/config/install.env" 2>/dev/null | tr -d '"')"
         [ -n "$CUR" ] || fail "U9: 旧版安装后 install.env 无 AIRY_VERSION"
+        [ "$(norm "$CUR")" = "$(norm "$PREV_VER")" ] \
+            || fail "U9: 旧版安装版本断言失败（期望 $PREV_VER，实得 $CUR）"
         echo "u9-user-marker: $(date +%s)" > "$AH/config/user-marker.cfg"
-        info "U9a: 旧版 $CUR 已装，用户配置 marker 已写"
+        mkdir -p "$AH/data"
+        echo "u9-user-data: $(date +%s)" > "$AH/data/u9-user-data.txt"
+        # 用户实际会改的配置文件也要跨升级/回滚保留（旧用例只测 marker 文件，
+        # 覆盖不到 model.yaml/agentrt.yaml/permission_rules.yaml 被模板覆写）。
+        for _cfg in "$AH"/config/agentrt.yaml "$AH"/config/model.yaml \
+                    "$AH"/config/permission_rules.yaml "$AH"/config/cupolas/permission_rules.yaml; do
+            [ -f "$_cfg" ] || continue
+            printf '\n# u9-user-config-marker\n' >> "$_cfg"
+        done
+        _u9_msha="$(sha256sum "$AH/config/model.yaml" 2>/dev/null | awk '{print $1}' || true)"
+        info "U9a: 旧版 $CUR 已装，用户配置 marker / data / 自定义配置已写"
         # U9b：离线自举 full 启动器并**直接 exec**（thin 对 update 强制重拉
         # full 且不复用缓存，离线不可达；seeded full 即 thin 联网拉取的同源
         # 对象，见头注释）。ensure_full 幂等：apply_package 保留 bin/
@@ -133,13 +145,60 @@ if [ -n "$PREV" ] && [ -f "$PREV" ]; then
         # 比对 install.env AIRY_VERSION）
         NEW_SHAV="$(awk '{print $1}' "$TARBALL.sha256")"
         ensure_full
+        # 反例：校验值不符必须在落盘前拒绝，版本/配置/数据零变更。
+        if bash "$_FULL" update --file "$TARBALL" --sha256 \
+            "0000000000000000000000000000000000000000000000000000000000000000" \
+            >/tmp/u9-badsha.log 2>&1; then
+            fail "U9: 错误 sha256 的离线包未被拒绝"
+        fi
+        grep -q "sha256 校验失败" /tmp/u9-badsha.log \
+            || fail "U9: 错误 sha256 拒绝未给出诊断"
+        CUR="$(sed -n 's/^AIRY_VERSION=//p' "$AH/config/install.env" 2>/dev/null | tr -d '"')"
+        [ "$(norm "$CUR")" = "$(norm "$PREV_VER")" ] \
+            || fail "U9: 错误 sha256 被拒后版本发生变化（$CUR）"
+        [ -f "$AH/config/user-marker.cfg" ] && [ -f "$AH/data/u9-user-data.txt" ] \
+            || fail "U9: 错误 sha256 被拒后用户数据受损"
+        [ -z "$(find "$AH/releases" -maxdepth 1 -name '.staging.*' 2>/dev/null | head -1)" ] \
+            || fail "U9: 错误 sha256 被拒后残留 staging 目录"
+        info "U9b: 错误 sha256 被拒（版本/数据零变更）"
         bash "$_FULL" update --file "$TARBALL" --sha256 "$NEW_SHAV" \
             || fail "U9: airymaxrt update --file 升级失败"
         CUR="$(sed -n 's/^AIRY_VERSION=//p' "$AH/config/install.env" 2>/dev/null | tr -d '"')"
         [ "$(norm "$CUR")" = "$(norm "$NEW_VER")" ] \
             || fail "U9: 升级版本断言失败（期望 $NEW_VER，实得 $CUR）"
         [ -f "$AH/config/user-marker.cfg" ] || fail "U9: 升级后用户配置丢失（config 兼容性失败）"
-        info "U9c: 升级至 $CUR，用户配置保留"
+        [ -f "$AH/data/u9-user-data.txt" ] || fail "U9: 升级后用户数据丢失"
+        for _cfg in "$AH"/config/agentrt.yaml "$AH"/config/model.yaml \
+                    "$AH"/config/permission_rules.yaml "$AH"/config/cupolas/permission_rules.yaml; do
+            [ -f "$_cfg" ] || continue
+            grep -q "u9-user-config-marker" "$_cfg" \
+                || fail "U9: 升级覆写了用户配置 $(basename "$_cfg")"
+        done
+        if [ -n "${_u9_msha:-}" ]; then
+            [ "$(sha256sum "$AH/config/model.yaml" | awk '{print $1}')" = "$_u9_msha" ] \
+                || fail "U9: 升级后 model.yaml 摘要变化（用户配置被改写）"
+        fi
+        # 升级必须刷新安装清单与状态面：清单 release/摘要对齐当前 release，
+        # status --json 版本为新版且 bin_drift=0（旧用例只看 install.env，
+        # 清单陈旧会在真实升级后把整版二进制标成 drift）。
+        _u9_rid="$(readlink "$AH/current" 2>/dev/null | sed 's|.*/||')"
+        [ -n "$_u9_rid" ] || fail "U9: 升级后 current 指针缺失"
+        _u9_rel="$(sed -n 's/^  "release": "\([^"]*\)",$/\1/p' "$AH/install-manifest.json" | head -1)"
+        [ "$_u9_rel" = "$_u9_rid" ] \
+            || fail "U9: 升级后安装清单 release(${_u9_rel}) != current(${_u9_rid})"
+        _u9_envsha="$(sed -n 's/^  "release_env_sha256": "\([0-9a-f]*\)",$/\1/p' "$AH/install-manifest.json" | head -1)"
+        [ "$_u9_envsha" = "$(sha256sum "$AH/current/release.env" | awk '{print $1}')" ] \
+            || fail "U9: 升级后清单 release_env_sha256 与当前版本不符"
+        _u9_clisha="$(grep '"path": "bin/airy_cli"' "$AH/install-manifest.json" \
+            | sed -n 's/.*"sha256": "\([0-9a-f]*\)".*/\1/p' | head -1)"
+        [ "$_u9_clisha" = "$(sha256sum "$AH/bin/airy_cli" | awk '{print $1}')" ] \
+            || fail "U9: 升级后清单 airy_cli 摘要与实装不一致"
+        _u9_st="$(timeout 30 bash "$_FULL" status --json 2>/dev/null || true)"
+        printf '%s' "$_u9_st" | grep -q "\"version\":\"${NEW_VER}\"" \
+            || fail "U9: 升级后 status --json 版本不符（${_u9_st}）"
+        printf '%s' "$_u9_st" | grep -q '\"bin_drift\":0' \
+            || fail "U9: 升级后 status --json 报告 bin_drift 非 0（${_u9_st}）"
+        info "U9c: 升级至 $CUR，用户配置/数据保留，清单与状态面已刷新"
         # U9d：回滚（apply_package 备份恢复；D8 回滚回收运行中 daemon）
         ensure_full
         bash "$_FULL" update --rollback || fail "U9: update --rollback 失败"
@@ -147,7 +206,26 @@ if [ -n "$PREV" ] && [ -f "$PREV" ]; then
         [ "$(norm "$CUR")" = "$(norm "$PREV_VER")" ] \
             || fail "U9: 回滚版本断言失败（期望 $PREV_VER，实得 $CUR）"
         [ -f "$AH/config/user-marker.cfg" ] || fail "U9: 回滚后用户配置丢失"
-        info "U9d: 回滚至 $CUR，用户配置保留"
+        [ -f "$AH/data/u9-user-data.txt" ] || fail "U9: 回滚后用户数据丢失"
+        for _cfg in "$AH"/config/agentrt.yaml "$AH"/config/model.yaml \
+                    "$AH"/config/permission_rules.yaml "$AH"/config/cupolas/permission_rules.yaml; do
+            [ -f "$_cfg" ] || continue
+            grep -q "u9-user-config-marker" "$_cfg" \
+                || fail "U9: 回滚覆写了用户配置 $(basename "$_cfg")"
+        done
+        _u9_rid="$(readlink "$AH/current" 2>/dev/null | sed 's|.*/||')"
+        _u9_rel="$(sed -n 's/^  "release": "\([^"]*\)",$/\1/p' "$AH/install-manifest.json" | head -1)"
+        [ -n "$_u9_rid" ] && [ "$_u9_rel" = "$_u9_rid" ] \
+            || fail "U9: 回滚后安装清单 release(${_u9_rel}) != current(${_u9_rid})"
+        _u9_envsha="$(sed -n 's/^  "release_env_sha256": "\([0-9a-f]*\)",$/\1/p' "$AH/install-manifest.json" | head -1)"
+        [ "$_u9_envsha" = "$(sha256sum "$AH/current/release.env" | awk '{print $1}')" ] \
+            || fail "U9: 回滚后清单 release_env_sha256 与当前版本不符"
+        _u9_st="$(timeout 30 bash "$_FULL" status --json 2>/dev/null || true)"
+        printf '%s' "$_u9_st" | grep -q "\"version\":\"$(norm "$PREV_VER")\"" \
+            || fail "U9: 回滚后 status --json 版本不符（${_u9_st}）"
+        printf '%s' "$_u9_st" | grep -q '\"bin_drift\":0' \
+            || fail "U9: 回滚后 status --json 报告 bin_drift 非 0（${_u9_st}）"
+        info "U9d: 回滚至 $CUR，用户配置/数据保留，清单与状态面已恢复"
         # 预重置至新版（后续 Phase 1 以新制品做标准离线安装冒烟；失败仅告警，
         # Phase 1 将再次完整安装——set -e 下这里用显式 if 防误中止）
         bash "$INSTALLER" --from-file "$TARBALL" >/dev/null 2>&1 \
