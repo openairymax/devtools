@@ -168,10 +168,15 @@ test_model_remove_reverts() {
 
 test_model_curated_catalog_visible() {
     local home="${FIXTURE_ROOT}/home8"
-    local out
+    local out alias_out
     out="$(run_airy_local "$home" model list)"
     assert_contains "$out" "qwen3.5-9b [curated/available]" "curated catalog should list shipped presets"
     assert_contains "$out" "args: -t 12" "curated preset should expose optimized args"
+    assert_contains "$out" "qwen4-35b-a3b-q4km [curated/available]" "curated catalog should list Qwen4-35B-A3B"
+    assert_contains "$out" "2 shard(s)" "Qwen4 entry should expose its two-shard layout"
+    assert_contains "$out" "mem: 40G" "curated preset should expose footprint declaration"
+    alias_out="$(run_airy_local "$home" list)"
+    assert_equal "$out" "$alias_out" "airy-local list alias should match model list output"
 }
 
 test_model_user_layer_overrides_curated() {
@@ -221,6 +226,119 @@ test_model_use_switches_active() {
     assert_false "[[ ${rc} -eq 0 ]]" "model use on uninstalled model must fail closed"
 }
 
+test_model_multishard_install_and_remove() {
+    local home="${FIXTURE_ROOT}/home11"
+    local pin="${FIXTURE_ROOT}/shards.list"
+    local a1="parts/shard-model-00001-of-00002.gguf"
+    local a2="parts/shard-model-00002-of-00002.gguf"
+    mkdir -p "${FIXTURE_ROOT}/bundle/parts"
+    { printf 'GGUF'; head -c 1023 /dev/urandom; } > "${FIXTURE_ROOT}/bundle/${a1}"
+    { printf 'GGUF'; head -c 2047 /dev/urandom; } > "${FIXTURE_ROOT}/bundle/${a2}"
+    local s1 s2 h1 h2
+    s1="$(fetch_file_size "${FIXTURE_ROOT}/bundle/${a1}")"
+    h1="$(fetch_sha256_of "${FIXTURE_ROOT}/bundle/${a1}")"
+    s2="$(fetch_file_size "${FIXTURE_ROOT}/bundle/${a2}")"
+    h2="$(fetch_sha256_of "${FIXTURE_ROOT}/bundle/${a2}")"
+    {
+        echo "version|1"
+        echo "model|shard-model|${a1}|${s1}|${h1}"
+        echo "shard|shard-model|${a2}|${s2}|${h2}"
+        echo "mem|shard-model|40G"
+        echo "mirror|broken|file:///nonexistent-airymax-model-test/{asset}"
+    } > "$pin"
+
+    local rc=0
+    (
+        export AIRY_HOME="$home"
+        export AIRY_LOCAL_MODEL_BUNDLE="${FIXTURE_ROOT}/bundle"
+        export AIRY_LOCAL_MODEL_PIN="$pin"
+        "$AIRY_LOCAL_BIN" model install shard-model
+    ) || rc=$?
+    assert_equal "0" "$rc" "multi-shard install should succeed"
+    assert_true "[[ -f ${home}/local/models/${a1} ]]" "primary shard should land"
+    assert_true "[[ -f ${home}/local/models/${a2} ]]" "second shard should land"
+
+    local registry="${home}/local/models/installed.env"
+    assert_equal "2" "$(airy_config_get "$registry" model.shard-model.shard.count)" "registry should record shard count"
+    assert_equal "$a2" "$(airy_config_get "$registry" model.shard-model.shard.2.asset)" "registry should record second shard asset"
+    assert_equal "$s2" "$(airy_config_get "$registry" model.shard-model.shard.2.size)" "registry should record second shard size"
+    assert_equal "$h2" "$(airy_config_get "$registry" model.shard-model.shard.2.sha256)" "registry should record second shard sha256"
+    assert_equal "shard-model" "$(airy_config_get "$registry" active_model)" "first installed multi-shard model should be active"
+
+    local list_out
+    list_out="$(AIRY_LOCAL_MODEL_PIN="$pin" AIRY_HOME="$home" "$AIRY_LOCAL_BIN" model list)"
+    assert_contains "$list_out" "shard-model [user/installed]" "list should show installed multi-shard model"
+    assert_contains "$list_out" "2 shard(s)" "list should show shard count"
+
+    # active_model 缺失时按声明序回退：不得把 shard.<i>.asset 当成独立模型
+    sed -i '/^active_model=/d' "$registry"
+    assert_equal "shard-model" "$(AIRY_HOME="$home" airy_local_model_active)" "active fallback must skip shard keys"
+
+    # 任一已登记分片缺失即视为不在位：use 必须拒绝
+    rm -f "${home}/local/models/${a2}"
+    rc=0
+    (
+        export AIRY_HOME="$home"
+        export AIRY_LOCAL_MODEL_PIN="$pin"
+        "$AIRY_LOCAL_BIN" model use shard-model
+    ) || rc=$?
+    assert_false "[[ ${rc} -eq 0 ]]" "model use must fail when a registered shard is missing"
+
+    # 重装补齐缺失分片：首个分片已在位且校验通过则复用
+    rc=0
+    (
+        export AIRY_HOME="$home"
+        export AIRY_LOCAL_MODEL_BUNDLE="${FIXTURE_ROOT}/bundle"
+        export AIRY_LOCAL_MODEL_PIN="$pin"
+        "$AIRY_LOCAL_BIN" model install shard-model
+    ) || rc=$?
+    assert_equal "0" "$rc" "reinstall should restore missing shard"
+    assert_true "[[ -f ${home}/local/models/${a2} ]]" "second shard should be restored"
+
+    (
+        export AIRY_HOME="$home"
+        export AIRY_LOCAL_MODEL_PIN="$pin"
+        "$AIRY_LOCAL_BIN" model remove shard-model
+    )
+    assert_equal "0" "$?" "multi-shard remove should succeed"
+    assert_false "[[ -f ${home}/local/models/${a1} ]]" "primary shard must be removed"
+    assert_false "[[ -f ${home}/local/models/${a2} ]]" "second shard must be removed"
+    assert_equal "" "$(airy_config_get "$registry" model.shard-model.shard.count)" "shard count key must be cleared"
+    assert_equal "" "$(airy_config_get "$registry" model.shard-model.shard.2.asset)" "shard key must be cleared"
+}
+
+test_model_multishard_bad_shard_fail_closed() {
+    local home="${FIXTURE_ROOT}/home12"
+    local pin="${FIXTURE_ROOT}/shards-bad.list"
+    local a1="parts/bad-shard-00001-of-00002.gguf"
+    local a2="parts/bad-shard-00002-of-00002.gguf"
+    cp "${FIXTURE_ROOT}/bundle/parts/shard-model-00001-of-00002.gguf" "${FIXTURE_ROOT}/bundle/${a1}"
+    cp "${FIXTURE_ROOT}/bundle/parts/shard-model-00002-of-00002.gguf" "${FIXTURE_ROOT}/bundle/${a2}"
+    local s1 s2 h1
+    s1="$(fetch_file_size "${FIXTURE_ROOT}/bundle/${a1}")"
+    h1="$(fetch_sha256_of "${FIXTURE_ROOT}/bundle/${a1}")"
+    s2="$(fetch_file_size "${FIXTURE_ROOT}/bundle/${a2}")"
+    {
+        echo "version|1"
+        echo "model|bad-shard|${a1}|${s1}|${h1}"
+        echo "shard|bad-shard|${a2}|${s2}|deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+        echo "mirror|broken|file:///nonexistent-airymax-model-test/{asset}"
+    } > "$pin"
+
+    local rc=0
+    (
+        export AIRY_HOME="$home"
+        export AIRY_LOCAL_MODEL_BUNDLE="${FIXTURE_ROOT}/bundle"
+        export AIRY_LOCAL_MODEL_PIN="$pin"
+        "$AIRY_LOCAL_BIN" model install bad-shard
+    ) || rc=$?
+    assert_false "[[ ${rc} -eq 0 ]]" "poisoned extra shard must fail the install"
+    assert_false "[[ -f ${home}/local/models/${a1} ]]" "unregistered shards must not land on failure"
+    assert_false "[[ -f ${home}/local/models/${a2} ]]" "poisoned shard must not land"
+    local registry="${home}/local/models/installed.env"
+    assert_equal "" "$(airy_config_get "$registry" model.bad-shard.sha256)" "failed multi-shard install must not register model"
+}
+
 test_model_unknown_fatal() {
     local home="${FIXTURE_ROOT}/home6"
     local rc=0
@@ -250,6 +368,8 @@ run_all_tests() {
         "test_model_curated_catalog_visible"
         "test_model_user_layer_overrides_curated"
         "test_model_use_switches_active"
+        "test_model_multishard_install_and_remove"
+        "test_model_multishard_bad_shard_fail_closed"
         "test_model_unknown_fatal"
         "test_model_status_visible"
     )

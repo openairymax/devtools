@@ -2,12 +2,15 @@
 # 格式（与 llama-models.list 同源，向后兼容；新增字段均可选）：
 #   version|<目录版本>
 #   model|<name>|<asset>|<size>|<sha256>[|<repo>]
+#   shard|<name>|<asset>|<size>|<sha256> 多分片模型的附加分片（主分片仍由 model
+#                                       行声明；llama-server 指向主分片即自动加载
+#                                       同目录其余分片，repo 沿用 model 行）
 #   args|<name>|<llama-server 参数>      运行时优化参数，由 managed 声明透传
 #   mem|<name>|<size>                   稳态常驻量（权重+KV+运行时），派生准入
 #                                       门槛；未声明即不设门槛（K/M/G 后缀）
 #   mirror|<alias>|<url-template>        template 可用 {asset} 与 {repo}
 # 分层：用户 pin 清单（AIRY_LOCAL_MODEL_PIN）优先，本目录兜底；
-# 用户在自有清单写同名 model/args 即覆盖出厂配置，写新条目即追加。
+# 用户在自有清单写同名 model/shard/args 即覆盖出厂配置，写新条目即追加。
 # 参数依据：285H（Core Ultra 9 285H，16 核单 NUMA）实测 9B/Q4_K_M：
 #   -t 6/8/12/13/14/16 → 9.73/10.52/13.08/13.08/12.59/11.57 tok/s，12-13 线程为平台期
 #   单流 13.08 tok/s 已等于「有效带宽 75GB/s ÷ 权重 5.68GB」，纯 CPU 单流不可再破
@@ -26,4 +29,13 @@ mem|qwen3.5-9b|9G
 model|qwen3.8-27b-q4km|Qwen3.8-27B-UD-Q4_K_M.gguf|16464440224|322e194ff79741c7baa497c240f677f54b201b0efab44ca8e50f122b39123482|unsloth/Qwen3.8-27B-GGUF
 args|qwen3.8-27b-q4km|-t 13 -c 8192 -fa on -ctk q8_0 -ctv q8_0
 mem|qwen3.8-27b-q4km|18G
+# Qwen4-35B-A3B / UD-Q4_K_M（unsloth，两分片合计 35.18 GB）：
+#   Qwen4 含约 11.5GB 共享 PLE 分片，各量化档均拆为两片；本档权重 35.18GB，
+#   超出 285H 的 30GB 内存，面向 48GB+ 主机；285H 未实测（装不下），参数按
+#   同平台 9B/27B 实测规律保守取值，待 48GB 级主机校准吞吐与稳态内存；
+#   mem 40G 为含 KV/运行时的准入估值。
+model|qwen4-35b-a3b-q4km|UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf|23664328800|d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433|unsloth/Qwen4-35B-A3B-GGUF
+shard|qwen4-35b-a3b-q4km|UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf|11520258240|419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4
+args|qwen4-35b-a3b-q4km|-t 12 -c 8192 -fa on -ctk q8_0 -ctv q8_0
+mem|qwen4-35b-a3b-q4km|40G
 mirror|hf-mirror|https://hf-mirror.com/{repo}/resolve/main/{asset}

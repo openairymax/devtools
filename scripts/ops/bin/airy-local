@@ -83,22 +83,22 @@ airy_local_managed_file() {
 
 # 当前服务模型名：注册表 active_model 优先且工件在位；否则按注册表声明序取首个在位者
 airy_local_model_active() {
-    local registry asset active key name
+    local registry active key name
     registry="$(airy_local_model_registry)"
     [[ -f "$registry" ]] || return 0
     active="$(airy_config_get "$registry" active_model)"
-    if [[ -n "$active" ]]; then
-        asset="$(airy_config_get "$registry" "model.${active}.asset")"
-        if [[ -n "$asset" && -f "$(airy_local_models_dir)/${asset}" ]]; then
-            printf '%s\n' "$active"
-            return 0
-        fi
+    if [[ -n "$active" ]] && airy_local_model_files_present "$active"; then
+        printf '%s\n' "$active"
+        return 0
     fi
     while IFS= read -r key; do
         name="${key#model.}"
         name="${name%.asset}"
-        asset="$(airy_config_get "$registry" "$key")"
-        if [[ -n "$asset" && -f "$(airy_local_models_dir)/${asset}" ]]; then
+        # 多分片键 model.<name>.shard.<i>.asset 不是独立模型
+        case "$name" in
+            *".shard."*) continue ;;
+        esac
+        if airy_local_model_files_present "$name"; then
             printf '%s\n' "$name"
             return 0
         fi
@@ -126,7 +126,7 @@ airy_local_decl_sync() {
     if [[ -n "$name" ]]; then
         asset="$(airy_config_get "$(airy_local_model_registry)" "model.${name}.asset")"
     fi
-    if [[ -z "$asset" || ! -f "$(airy_local_models_dir)/${asset}" ]]; then
+    if [[ -z "$asset" ]] || ! airy_local_model_files_present "$name"; then
         rm -f "$frag"
         return 0
     fi
@@ -260,6 +260,61 @@ airy_local_model_resolve() {
         fi
     done < <(airy_local_model_lists)
     return 1
+}
+
+# 跨层解析模型全部分片：每行 "asset|size|sha256"，首行为主分片，随后是定义
+# 该模型那份清单内的 shard 行（同层约束，不与另一层的 shard 行拼接）。
+airy_local_model_parts() {
+    local name="$1" list record asset size sha repo f0 f1 f2 f3 f4
+    while IFS= read -r list; do
+        if record="$(airy_local_model_lookup "$list" "$name")"; then
+            IFS='|' read -r asset size sha repo <<< "$record"
+            printf '%s|%s|%s\n' "$asset" "$size" "$sha"
+            while IFS='|' read -r f0 f1 f2 f3 f4; do
+                if [[ "$f0" == "shard" && "$f1" == "$name" ]]; then
+                    printf '%s|%s|%s\n' "$f2" "$f3" "$f4"
+                fi
+            done < "$list"
+            return 0
+        fi
+    done < <(airy_local_model_lists)
+    return 1
+}
+
+# 注册表记录的全部分片：每行 "asset|size|sha256"；缺 shard.count 的老条目按
+# 单分片解释，保证既有安装无需迁移即可继续使用。
+airy_local_model_reg_parts() {
+    local name="$1" registry count i
+    registry="$(airy_local_model_registry)"
+    printf '%s|%s|%s\n' \
+        "$(airy_config_get "$registry" "model.${name}.asset")" \
+        "$(airy_config_get "$registry" "model.${name}.size")" \
+        "$(airy_config_get "$registry" "model.${name}.sha256")"
+    count="$(airy_config_get "$registry" "model.${name}.shard.count")"
+    [[ "$count" =~ ^[0-9]+$ ]] || count=1
+    i=2
+    while [[ "$i" -le "$count" ]]; do
+        printf '%s|%s|%s\n' \
+            "$(airy_config_get "$registry" "model.${name}.shard.${i}.asset")" \
+            "$(airy_config_get "$registry" "model.${name}.shard.${i}.size")" \
+            "$(airy_config_get "$registry" "model.${name}.shard.${i}.sha256")"
+        i=$((i + 1))
+    done
+}
+
+# 注册表声明的全部分片是否在位（记录过 size 时核对尺寸），缺任一即非在位。
+airy_local_model_files_present() {
+    local name="$1" models_dir asset size sha target
+    models_dir="$(airy_local_models_dir)"
+    while IFS='|' read -r asset size sha; do
+        [[ -n "$asset" ]] || return 1
+        target="${models_dir}/${asset}"
+        [[ -f "$target" ]] || return 1
+        if [[ -n "$size" && "$(fetch_file_size "$target")" != "$size" ]]; then
+            return 1
+        fi
+    done < <(airy_local_model_reg_parts "$name")
+    return 0
 }
 
 # 模型运行时参数：用户在自有清单写同名 args 即覆盖出厂优化配置
@@ -655,22 +710,23 @@ airy_local_cmd_model_install() {
     fi
     IFS='|' read -r asset size sha repo <<< "$record"
 
-    local models_dir registry tmp_dir target args mem
+    local models_dir registry tmp_dir args mem
     models_dir="$(airy_local_models_dir)"
     registry="$(airy_local_model_registry)"
     tmp_dir="$(airy_local_home)/local/tmp"
-    target="${models_dir}/${asset}"
     args="$(airy_local_model_args "$name")"
     mem="$(airy_local_model_mem "$name")"
     airy_mkdir "$models_dir"
     airy_mkdir "$tmp_dir"
 
-    # 幂等：注册表与目录一致（size+sha256）且工件在位即早退；
+    local cat_parts
+    cat_parts="$(airy_local_model_parts "$name")"
+
+    # 幂等：注册表分片集合与目录一致（asset+size+sha256）且全部在位即早退；
     # args/mem 单独对账——出厂目录升级后，已安装模型也能拿到新的优化
     # 参数与常驻量声明，且目录不再声明时同步出清，不留陈旧门槛
-    if [[ -f "$target" ]] \
-       && [[ "$(airy_config_get "$registry" "model.${name}.sha256")" == "$sha" ]] \
-       && [[ "$(airy_config_get "$registry" "model.${name}.size")" == "$size" ]]; then
+    if [[ "$(airy_local_model_reg_parts "$name")" == "$cat_parts" ]] \
+       && airy_local_model_files_present "$name"; then
         if [[ -n "$args" ]]; then
             airy_config_set "$registry" "model.${name}.args" "$args"
         fi
@@ -684,26 +740,77 @@ airy_local_cmd_model_install() {
         return 0
     fi
 
-    local -a sources=()
-    local src
-    while IFS= read -r src; do
-        sources+=("$src")
-    done < <(airy_local_model_sources "$asset" "$repo")
+    # 逐分片校验后再统一切换：全部通过前旧工件保持原样，失败不留新残件。
+    local -a staged_dest=() staged_target=()
+    local p_asset p_size p_sha target_i dest_i rc_i src
+    while IFS='|' read -r p_asset p_size p_sha; do
+        [[ -n "$p_asset" ]] || continue
+        target_i="${models_dir}/${p_asset}"
+        # 已在位且通过双校验的分片直接复用（升级补片/重试不重复下载）
+        if [[ -f "$target_i" ]] && fetch_verify "$target_i" "$p_size" "$p_sha" &> /dev/null; then
+            airy_log_info "Reusing verified shard: ${p_asset}"
+            continue
+        fi
+        dest_i="${tmp_dir}/${p_asset}"
+        airy_mkdir "$(dirname "$dest_i")"
+        if [[ -f "$dest_i" ]] && fetch_verify "$dest_i" "$p_size" "$p_sha" &> /dev/null; then
+            airy_log_info "Reusing staged shard: ${p_asset}"
+        else
+            local -a sources=()
+            while IFS= read -r src; do
+                sources+=("$src")
+            done < <(airy_local_model_sources "$p_asset" "$repo")
+            rc_i=0
+            fetch_file_verified "$dest_i" "$p_size" "$p_sha" "${sources[@]}" || rc_i=$?
+            if [[ $rc_i -ne 0 ]]; then
+                local f
+                for f in "${staged_dest[@]}"; do
+                    rm -f "$f"
+                done
+                if [[ $rc_i -eq 2 ]]; then
+                    airy_log_fatal "Refusing install: poisoned model artifact for ${p_asset}"
+                fi
+                airy_log_fatal "Install aborted: no verified source for ${p_asset}"
+            fi
+        fi
+        staged_dest+=("$dest_i")
+        staged_target+=("$target_i")
+    done <<< "$cat_parts"
 
-    local dest="${tmp_dir}/${asset}"
-    local rc=0
-    fetch_file_verified "$dest" "$size" "$sha" "${sources[@]}" || rc=$?
-    if [[ $rc -eq 2 ]]; then
-        airy_log_fatal "Refusing install: poisoned model artifact for ${asset}"
-    elif [[ $rc -ne 0 ]]; then
-        airy_log_fatal "Install aborted: no verified source for ${asset}"
+    local si=0
+    while [[ "$si" -lt "${#staged_dest[@]}" ]]; do
+        airy_mkdir "$(dirname "${staged_target[si]}")"
+        mv -f "${staged_dest[si]}" "${staged_target[si]}"
+        si=$((si + 1))
+    done
+
+    # 清退旧的附加分片键，再写入本次分片集合（升级/缩减分片数都不留陈旧键）
+    local old_count i
+    old_count="$(airy_config_get "$registry" "model.${name}.shard.count")"
+    if [[ "$old_count" =~ ^[0-9]+$ && "$old_count" -gt 1 ]]; then
+        i=2
+        while [[ "$i" -le "$old_count" ]]; do
+            airy_config_del "$registry" "model.${name}.shard.${i}.asset"
+            airy_config_del "$registry" "model.${name}.shard.${i}.size"
+            airy_config_del "$registry" "model.${name}.shard.${i}.sha256"
+            i=$((i + 1))
+        done
     fi
-
-    # 校验通过才落位：同盘 mv 原子替换，旧工件保留到新件就位
-    mv -f "$dest" "$target"
     airy_config_set "$registry" "model.${name}.asset" "$asset"
     airy_config_set "$registry" "model.${name}.size" "$size"
     airy_config_set "$registry" "model.${name}.sha256" "$sha"
+    local shard_count=0 n=0
+    while IFS='|' read -r p_asset p_size p_sha; do
+        [[ -n "$p_asset" ]] || continue
+        n=$((n + 1))
+        shard_count="$n"
+        if [[ "$n" -ge 2 ]]; then
+            airy_config_set "$registry" "model.${name}.shard.${n}.asset" "$p_asset"
+            airy_config_set "$registry" "model.${name}.shard.${n}.size" "$p_size"
+            airy_config_set "$registry" "model.${name}.shard.${n}.sha256" "$p_sha"
+        fi
+    done <<< "$cat_parts"
+    airy_config_set "$registry" "model.${name}.shard.count" "$shard_count"
     if [[ -n "$args" ]]; then
         airy_config_set "$registry" "model.${name}.args" "$args"
     fi
@@ -717,7 +824,9 @@ airy_local_cmd_model_install() {
     if [[ -z "$(airy_config_get "$registry" active_model)" ]]; then
         airy_config_set "$registry" "active_model" "$name"
     fi
-    airy_log_info "Installed model: ${name} (${asset}) -> ${models_dir}"
+    local shard_note=""
+    [[ "$shard_count" -gt 1 ]] && shard_note=", ${shard_count} shards"
+    airy_log_info "Installed model: ${name} (${asset}${shard_note}) -> ${models_dir}"
     airy_local_decl_sync
 }
 
@@ -727,7 +836,7 @@ airy_local_cmd_model_use() {
     local registry asset
     registry="$(airy_local_model_registry)"
     asset="$(airy_config_get "$registry" "model.${name}.asset")"
-    if [[ -z "$asset" || ! -f "$(airy_local_models_dir)/${asset}" ]]; then
+    if [[ -z "$asset" ]] || ! airy_local_model_files_present "$name"; then
         airy_log_fatal "Not installed: ${name} (run: airy-local model install ${name})"
     fi
     airy_config_set "$registry" "active_model" "$name"
@@ -749,7 +858,8 @@ airy_local_cmd_model_list() {
         airy_log_fatal "No model list found (user: $(airy_local_model_pin_file), curated: $(airy_local_model_curated_file))"
     fi
 
-    local curated f0 name asset size sha repo state src args mark
+    local curated f0 name asset size sha repo state src args mark mem
+    local total nshards p_asset p_size p_sha
     local -A seen=()
     curated="$(airy_local_model_curated_file)"
     for list in "${lists[@]}"; do
@@ -769,6 +879,18 @@ airy_local_cmd_model_list() {
             printf '%s [%s/%s] %s%s\n' "$name" "$src" "$state" "$asset" "$mark"
             args="$(airy_local_model_args "$name")"
             [[ -n "$args" ]] && printf '    args: %s\n' "$args"
+            mem="$(airy_local_model_mem "$name")"
+            [[ -n "$mem" ]] && printf '    mem: %s\n' "$mem"
+            total=0
+            nshards=0
+            while IFS='|' read -r p_asset p_size p_sha; do
+                [[ -n "$p_asset" ]] || continue
+                nshards=$((nshards + 1))
+                if [[ "$p_size" =~ ^[0-9]+$ ]]; then
+                    total=$((total + p_size))
+                fi
+            done <<< "$(airy_local_model_parts "$name")"
+            printf '    size: %s bytes (%s shard(s))\n' "$total" "$nshards"
         done < "$list"
     done
 }
@@ -786,9 +908,23 @@ airy_local_cmd_model_remove() {
     fi
 
     rm -f "${models_dir}/${asset}"
+    local old_count i asset_i
+    old_count="$(airy_config_get "$registry" "model.${name}.shard.count")"
+    if [[ "$old_count" =~ ^[0-9]+$ && "$old_count" -gt 1 ]]; then
+        i=2
+        while [[ "$i" -le "$old_count" ]]; do
+            asset_i="$(airy_config_get "$registry" "model.${name}.shard.${i}.asset")"
+            [[ -n "$asset_i" ]] && rm -f "${models_dir}/${asset_i}"
+            airy_config_del "$registry" "model.${name}.shard.${i}.asset"
+            airy_config_del "$registry" "model.${name}.shard.${i}.size"
+            airy_config_del "$registry" "model.${name}.shard.${i}.sha256"
+            i=$((i + 1))
+        done
+    fi
     airy_config_del "$registry" "model.${name}.asset"
     airy_config_del "$registry" "model.${name}.size"
     airy_config_del "$registry" "model.${name}.sha256"
+    airy_config_del "$registry" "model.${name}.shard.count"
     airy_config_del "$registry" "model.${name}.args"
     airy_config_del "$registry" "model.${name}.mem"
     airy_config_del "$registry" "model.${name}.installed_at"
@@ -832,7 +968,7 @@ Usage:
   airy-local status
   airy-local remove
   airy-local model install|remove|use <name>
-  airy-local model list
+  airy-local model list          列出默认模型名单与优化配置（别名: airy-local list）
 
 Options:
   --variant <name>  backend variant (default: auto, sycl only on Intel GPU)
@@ -861,6 +997,10 @@ airy_local_main() {
                 ;;
             model)
                 airy_local_cmd_model "${@:2}"
+                return $?
+                ;;
+            list|models)
+                airy_local_cmd_model_list
                 return $?
                 ;;
             --variant)
@@ -900,7 +1040,9 @@ export -f airy_local_pin_file airy_local_pin_lookup airy_local_pin_version
 export -f airy_local_pin_unsupported airy_local_pin_mirrors airy_local_resolve_key
 export -f airy_local_models_dir airy_local_model_registry airy_local_model_pin_file
 export -f airy_local_model_curated_file airy_local_model_lists
-export -f airy_local_model_lookup airy_local_model_resolve airy_local_model_args
+export -f airy_local_model_lookup airy_local_model_resolve airy_local_model_parts
+export -f airy_local_model_reg_parts airy_local_model_files_present
+export -f airy_local_model_args airy_local_model_mem
 export -f airy_local_model_active airy_local_model_sources
 export -f airy_local_cmd_model_install airy_local_cmd_model_list
 export -f airy_local_cmd_model_remove airy_local_cmd_model_use airy_local_cmd_model
