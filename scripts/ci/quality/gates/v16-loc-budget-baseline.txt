@@ -1979,7 +1979,9 @@ core=78430
 # $AIRY_HOME/data/agentrt/logs，使 daemon .out 与启动器/daemon 自写日志同根；
 # 增加 5 行有效判断，属环境契约对齐的必要修复，无结构拆分开销。
 # RATCHET-JUSTIFY: 126cc10f4c27 +5 supervisor_d 日志根对齐 AIRY_LOG_DIR 契约
-facade=89571
+# 2026-12-24 同批回落：未导出 AIRY_LOG_DIR 时保留 $AIRY_HOME/logs 兜底，
+# path_join 单行排版使实测回到 89570；按 G42 收敛落账（pin 89571 -> 89570）。
+facade=89570
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
