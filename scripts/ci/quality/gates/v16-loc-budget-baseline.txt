@@ -1981,7 +1981,12 @@ core=78430
 # RATCHET-JUSTIFY: 126cc10f4c27 +5 supervisor_d 日志根对齐 AIRY_LOG_DIR 契约
 # 2026-12-24 同批回落：未导出 AIRY_LOG_DIR 时保留 $AIRY_HOME/logs 兜底，
 # path_join 单行排版使实测回到 89570；按 G42 收敛落账（pin 89571 -> 89570）。
-facade=89570
+# 2026-12-24 端点探活竞态修复（daemons c5803c43b3ba）：facade 89570 -> 89577
+# （+7）。ep_health 深度探针限定轻探通过，llm_d 首轮探测延迟 2s 避开本地
+# 模型并行拉起窗口；新增启动竞态说明与一次性 warmup 定时器回调，属运行期
+# 缺陷修复，无结构拆分开销。
+# RATCHET-JUSTIFY: c5803c43b3ba +7 endpoint probe startup race guard
+facade=89577
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
