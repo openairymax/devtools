@@ -1703,7 +1703,10 @@
 # （+17）。heapstore_trace.c 为追踪 span flush 增加 fsync 落盘保障，是真实
 # 可观测性缺陷修复的物理行；其余 core 桶无净增，本次改名不改变行数。
 # RATCHET-JUSTIFY: 7a5213d80de6 +17 heapstore 追踪 flush fsync 落盘修复
-core=78430
+# 2026-12-24 安全加固（gateway de89106）：core 78430 -> 78461（+31）。
+# WS 握手入口接入 gateway_auth 策略，属真实缺陷修复的物理行。
+# RATCHET-JUSTIFY: de89106 +31 gateway WebSocket entry auth
+core=78461
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -1986,7 +1989,11 @@ core=78430
 # 模型并行拉起窗口；新增启动竞态说明与一次性 warmup 定时器回调，属运行期
 # 缺陷修复，无结构拆分开销。
 # RATCHET-JUSTIFY: c5803c43b3ba +7 endpoint probe startup race guard
-facade=89577
+# 2026-12-24 安全加固（daemons b12938e9+d2766595+1f9cdd48）：facade 89577 -> 89612
+# （+35）。tool_d 插件加载路径收敛与 priv_exec 高危审批、llm_d max_context
+# 后缀解析，均为真实缺陷修复的物理行，无结构拆分开销。
+# RATCHET-JUSTIFY: b12938e9+d2766595+1f9cdd48 +35 tool_d and llm_d hardening
+facade=89612
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
