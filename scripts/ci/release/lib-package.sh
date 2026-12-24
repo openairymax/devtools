@@ -138,7 +138,10 @@ pkg_verify_ops_assets() {
     local out="$1" miss=0 f
     [ -x "$out/share/ops/bin/airy-local" ] \
         || { echo "[FAIL] 包内缺可执行 share/ops/bin/airy-local"; miss=1; }
-    for f in llama-pin.list permission_rules.yaml secrets.env.example; do
+    # llama-models.list（用户层）与 llama-models-curated.list（出厂优化名单）
+    # 必须同时在包：0.1.21 曾漏落 curated，airy-local 只能列出用户层模型。
+    for f in llama-pin.list llama-models.list llama-models-curated.list \
+             permission_rules.yaml secrets.env.example; do
         [ -f "$out/share/ops/templates/$f" ] \
             || { echo "[FAIL] 包内缺 share/ops/templates/$f"; miss=1; }
     done
