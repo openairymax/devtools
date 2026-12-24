@@ -1706,7 +1706,10 @@
 # 2026-12-24 安全加固（gateway de89106）：core 78430 -> 78461（+31）。
 # WS 握手入口接入 gateway_auth 策略，属真实缺陷修复的物理行。
 # RATCHET-JUSTIFY: de89106 +31 gateway WebSocket entry auth
-core=78461
+# 2026-12-24 0.1.21 复审闭环（atoms 58daf73 + gateway 1a0d9b1）：core 78461 -> 78583（+122）。
+# think 验证/修订循环、GCCP 失败传播、gateway HTTP 状态映射与 WS api_key 有界拷贝属真实缺陷修复的物理行。
+# RATCHET-JUSTIFY: atoms 58daf73 + gateway 1a0d9b1 +122 verification loop and gateway error status
+core=78583
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -1993,7 +1996,10 @@ core=78461
 # （+35）。tool_d 插件加载路径收敛与 priv_exec 高危审批、llm_d max_context
 # 后缀解析，均为真实缺陷修复的物理行，无结构拆分开销。
 # RATCHET-JUSTIFY: b12938e9+d2766595+1f9cdd48 +35 tool_d and llm_d hardening
-facade=89612
+# 2026-12-24 0.1.21 复审闭环（daemons c24ebb8 + airy_cli 5611625）：facade 89612 -> 89862（+250）。
+# tool_d/agent_d/think_d/llm_d/mem_d 运行期缺陷修复、CLI 权限与原子写入修复，并含路径/临时文件助手去重后的净体量。
+# RATCHET-JUSTIFY: daemons c24ebb8 + airy_cli 5611625 +250 runtime fixes and helper dedupe
+facade=89862
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
@@ -2041,5 +2047,8 @@ facade=89612
 # 367 行并经包含保持单头引入兼容；净 +5 为拆件文件头、独立守卫与包含区
 # 开销，非功能增长。API 与行为不变，不称"减重"。
 # RATCHET-JUSTIFY: 812b82f4 +5 cupolas utils 宏域拆件的文件头与包含区开销
-cupolas=20136
+# 2026-12-24 审计哈希统一（products dcfbee3）：cupolas 20136 -> 20113（-23）。
+# 移除 OpenSSL/32 位校验分支，统一复用 airy_sha256 实现。
+# RATCHET-JUSTIFY: dcfbee3 -23 unified audit sha256
+cupolas=20113
 target=79999

@@ -40,9 +40,7 @@ agent-workload/agentrt/heapstore/src/heapstore_migration.c	67711a99	reviewed	set
 agent-workload/agentrt/heapstore/src/heapstore_migration.c	f8db4d1f	reviewed	mig_backup_data_file：备份副本顺序写 + fsync，写失败即报错不采用，恢复走 heapstore_atomic_replace
 agent-workload/agentrt/heapstore/src/heapstore_trace.c	4a7b1b59	exempt	span 导出：按时间戳新建 JSON 转储文件，属诊断输出，不承载业务状态
 agent-workload/agentrt/tools/airy_cli/src/chat/cli_chat_history.c	a7d4b452	append	reasoning 日志追加，写入前经 airy_file_rename 轮转到 .1
-agent-workload/agentrt/tools/airy_cli/src/cmd/airy_cli_cmd_cognition.c	16f92d52	atomic	ak_store：tmp + chmod 0600 + airy_file_rename 写回 secrets.env
 agent-workload/agentrt/tools/airy_cli/src/cmd/cli_daemon_lifecycle.c	8bcc487c	append	daemon 子进程 STDOUT/STDERR 以 O_APPEND 重定向到日志文件
-agent-workload/agentrt/tools/airy_cli/src/cmd/cli_key.c	16f92d52	atomic	airy_cli_secret_store：tmp + fsync + airy_file_rename，权限 0600
 agent-workload/agentrt/tools/airy_cli/src/core/airy_cli_boot.c	85a3c758	append	cli_boot_log：stderr 以追加模式重定向到 airy_cli.log，失败回退终端
 agent-workload/agentrt/tools/airy_cli/src/model/cli_model_store.c	ef51ff7c	atomic	mr_save：tmp + fflush + fsync + airy_file_rename
 agent-workload/products/cupolas/src/audit/audit_overflow_io.c	5bd38b35	append	ovf_open_new：溢出审计文件以唯一新名追加打开，不覆盖既有文件
@@ -51,3 +49,5 @@ agent-workload/products/cupolas/src/security/cupolas_runtime_protection_memory.c
 agent-workload/products/cupolas/src/security/cupolas_vault_keyring.c	6f218edb	reviewed	kr 文件降级后端：凭据以 0600 直写目标路径，写失败即 unlink 半成品，不覆盖既有凭证状态（与 vault_export 同口径）
 agent-workload/products/cupolas/src/security/cupolas_vault_keyring_secret.c	fdab434a	exempt	secret-tool 子进程 stdout/stderr 重定向 /dev/null，评审结果经 pipe 回传
 agent-workload/products/cupolas/src/security/cupolas_vault_io.c	2c7dd723	reviewed	cupolas_vault_export：一次性加密容器直接写调用方路径，各失败分支 remove 半成品，不覆盖既有凭证状态
+agent-workload/agentrt/tools/airy_cli/src/core/cli_cfg.c	4bc592a9	reviewed	cli_tmp_open：Windows fopen+chmod 0600 临时文件写入（随后 fsync/rename）
+agent-workload/agentrt/tools/airy_cli/src/core/cli_cfg.c	d6ea4185	reviewed	cli_tmp_open：POSIX open 0600 临时文件写入（随后 fsync/rename）
