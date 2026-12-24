@@ -24,7 +24,20 @@ AIRY_LOCAL_COMPONENT="llamacpp"
 ###############################################################################
 
 airy_local_home() {
-    echo "${AIRY_HOME:-${HOME}/.airymaxrt}"
+    if [[ -n "${AIRY_HOME:-}" ]]; then
+        echo "${AIRY_HOME}"
+        return
+    fi
+    # 自锚定安装根：share/ops/bin/airy-local 向上三级即 AIRY_HOME（须含
+    # config/install.env 才算安装根）。直接调用或经软链调用时未导出
+    # AIRY_HOME 不得回落到 ~/.airymaxrt 幽灵根；仓库直跑不误判。
+    local root
+    root="$(cd "${AIRY_LOCAL_DIR}/../../.." 2>/dev/null && pwd || true)"
+    if [[ -n "$root" && -f "${root}/config/install.env" ]]; then
+        echo "${root}"
+        return
+    fi
+    echo "${HOME}/.airymaxrt"
 }
 
 airy_local_component_dir() {
@@ -75,6 +88,131 @@ airy_local_model_lists() {
 
 airy_local_managed_file() {
     echo "$(airy_local_home)/config/managed.d/llamacpp.env"
+}
+
+airy_local_model_yaml_file() {
+    echo "${AIRY_MODEL_CONFIG:-$(airy_local_home)/config/model.yaml}"
+}
+
+# 模型配置 SSoT 同步（D6）：config/model.yaml 的本地行 model_id/base_url
+# 是 llm_d/TUI 的权威视图，切换 active 模型后必须一致；否则界面仍显示旧
+# 模型名，base_url 端口也会与 managed 片段漂移。跟随规则：本地行
+# model_id 恒改为 active 名；仅当 default_model/slots 原值等于旧本地
+# model_id 时跟随更新（不劫持用户显式配置的云端默认模型）。原子替换，
+# 权限保持；文件缺失/无本地行时静默跳过。
+airy_local_model_yaml_sync() {
+    local name="${1:-}" port="${2:-}" yaml old tmp awk_old awk_new
+    [[ -n "$name" ]] || return 0
+    yaml="$(airy_local_model_yaml_file)"
+    [[ -f "$yaml" ]] || return 0
+    [[ "$port" =~ ^[0-9]+$ ]] || port=""
+    old="$(awk '
+        /^models:[ \t]*$/ { in_models=1; next }
+        in_models && /^[^ \t#]/ { in_models=0 }
+        in_models && /^[ \t]*-[ \t]+/ { in_blk=1; is_local=0; next }
+        in_blk && /^[ \t]+mode:[ \t]*local([ \t]|$|#)/ { is_local=1 }
+        is_local && /^[ \t]+model_id:[ \t]*/ {
+            v=$0; sub(/^[ \t]+model_id:[ \t]*/, "", v); sub(/[ \t]*(#.*)?$/, "", v)
+            qc=sprintf("%c", 39)
+            if ((substr(v,1,1)=="\"" && substr(v,length(v),1)=="\"") ||
+                (substr(v,1,1)==qc && substr(v,length(v),1)==qc))
+                v=substr(v,2,length(v)-2)
+            print v; exit
+        }' "$yaml")"
+    [[ "$old" == "$name" ]] && return 0
+    tmp="${yaml}.tmp.$$"
+    cp -p "$yaml" "$tmp" 2>/dev/null || {
+        airy_log_warn "model.yaml sync skipped (cannot temp-copy: ${yaml})"
+        return 0
+    }
+    awk -v oldval="$old" -v newval="$name" -v newport="$port" '
+        BEGIN { in_models=0; in_slots=0; in_blk=0; is_local=0; n=0 }
+        function q(v,   r, qc) {
+            if (v ~ /^[A-Za-z0-9._-]+$/) return v
+            qc = sprintf("%c", 39)
+            r = v
+            gsub(qc, qc qc, r)
+            return qc r qc
+        }
+        function trimv(v,   qc) {
+            sub(/^[ \t]+/, "", v)
+            sub(/[ \t]*(#.*)?$/, "", v)
+            qc = sprintf("%c", 39)
+            if ((substr(v,1,1) == "\"" && substr(v,length(v),1) == "\"") ||
+                (substr(v,1,1) == qc && substr(v,length(v),1) == qc))
+                v = substr(v, 2, length(v) - 2)
+            return v
+        }
+        function flush_blk(   i, ind) {
+            if (n > 0) {
+                if (is_local) {
+                    for (i = 1; i <= n; i++) {
+                        if (blk[i] ~ /^[ \t]+model_id:[ \t]*/) {
+                            match(blk[i], /^[ \t]+/)
+                            ind = substr(blk[i], 1, RLENGTH)
+                            blk[i] = ind "model_id: " q(newval)
+                        } else if (newport != "" && blk[i] ~ /^[ \t]+base_url:[ \t]*/) {
+                            match(blk[i], /^[ \t]+/)
+                            ind = substr(blk[i], 1, RLENGTH)
+                            v = blk[i]
+                            sub(/^[ \t]+base_url:[ \t]*/, "", v)
+                            sub(/[ \t]*(#.*)?$/, "", v)
+                            if (v ~ /^http:\/\/127\.0\.0\.1:[0-9]+\/v1\/?$/)
+                                blk[i] = ind "base_url: http://127.0.0.1:" newport "/v1"
+                        }
+                    }
+                }
+                for (i = 1; i <= n; i++) print blk[i]
+            }
+            n = 0; in_blk = 0; is_local = 0
+        }
+        {
+            line = $0
+            if (line ~ /^[ \t]*$/ || line ~ /^[^ \t#]/ || line ~ /^[ \t]*#/) {
+                flush_blk()
+                if (line ~ /^models:[ \t]*$/) in_models = 1
+                else if (line ~ /^slots:[ \t]*$/) in_slots = 1
+                else if (line ~ /^[^ \t#]/) { in_models = 0; in_slots = 0 }
+                if (oldval != "" && line ~ /^default_model:[ \t]*/) {
+                    v = line
+                    sub(/^default_model:[ \t]*/, "", v)
+                    if (trimv(v) == oldval) line = "default_model: " q(newval)
+                }
+                print line
+                next
+            }
+            if (in_slots) {
+                if (oldval != "" && line ~ /^[ \t]+(t1f|t1p|t2):[ \t]*/) {
+                    match(line, /^[ \t]+(t1f|t1p|t2):[ \t]*/)
+                    pfx = substr(line, 1, RLENGTH)
+                    rest = substr(line, RLENGTH + 1)
+                    if (trimv(rest) == oldval) line = pfx q(newval)
+                }
+                print line
+                next
+            }
+            if (in_models) {
+                if (line ~ /^[ \t]*-[ \t]+/) { flush_blk(); in_blk = 1 }
+                if (in_blk) {
+                    n++; blk[n] = line
+                    if (line ~ /^[ \t]+mode:[ \t]*local([ \t]|$|#)/) is_local = 1
+                    next
+                }
+            }
+            print line
+        }
+        END { flush_blk() }
+    ' "$yaml" > "$tmp" 2>/dev/null || {
+        rm -f "$tmp"
+        airy_log_warn "model.yaml sync failed (awk): ${yaml}"
+        return 0
+    }
+    if mv -f "$tmp" "$yaml"; then
+        airy_log_info "Synced config/model.yaml local model_id -> ${name}${old:+ (was ${old})}"
+    else
+        rm -f "$tmp"
+        airy_log_warn "model.yaml sync skipped (rename failed: ${yaml})"
+    fi
 }
 
 ###############################################################################
@@ -136,6 +274,7 @@ airy_local_decl_sync() {
     [[ -n "$args" ]] || args="$(airy_local_model_args "$name")"
     mem="$(airy_config_get "$(airy_local_model_registry)" "model.${name}.mem")"
     [[ -n "$mem" ]] || mem="$(airy_local_model_mem "$name")"
+    airy_local_model_yaml_sync "$name" "$port" || true
     airy_mkdir "$(dirname "$frag")"
     airy_config_set "$frag" "AIRYRT_MANAGED_NAME" "llama_server"
     airy_config_set "$frag" "AIRYRT_MANAGED_BIN" "$server"
@@ -842,6 +981,7 @@ airy_local_cmd_model_use() {
     airy_config_set "$registry" "active_model" "$name"
     airy_local_decl_sync
     airy_log_info "Active model: ${name} (${asset})"
+    airy_log_info "Run 'airymaxrt' to apply (declaration drift restarts supervisor automatically; or 'airymaxrt stop' then start)"
 }
 
 airy_local_cmd_model_list() {
