@@ -1974,7 +1974,7 @@ core=78430
 # 清理与 mr_names 过滤落地；同批把 cli_model_store.c 压到 498 行以遵守 G24
 # 单文件上限，有效行净增 80 属真实功能落地，无拆件结构开销。
 # RATCHET-JUSTIFY: bdb81967 +80 airy_cli 多分片模型注册表支持
-facade=89567
+facade=89566
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
