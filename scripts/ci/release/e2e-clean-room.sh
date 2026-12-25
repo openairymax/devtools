@@ -307,10 +307,13 @@ printf '%s' "$TOOLS" | grep -q 'fs_list' \
     || fail "R17: tool.list_tools 未返回内置工具（$(printf '%s' "$TOOLS" | head -2)）"
 
 # 4b-2 工具执行：fs_list 无参=列 daemon 工作区自身（不依赖既有内容，也不
-# 触碰网络/外部 daemon）。builtin 对 tool_d 主体默认放行，成功即应同时
-# 留下作业台账与审计两条持久化痕迹——三面同时出证才算通过。
+# 触碰网络/外部 daemon）。RPC 边界自 8a3525813f11 起把缺省/保留主体映射为
+# anonymous 并由静态 ACL fail-closed 拒绝，故显式传本地 CLI 聊天主体
+# coding_v1（打包 permission_rules.yaml 已授权 fs_list）；成功即应同时留下
+# 作业台账与审计两条持久化痕迹——三面同时出证才算通过。
 EXEC="$(timeout 60 "$CLI" -p \
-    '/rpc tool.execute_tool {"tool_id":"fs_list","params":{}}' 2>&1 | tr -d '\r')"
+    '/rpc tool.execute_tool {"tool_id":"fs_list","params":{},"agent_id":"coding_v1"}' \
+    2>&1 | tr -d '\r')"
 printf '%s' "$EXEC" | grep -Eq '"success"[[:space:]]*:[[:space:]]*1' \
     || fail "R17: tool.execute_tool 失败（$(printf '%s' "$EXEC" | head -2)）"
 JOB_ID="$(printf '%s' "$EXEC" \
