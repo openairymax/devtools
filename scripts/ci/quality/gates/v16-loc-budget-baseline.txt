@@ -1709,7 +1709,7 @@
 # 2026-12-24 0.1.21 复审闭环（atoms 58daf73 + gateway 1a0d9b1）：core 78461 -> 78583（+122）。
 # think 验证/修订循环、GCCP 失败传播、gateway HTTP 状态映射与 WS api_key 有界拷贝属真实缺陷修复的物理行。
 # RATCHET-JUSTIFY: atoms 58daf73 + gateway 1a0d9b1 +122 verification loop and gateway error status
-core=79011
+core=79005
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
