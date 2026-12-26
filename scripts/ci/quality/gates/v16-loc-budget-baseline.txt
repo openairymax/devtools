@@ -2000,7 +2000,12 @@ core=79014
 # tool_d/agent_d/think_d/llm_d/mem_d 运行期缺陷修复、CLI 权限与原子写入修复，并含路径/临时文件助手去重后的净体量。
 # RATCHET-JUSTIFY: daemons c24ebb8 + airy_cli 5611625 +250 runtime fixes and helper dedupe
 # 2026-12-26 0.1.21 清理（agentrt 移除无调用的 legacy chat reply/finalize 链）：facade 90119 -> 89621。
-facade=89607
+# 2026-12-26 统一任务入口恢复输出语言后处理：facade 89607 -> 89639（+32）。
+# C-15 将对话收口到 task.submit 后，旧 chat finalize 链的语言策略 Phase 3
+# 无人调用；task_lang_post 在最终正文渲染/落史前经 think.lang_postprocess
+# 润色，失败保持原文。属功能补齐，非体量膨胀。
+# RATCHET-JUSTIFY: task submit language postprocess restore +32
+facade=89639
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
