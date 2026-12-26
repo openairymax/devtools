@@ -2011,7 +2011,8 @@ core=79014
 # -p 任务模式新增 --gccp-answers 透传；离线 key 写入先探测 /health，避免
 # 网关未启动时打印误导性 WARN。均为 CLI 契约补齐与错误路径清理。
 # RATCHET-JUSTIFY: 3c7a726bc +25 -p gccp answers and silent offline probe
-facade=89662
+# 2026-12-26 离线探活下沉 kk_probe（agentrt 772c2f885）：facade 89662 -> 89661（-1）。
+facade=89661
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
