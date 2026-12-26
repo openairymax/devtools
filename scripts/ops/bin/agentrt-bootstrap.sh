@@ -595,17 +595,24 @@ sock_is_listening() {
 }
 
 # Unix socket 就绪统一原语：socket 文件存在是 bind 成功的直接证据；
-# ss 可用时进一步确认真实监听（防 stale socket 残留误判）。ss 缺失
-# （受限环境）时信任 socket 文件。所有就绪判定必须经此原语，严禁裸调
+# ss 可用时用 ss 确认监听，macOS/WSL 等无 ss 环境用 lsof 确认有进程持有
+# 该 socket（防进程崩溃后 stale socket 被误判运行中）；两者都缺失（受限
+# 容器）时信任 socket 文件。所有就绪判定必须经此原语，严禁裸调
 # sock_is_listening——0.1.18 clean-room e2e 根因：ubuntu:20.04 洁净
 # 容器无 ss（iproute2 缺席），sup_start 裸调 sock_is_listening 恒返 1，
 # 就绪轮询全程假阴性 20s 超时 abort（supervisor_d 实际已 bind）。
-# 权衡：stale socket + 进程已死时误判运行中，可接受（误判路径均有日志）。
 sock_is_ready() {
     local sock_path="$1"
     [[ -S "$sock_path" ]] || return 1
-    command -v ss >/dev/null 2>&1 || return 0
-    sock_is_listening "$sock_path"
+    if command -v ss >/dev/null 2>&1; then
+        sock_is_listening "$sock_path"
+        return $?
+    fi
+    if command -v lsof >/dev/null 2>&1; then
+        [[ -n "$(lsof -t "$sock_path" 2>/dev/null || true)" ]]
+        return $?
+    fi
+    return 0
 }
 
 check_daemon_health_unix() {
@@ -687,19 +694,30 @@ daemon_owned_alive() {
     return 1
 }
 
-# 端口监听者 PID（ss 不可用或无权限时输出空串）
+# 端口监听者 PID（ss/lsof 均不可用或无权限时输出空串）
 port_listener_pid() {
     local port="$1"
-    ss -tlnp 2>/dev/null | grep ":${port}[[:space:]]" \
-        | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2 || true
+    if command -v ss >/dev/null 2>&1; then
+        ss -tlnp 2>/dev/null | grep ":${port}[[:space:]]" \
+            | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2 || true
+        return 0
+    fi
+    if command -v lsof >/dev/null 2>&1; then
+        lsof -nP -iTCP:"$port" -sTCP:LISTEN -t 2>/dev/null | head -1 || true
+    fi
 }
 
-# PID 是否属于本部署目录（/proc/<pid>/exe 解析后指向 deploy_bin_dirs 之一）
+# PID 是否属于本部署目录（Linux 查 /proc/<pid>/exe；BSD/macOS 查 ps comm）
 pid_belongs_to_deploy() {
     local pid="$1"
     [[ -n "$pid" ]] || return 1
     local exe dir
-    exe="$(readlink -f "/proc/${pid}/exe" 2>/dev/null || true)"
+    if [[ -r "/proc/${pid}/exe" ]]; then
+        exe="$(readlink -f "/proc/${pid}/exe" 2>/dev/null \
+               || readlink "/proc/${pid}/exe" 2>/dev/null || true)"
+    else
+        exe="$(ps -o comm= -p "$pid" 2>/dev/null || true)"
+    fi
     [[ -n "$exe" ]] || return 1
     while IFS= read -r dir; do
         [[ "$exe" == "${dir}/"* ]] && return 0
@@ -966,8 +984,10 @@ sup_bin_link() {
 # 换盘会让"已安装"二进制静默换字节）。源与目标同目录即同一文件，跳过；
 # 陈旧链接先摘除；任一步失败即返回非零并留明确错误，由 set -e 中止。
 sup_bin_put() {
-    local src="$1" dst="$2"
-    if [[ "$(readlink -f "$(dirname "$src")")" == "$(readlink -f "$(dirname "$dst")")" ]]; then
+    local src="$1" dst="$2" sdir ddir
+    sdir="$(cd -P "$(dirname "$src")" 2>/dev/null && pwd || dirname "$src")"
+    ddir="$(cd -P "$(dirname "$dst")" 2>/dev/null && pwd || dirname "$dst")"
+    if [[ "$sdir" == "$ddir" ]]; then
         return 0
     fi
     if [[ -L "$dst" ]]; then rm -f "$dst"; fi
