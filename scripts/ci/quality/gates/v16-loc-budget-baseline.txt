@@ -2012,10 +2012,10 @@ core=79014
 # 网关未启动时打印误导性 WARN。均为 CLI 契约补齐与错误路径清理。
 # RATCHET-JUSTIFY: 3c7a726bc +25 -p gccp answers and silent offline probe
 # 2026-12-26 离线探活下沉 kk_probe（agentrt 772c2f885）：facade 89662 -> 89661（-1）。
-# 2026-12-27 非交互成功判据入口（agentrt e44fede0a）：facade 89661 -> 89707（+46）。
+# 2026-12-27 非交互成功判据入口（agentrt 72ebf82fa）：facade 89661 -> 89707（+46）。
 # -p 任务模式新增 --success-criteria 透传与形状校验，补齐 C-17 判据门禁的
 # 非交互提交路径，并补单测覆盖合法/缺值/非法/非 -p 拒绝。
-# RATCHET-JUSTIFY: e44fede0a +46 -p success criteria and option tests
+# RATCHET-JUSTIFY: 72ebf82fa +46 -p success criteria and option tests
 facade=89707
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
