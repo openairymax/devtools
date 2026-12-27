@@ -2028,7 +2028,11 @@ core=79034
 # （+31）。首次向导写入 model.yaml 后 llm_d 无应用入口，用户须重启才能对话；
 # 新增 reload_config RPC 并接入 CLI，属首启可用性根因修复。
 # RATCHET-JUSTIFY: 6466fafb + c3cfb1aa +31 llm_d reload rpc for first-run config
-facade=89768
+# 2026-12-27 CLI 配置变更监视（agentrt 6f7ce7d4）：facade 89768 -> 89812（+44）。
+# TUI 移除直连网关重载查询后，由 CLI 事件循环监视 model.yaml 并调用
+# llm.reload_config，保持 TUI 协议面不扩张且首启配置免重启生效。
+# RATCHET-JUSTIFY: 6f7ce7d4 +44 cli model config watcher for llm reload
+facade=89812
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
