@@ -2038,7 +2038,8 @@ core=79034
 # RATCHET-JUSTIFY: 0f439a28 +41 cli explicit /task and allow-dangerous flag
 # 2026-12-27 显式任务前缀就地改写（agentrt 3b9c1089）：facade 89861 -> 89865（+4）。
 # RATCHET-JUSTIFY: 7f0cf94a +7 key setup help usage in cli_key
-facade=89872
+# RATCHET-JUSTIFY: 2a18d8b9 +7 kk_help extraction keeping CCN under threshold
+facade=89879
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
