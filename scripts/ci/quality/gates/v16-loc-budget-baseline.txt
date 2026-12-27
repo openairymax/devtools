@@ -2032,7 +2032,9 @@ core=79034
 # TUI 移除直连网关重载查询后，由 CLI 事件循环监视 model.yaml 并调用
 # llm.reload_config，保持 TUI 协议面不扩张且首启配置免重启生效。
 # RATCHET-JUSTIFY: 6f7ce7d4 +44 cli model config watcher for llm reload
-facade=89812
+# 2026-12-27 事件流打开提取（agentrt 7754eef9）：facade 89812 -> 89820（+8）。
+# RATCHET-JUSTIFY: 7754eef9 +8 ev_stream open helper split
+facade=89820
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
