@@ -1709,7 +1709,11 @@
 # 2026-12-24 0.1.21 复审闭环（atoms 58daf73 + gateway 1a0d9b1）：core 78461 -> 78583（+122）。
 # think 验证/修订循环、GCCP 失败传播、gateway HTTP 状态映射与 WS api_key 有界拷贝属真实缺陷修复的物理行。
 # RATCHET-JUSTIFY: atoms 58daf73 + gateway 1a0d9b1 +122 verification loop and gateway error status
-core=79014
+# 2026-12-27 Windows 事件流对话（gateway 96110b6）：core 79014 -> 79034（+20）。
+# Windows 上 run stream 原为 501 桩，改为复用平台 socket 抽象直连 agent_d，
+# 属默认对话链路可用性的真实修复成本。
+# RATCHET-JUSTIFY: 96110b6 +20 Windows run stream support
+core=79034
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -2016,7 +2020,11 @@ core=79014
 # -p 任务模式新增 --success-criteria 透传与形状校验，补齐 C-17 判据门禁的
 # 非交互提交路径，并补单测覆盖合法/缺值/非法/非 -p 拒绝。
 # RATCHET-JUSTIFY: 72ebf82fa +46 -p success criteria and option tests
-facade=89707
+# 2026-12-27 长任务保活与多步任务路由（daemons 3030f66c + airy_cli 42149f47c）：
+# facade 89707 -> 89737（+30）。SSE 心跳按接收字节续命，修复 10 分钟误断流；
+# 中文短多步目标命中任务模式，均属运行链路缺陷的根因修复。
+# RATCHET-JUSTIFY: 3030f66c + 42149f47c +30 SSE heartbeat activity and multi-step routing
+facade=89737
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
