@@ -2056,7 +2056,8 @@ core=79021
 # RATCHET-JUSTIFY: f4d0e51b +181 观测端点/cwd校验/布尔结果/调度延迟修复与HTTP拆分
 # RATCHET-JUSTIFY: 4c726f0f +17 CLI失败载荷有界追加修复栈越界渲染
 # RATCHET-JUSTIFY: ee920509 +12 monit观测HTTP阻塞收全请求并整包发送修复空响应
-facade=90100
+# RATCHET-JUSTIFY: e39acc18 +2 shell_run缺失工作目录按需创建修复新装任务失败
+facade=90102
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
