@@ -1713,7 +1713,10 @@
 # Windows 上 run stream 原为 501 桩，改为复用平台 socket 抽象直连 agent_d，
 # 属默认对话链路可用性的真实修复成本。
 # RATCHET-JUSTIFY: 96110b6 +20 Windows run stream support
-core=79034
+# 2026-12-29 cJSON 配置期硬失败（agentrt d74aaf775）：core 79034 -> 79021（-13）。
+# 删除 windows_preinclude.h 的 cJSON 空桩（18 物理行，13 个 SLOC），缺 cJSON
+# 改为 configure 硬失败；机制核真实减行，无新增实现。
+core=79021
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
