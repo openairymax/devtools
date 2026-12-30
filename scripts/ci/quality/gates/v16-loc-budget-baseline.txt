@@ -1723,7 +1723,12 @@
 #   净增量 core 79021 -> 79206（+185），属三端功能对齐与真实数据面交付。
 # RATCHET-JUSTIFY: 306b7cea + gateway 5e2e8e3 +206 macos-seatbelt/win-job-containment and gateway health/stats probes
 # RATCHET-JUSTIFY: aeccee43 -21 G24 split seccomp BPF out of platform_sandbox.c
-core=79206
+# 2026-12-30 复杂度收敛（commons bef09555 +13）：Windows 进程生成与 macOS
+# seatbelt 装配按函数身份计为新 WARN，拆出作业对象/进程启动与规则构建
+# helper 后新增 WARN 清零；物理行落点为 helper 边界与状态整理，属结构
+# 收敛必要开销，core 79206 -> 79219（+13）。
+# RATCHET-JUSTIFY: bef09555 +13 split win job/launch and mac profile helpers to clear new complexity WARN
+core=79219
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -2080,7 +2085,12 @@ core=79206
 # 净增独立翻译单元包含区 1 行：facade 90514 -> 90515（+1）。
 # commons 共享 sandbox_init 去重与 seccomp deny-list 表化不增 core 账。
 # RATCHET-JUSTIFY: daemons 3cb1c3ce +1 probe unit split keeps test_gw_metrics linkable
-facade=90515
+# 2026-12-30 复杂度收敛（daemons 7fbc205c +25）：四个高 CCN 处理函数按
+# 函数身份计为新增 WARN，拆出撤销/换路/响应构造/配置映射/浮点解析 helper
+# 后新增 WARN 清零；helper 签名与边界为结构收敛开销，facade 90515 -> 90540
+# （+25）。
+# RATCHET-JUSTIFY: 7fbc205c +25 split high-CCN handlers to clear new complexity WARN
+facade=90540
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
