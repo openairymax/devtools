@@ -2073,7 +2073,10 @@ core=79206
 #   facade 90117 -> 90522（+405）。
 # RATCHET-JUSTIFY: daemons 6b4464a4 + 2e2b05bf + c6113277 + 9c2d10d7 + 51b0fd6c + 57991a4f +392 observability/sandbox/sched-state parity
 # RATCHET-JUSTIFY: 0c232a48 +13 G24 split svc_probe.c out of gateway_d svc.c
-facade=90522
+# 2026-12-30：探针并入 metrics/gw_metrics.c（五件套顶层纯形态 + 控件面
+# 扇入约束），门禁拆件文件回撤，facade 90522 -> 90514（-8）；
+# commons 共享 sandbox_init 去重与 seccomp deny-list 表化不增 core 账。
+facade=90514
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
