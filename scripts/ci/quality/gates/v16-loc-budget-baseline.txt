@@ -1716,7 +1716,14 @@
 # 2026-12-29 cJSON 配置期硬失败（agentrt d74aaf775）：core 79034 -> 79021（-13）。
 # 删除 windows_preinclude.h 的 cJSON 空桩（18 物理行，13 个 SLOC），缺 cJSON
 # 改为 configure 硬失败；机制核真实减行，无新增实现。
-core=79021
+# 2026-12-30 三端沙箱/网关探针补实（commons 306b7cea、gateway 5e2e8e3，净 +206）：
+#   commons 306b7cea 补齐 macOS seatbelt 文件与网络隔离、Windows job 容器化路径，
+#   gateway 5e2e8e3 让 /health 与统计快照返回真实服务判定；随后 commons aeccee43
+#   按 G24 把 seccomp BPF 拆到 platform_sandbox_seccomp.c（-21 文件头与包含区开销）。
+#   净增量 core 79021 -> 79206（+185），属三端功能对齐与真实数据面交付。
+# RATCHET-JUSTIFY: 306b7cea + gateway 5e2e8e3 +206 macos-seatbelt/win-job-containment and gateway health/stats probes
+# RATCHET-JUSTIFY: aeccee43 -21 G24 split seccomp BPF out of platform_sandbox.c
+core=79206
 # 2026-12-15 G24 拆件（daemons b69eb882）：facade 87265 -> 87266（+1）。
 # 587 行 network_common.c 拆出收发 IO 与超时设置域 network_io.c（228 行），
 # 主文件降至 374 行；净 +1 为独立翻译单元文件头开销，公共头与 ABI 不变。
@@ -2059,7 +2066,14 @@ core=79021
 # RATCHET-JUSTIFY: e39acc18 +2 shell_run缺失工作目录按需创建修复新装任务失败
 # RATCHET-JUSTIFY: bc3797d0 +5 抽取shell_cwd_ready降低shell_run_tool复杂度门禁
 # RATCHET-JUSTIFY: 2e81ef53 +10 拆分monit观测HTTP请求读取与响应分派使CCN<15
-facade=90117
+# 2026-12-30 可观测/沙箱/调度状态批次（daemons 6b4464a4/2e2b05bf/c6113277/9c2d10d7/51b0fd6c/57991a4f，+392）：
+#   观测健康与工具 span 真实上报、tool_d 全平台装配 native sandbox、sched_d 持久化
+#   自适应学习状态；同批 g24 辅助名收敛不增减行。随后 gateway_d 0c232a48 按 G24
+#   拆出 svc_probe.c（+13 文件头与包含区开销），daemons 更名零增量。
+#   facade 90117 -> 90522（+405）。
+# RATCHET-JUSTIFY: daemons 6b4464a4 + 2e2b05bf + c6113277 + 9c2d10d7 + 51b0fd6c + 57991a4f +392 observability/sandbox/sched-state parity
+# RATCHET-JUSTIFY: 0c232a48 +13 G24 split svc_probe.c out of gateway_d svc.c
+facade=90522
 # 2026-12-15 G24 拆件（products 97e7eb2c）：cupolas 20004 -> 20021（+17）。
 # 571 行 svc_canary.c 拆出 O-100 影子对比采样域 svc_canary_shadow.c（110 行）
 # 与内部共享头 svc_canary_internal.h，主文件降至 489 行；净 +17 为拆件文件头、
@@ -2110,7 +2124,13 @@ facade=90117
 # 2026-12-24 审计哈希统一（products dcfbee3）：cupolas 20136 -> 20113（-23）。
 # 移除 OpenSSL/32 位校验分支，统一复用 airy_sha256 实现。
 # RATCHET-JUSTIFY: dcfbee3 -23 unified audit sha256
-cupolas=20113
+# 2026-12-30 cupolas 授权校验加固（products e5358f0、8d0de5e，+125）：未知授权类型
+#   显式拒绝、 entitlement 验签与状态门禁 fail-closed 校验先于类型判定；随后
+#   products 9196d58 按 G24 拆出 cupolas_entitlements_export.c（+5 文件头开销）。
+#   cupolas 20113 -> 20243（+130）。
+# RATCHET-JUSTIFY: e5358f0 + 8d0de5e +125 entitlement validation and fail-closed gating
+# RATCHET-JUSTIFY: 9196d58 +5 G24 split entitlement export and match helpers
+cupolas=20243
 target=79999
 
 # 2026-12-24：daemons 61828ae5 抽取复杂度辅助函数并拆出路径规范化头（+23 facade），归因见提交 RATCHET-JUSTIFY。
