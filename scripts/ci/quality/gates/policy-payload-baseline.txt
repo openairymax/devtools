@@ -1,2 +1,0 @@
-# 0.1.19 G18/G19 policy-payload violation baseline (count)
-0
