@@ -83,8 +83,30 @@ declare -A OPTIONAL_SUBREPOS=(
     ["AgentLinux"]=1
 )
 
-# 版本一致性基线：以 agentrt/VERSION 为唯一权威（SSoT，0.1.6）
-EXPECTED_VERSION="$(cat "${PROJECT_ROOT}/agent-workload/agentrt/VERSION" 2>/dev/null | tr -d '[:space:]' || echo "0.1.5")"
+# 版本一致性基线：VERSION 真源已迁至 agent-workload 根（0.1.21 结构重整）。
+# 解析顺序：显式环境变量 → 伞仓根 VERSION → agentrt/VERSION（兼容旧检出）。
+resolve_version_file() {
+    local candidates=()
+    [[ -n "${AIRY_RT_VERSION_FILE:-}" ]] && candidates+=("${AIRY_RT_VERSION_FILE}")
+    candidates+=("${PROJECT_ROOT}/agent-workload/VERSION" "${PROJECT_ROOT}/VERSION" \
+        "${SUBREPOS[AgentRT]}/VERSION")
+    local f
+    for f in "${candidates[@]}"; do
+        if [[ -f "$f" ]]; then
+            echo "$f"
+            return 0
+        fi
+    done
+    return 1
+}
+
+VERSION_FILE="$(resolve_version_file || true)"
+if [[ -n "$VERSION_FILE" ]]; then
+    EXPECTED_VERSION="$(tr -d '[:space:]' < "$VERSION_FILE")"
+else
+    EXPECTED_VERSION=""
+    log_warn "VERSION file not found (set AIRY_RT_VERSION_FILE or checkout agent-workload/VERSION)"
+fi
 
 ###############################################################################
 # Check 1: 子仓库存在性
