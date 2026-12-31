@@ -63,18 +63,14 @@ metadata:
 spec:
   type: {{ .Values.gateway_d.service.type }}
   ports:
-    - port: 8080
+    - port: 2027
       targetPort: http
       protocol: TCP
       name: http
-    - port: 8081
+    - port: 2028
       targetPort: ws
       protocol: TCP
       name: ws
-    - port: 9090
-      targetPort: metrics
-      protocol: TCP
-      name: metrics
   selector:
     {{- include "agentrt.selectorLabels" . | nindent 4 }}
     app.kubernetes.io/component: gateway-d

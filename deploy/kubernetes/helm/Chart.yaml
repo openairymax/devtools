@@ -2,8 +2,8 @@ apiVersion: v2
 name: agentrt
 description: AgentRT — Intelligent Agent Runtime Platform Helm Chart
 type: application
-version: 0.1.1
-appVersion: "0.1.1"
+version: 0.1.21
+appVersion: "0.1.21"
 keywords:
   - agent
   - ai

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 SPHARX Ltd. All Rights Reserved.
 # Dockerfile for AgentRT — Multi-Daemon Runtime Image
 # P1.17: docker-compose 集成测试环境搭建
-# Version: 0.1.1
+# Version: 0.1.21
 #
 # 多阶段构建，支持所有 16 个 daemon 的统一运行时镜像。
 # 通过 AGENTRT_SERVICE_NAME 环境变量选择启动的 daemon。
@@ -14,7 +14,7 @@ FROM alpine:3.19 AS builder
 LABEL maintainer="SPHARX Team <devops@spharx.cn>"
 LABEL description="AgentRT Multi-Daemon Build Stage"
 
-ARG BUILD_VERSION=0.1.1
+ARG BUILD_VERSION=0.1.21
 ARG BUILD_DATE
 
 RUN apk add --no-cache \
@@ -106,9 +106,9 @@ USER agentrt
 WORKDIR /home/agentrt
 
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
-    CMD wget --no-verbose --tries=1 --spider http://localhost:${AGENTRT_SERVICE_PORT:-8080}/healthz || exit 1
+    CMD wget --no-verbose --tries=1 --spider "http://localhost:${AGENTRT_HTTP_PORT:-${AGENTRT_SERVICE_PORT:-2027}}/health" || exit 1
 
-EXPOSE 8080 8081 9090
+EXPOSE 2027 2028
 
 ENTRYPOINT ["/usr/local/bin/agentrt-entrypoint.sh"]
 CMD []

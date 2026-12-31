@@ -9,7 +9,7 @@ data:
     # AgentRT Configuration — managed by Helm
     # ConfigMap: {{ include "agentrt.fullname" . }}-config
     agentrt:
-      version: "0.1.1"
+      version: "0.1.21"
       log_level: {{ .Values.agentrtConfig.logLevel | quote }}
       deploy_env: {{ .Values.agentrtConfig.deployEnv | quote }}
 
@@ -54,9 +54,9 @@ data:
           port: 9304
 
       gateway:
-        http_port: 8080
-        ws_port: 8081
-        metrics_port: 9090
+        http_port: 2027
+        ws_port: 2028
+        metrics_port: 2027
         mcp_enabled: {{ .Values.agentrtConfig.mcpEnabled }}
         a2a_enabled: {{ .Values.agentrtConfig.a2aEnabled }}
         openai_enabled: {{ .Values.agentrtConfig.openaiEnabled }}

@@ -20,7 +20,7 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
       args:
-        BUILD_VERSION: ${BUILD_VERSION:-0.1.1}
+        BUILD_VERSION: ${BUILD_VERSION:-0.1.21}
         BUILD_DATE: ${BUILD_DATE:-2026-04-12}
       target: runtime
     image: ghcr.io/spharx/agentrt/gateway:${BUILD_VERSION:-latest}
@@ -28,15 +28,13 @@ services:
     hostname: gateway
     restart: unless-stopped
     ports:
-      - "${HTTP_PORT:-8080}:8080"
-      - "${WS_PORT:-8081}:8081"
-      - "${METRICS_PORT:-9090}:9090"
+      - "${HTTP_PORT:-2027}:2027"
+      - "${WS_PORT:-2028}:2028"
     environment:
       - AGENTRT_LOG_LEVEL=${LOG_LEVEL:-INFO}
       - AGENTRT_SERVER_HOST=0.0.0.0
-      - AGENTRT_HTTP_PORT=8080
-      - AGENTRT_WS_PORT=8081
-      - AGENTRT_METRICS_PORT=9090
+      - AGENTRT_HTTP_PORT=2027
+      - AGENTRT_WS_PORT=2028
       - AGENTRT_REDIS_HOST=redis
       - AGENTRT_REDIS_PORT=6379
       - AGENTRT_POSTGRES_HOST=postgres
@@ -63,7 +61,7 @@ services:
     networks:
       - agentrt-net
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:2027/health"]
       interval: 15s
       timeout: 5s
       retries: 3

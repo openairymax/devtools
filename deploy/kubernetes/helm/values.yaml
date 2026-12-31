@@ -6,7 +6,7 @@ global:
   image:
     registry: ""
     repository: spharx/agentrt
-    tag: "0.1.1"
+    tag: "0.1.21"
     pullPolicy: IfNotPresent
     pullSecrets: []
   replicaCount: 1
@@ -48,7 +48,7 @@ corekern:
   replicaCount: 1
   image:
     repository: spharx/agentrt-corekern
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9001
     type: ClusterIP
@@ -86,7 +86,7 @@ coreloopthree:
   replicaCount: 1
   image:
     repository: spharx/agentrt-coreloopthree
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9002
     type: ClusterIP
@@ -109,7 +109,7 @@ taskflow:
   replicaCount: 1
   image:
     repository: spharx/agentrt-taskflow
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9003
     type: ClusterIP
@@ -144,7 +144,7 @@ memory:
   replicaCount: 1
   image:
     repository: spharx/agentrt-memory
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9004
     type: ClusterIP
@@ -185,7 +185,7 @@ channel_d:
   replicaCount: 1
   image:
     repository: spharx/agentrt-channel
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9101
     type: ClusterIP
@@ -217,7 +217,7 @@ monit_d:
   replicaCount: 1
   image:
     repository: spharx/agentrt-monit
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9102
     metricsPort: 9902
@@ -253,7 +253,7 @@ llm_d:
   replicaCount: 1
   image:
     repository: spharx/agentrt-llm
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9201
     type: ClusterIP
@@ -292,7 +292,7 @@ tool_d:
   replicaCount: 1
   image:
     repository: spharx/agentrt-tool
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9202
     type: ClusterIP
@@ -324,7 +324,7 @@ market_d:
   replicaCount: 1
   image:
     repository: spharx/agentrt-market
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9203
     type: ClusterIP
@@ -356,7 +356,7 @@ sched_d:
   replicaCount: 1
   image:
     repository: spharx/agentrt-sched
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9204
     type: ClusterIP
@@ -391,7 +391,7 @@ notify_d:
   replicaCount: 1
   image:
     repository: spharx/agentrt-notify
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
     port: 9304
     type: ClusterIP
@@ -426,11 +426,11 @@ gateway_d:
   replicaCount: 2
   image:
     repository: spharx/agentrt-gateway
-    tag: "0.1.1"
+    tag: "0.1.21"
   service:
-    httpPort: 8080
-    wsPort: 8081
-    metricsPort: 9090
+    httpPort: 2027
+    wsPort: 2028
+    metricsPort: 2027
     type: LoadBalancer
   resources:
     requests:
@@ -446,14 +446,14 @@ gateway_d:
     targetCPUUtilizationPercentage: 80
   livenessProbe:
     httpGet:
-      path: /healthz
-      port: 8080
+      path: /health
+      port: 2027
     initialDelaySeconds: 30
     periodSeconds: 10
   readinessProbe:
     httpGet:
-      path: /healthz
-      port: 8080
+      path: /health
+      port: 2027
     initialDelaySeconds: 15
     periodSeconds: 5
   securityContext:
@@ -476,7 +476,7 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
-          port: 8080
+          port: 2027
   tls:
     - secretName: agentrt-tls
       hosts:
@@ -517,7 +517,7 @@ agentrtConfig:
 
 podAnnotations:
   prometheus.io/scrape: "true"
-  prometheus.io/port: "9090"
+  prometheus.io/port: "2027"
   prometheus.io/path: "/metrics"
 
 nodeSelector: {}

@@ -362,14 +362,12 @@ services:
     container_name: agentrt-test-gateway
     hostname: gateway-d
     ports:
-      - "${TEST_GATEWAY_HTTP_PORT:-8080}:8080"
-      - "${TEST_GATEWAY_WS_PORT:-8081}:8081"
-      - "${TEST_GATEWAY_METRICS_PORT:-9090}:9090"
+      - "${TEST_GATEWAY_HTTP_PORT:-2027}:2027"
+      - "${TEST_GATEWAY_WS_PORT:-2028}:2028"
     environment:
       AGENTRT_SERVICE_NAME: gateway_d
-      AGENTRT_HTTP_PORT: "8080"
-      AGENTRT_WS_PORT: "8081"
-      AGENTRT_METRICS_PORT: "9090"
+      AGENTRT_HTTP_PORT: "2027"
+      AGENTRT_WS_PORT: "2028"
       AGENTRT_COREKERN_HOST: corekern
       AGENTRT_CORELOOPTHREE_HOST: coreloopthree
       AGENTRT_LLM_HOST: llm-d
@@ -403,7 +401,7 @@ services:
       monit_d:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      test: ["CMD", "wget", "-qO-", "http://localhost:2027/health"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -430,13 +428,15 @@ services:
         sleep 5
         echo ""
         echo "=== Health Check Results ==="
-        for svc in gateway-d:8080 llm-d:9201 tool-d:9202 market-d:9203 \
+        for svc in gateway-d:2027 llm-d:9201 tool-d:9202 market-d:9203 \
                    sched-d:9204 \
                    notify-d:9304 channel-d:9101 monit-d:9102 \
                    corekern:9001 coreloopthree:9002 taskflow:9003 memory:9004; do
           host="$${svc%%:*}"
           port="$${svc##*:}"
-          if wget -qO- --timeout=3 "http://$${host}:$${port}/healthz" 2>/dev/null; then
+          path="healthz"
+          if [ "$$host" = "gateway-d" ]; then path="health"; fi
+          if wget -qO- --timeout=3 "http://$${host}:$${port}/$${path}" 2>/dev/null; then
             echo "[PASS] $$host:$$port"
           else
             echo "[FAIL] $$host:$$port"
@@ -445,7 +445,7 @@ services:
         echo ""
         echo "=== Gateway Protocol Tests ==="
         # Test JSON-RPC endpoint
-        if curl -s -X POST http://gateway-d:8080/ \
+        if curl -s -X POST http://gateway-d:2027/ \
           -H "Content-Type: application/json" \
           -d '{"jsonrpc":"2.0","method":"ping","id":1}' 2>/dev/null; then
           echo "[PASS] JSON-RPC endpoint"
@@ -453,11 +453,11 @@ services:
           echo "[INFO] JSON-RPC endpoint (may not respond to ping)"
         fi
         # Test health endpoint
-        if curl -s http://gateway-d:8080/healthz 2>/dev/null; then
+        if curl -s http://gateway-d:2027/health 2>/dev/null; then
           echo "[PASS] Health endpoint"
         fi
         # Test metrics endpoint
-        METRICS=$(curl -s http://gateway-d:9090/metrics 2>/dev/null || echo "")
+        METRICS=$(curl -s http://gateway-d:2027/metrics 2>/dev/null || echo "")
         if echo "$$METRICS" | grep -q "airy_"; then
           echo "[PASS] Metrics endpoint (airy_ metrics found)"
         elif [ -n "$$METRICS" ]; then
