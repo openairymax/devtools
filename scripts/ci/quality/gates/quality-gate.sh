@@ -1791,6 +1791,31 @@ gate_dead_signal() {
     esac
 }
 
+# Gate 54: 工程标准与纪律门禁覆盖（B0-34）
+# 82 条标准/纪律（A1-A22/B1-B24/C1-C16/J1-J20）必须逐条登记到
+# standards-to-gates.yml，且门禁函数/脚本/工作流/基线/阈值/人工模板
+# 均真实可解析、可达；registry 自带负向自检，策略规则按只紧不松棘轮执行。
+gate_standards() {
+    section "Gate 54: Standards & Discipline Coverage (B0-34)"
+    local sc_meta="${SCRIPT_DIR}/../standards-coverage-check.py"
+    local sc_pol="${SCRIPT_DIR}/standards-policy-check.py"
+    if [ ! -f "$sc_meta" ] || [ ! -f "$sc_pol" ]; then
+        log_err "standards coverage gate script not found: ${sc_meta} / ${sc_pol}"
+        check_gate "StandardsCoverage" 1
+        return 1
+    fi
+    local rc=0
+    python3 "$sc_pol" --repo-root "$PROJECT_ROOT" 2>&1 | gate_view || rc=$?
+    if [ "$rc" -eq 0 ]; then
+        python3 "$sc_meta" --repo-root "$PROJECT_ROOT" --tools-dir "$PROJECT_ROOT/tools" 2>&1 | gate_view || rc=$?
+    fi
+    case "$rc" in
+        0) check_gate "StandardsCoverage" 0 ;;
+        2) log_warn "StandardsCoverage: env error (rc=2)"; check_gate "StandardsCoverage" 2 ;;
+        *) check_gate "StandardsCoverage" 1 ;;
+    esac
+}
+
 # ============================================================================
 # 主函数
 # ============================================================================
@@ -2211,6 +2236,7 @@ main() {
         $skip_g42 || gate_ledger
         $skip_meta44 || gate_meta_failclosed
         $skip_doc45 || gate_doc_consistency
+        gate_standards
         $skip_t36 || gate_terminal36
         $skip_hotpath || gate_cost37
         $skip_g33 || gate_roundtrip33
