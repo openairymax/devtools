@@ -40,7 +40,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../../.." && pwd)"
 AGENTRT="$PROJECT_ROOT/agent-workload/agentrt"
 DAEMONS="$AGENTRT/daemons"
-WL="$AGENTRT/link-whitelist.txt"
+WL="$AGENTRT/cmake/link-whitelist.txt"
 BASELINE="$SCRIPT_DIR/fanout-baseline.txt"
 THRESHOLDS="$SCRIPT_DIR/../thresholds.conf"
 

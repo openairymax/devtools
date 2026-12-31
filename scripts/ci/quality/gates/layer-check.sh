@@ -8,7 +8,7 @@
 #   「链接图断言」——构建区生成 include/符号依赖图，反向边 = 0。历史缺口：层
 #   界只以文字写在 README，缺乏 CI fail-closed 机器判据，任一模块悄然反向
 #   依赖上层（或在进程内直引他户服务符号）都不被阻断。本门禁把层界 SSoT
-#   （agentrt/link-whitelist.txt，构建期 airy_linkgate/airy_depgraph 的同一
+#   （agentrt/cmake/link-whitelist.txt，构建期 airy_linkgate/airy_depgraph 的同一
 #   权威源）搬进 CI，使「层界在而不生效」（方案 §6.5 R-7）不再复发。
 #
 # 判定项：
@@ -55,7 +55,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 # LAYER_ROOT：自检用隔离树根（selfcheck/layer-check.sh），不改变生产语义。
 PROJECT_ROOT="${LAYER_ROOT:-$(cd "$SCRIPT_DIR/../../../../.." && pwd)}"
 AGENTRT="$PROJECT_ROOT/agent-workload/agentrt"
-WL="$AGENTRT/link-whitelist.txt"
+WL="$AGENTRT/cmake/link-whitelist.txt"
 BASELINE="$SCRIPT_DIR/layer-baseline.txt"
 
 COLOR_RED='\033[0;31m'

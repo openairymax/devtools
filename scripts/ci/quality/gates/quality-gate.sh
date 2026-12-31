@@ -917,7 +917,7 @@ gate_policy_payload() {
 # Gate 24: G21/G23 层界单向 + 跨进程零符号引用门禁（方案 §6.3 / 架构文档 §7.1）
 # 两条不变量：层界单向（不出现反向依赖，G21）；跨进程唯一通道 = IPC / syscall
 # （零进程内符号引用，G23）。判据 = 链接图断言（白名单面）+ 相对 include 反
-# 向边（代码面）；SSoT 输入为 agentrt/link-whitelist.txt（构建期 linkgate 同源）。
+# 向边（代码面）；SSoT 输入为 agentrt/cmake/link-whitelist.txt（构建期 linkgate 同源）。
 # E 段（0.1.20 P1-10）：corekern binder 为进程内总线，其 API 仅 corekern 自持，
 # 且禁止以 ".rpc" 后缀派生通道名（跨进程按名寻址 SSoT = socket 路径）。
 # 棘轮基线 layer-baseline.txt，只降不升。
@@ -954,7 +954,7 @@ gate_layer() {
 # Gate 25: G13 负载扇出门禁（方案 §4.4 拆并三裁决 / 台账 §0.5 · §62）
 # 两条不变量：拆后 load ≤ 5（件内部头 src 面扇入）；并后 fan 不增（目标对
 # 项目内库的去重扇出）。判据 = 静态链接图 + 头引用分析；SSoT 输入为
-# agentrt/link-whitelist.txt（与构建期 linkgate 同源）。阈值 FANIN_MAX 取自
+# agentrt/cmake/link-whitelist.txt（与构建期 linkgate 同源）。阈值 FANIN_MAX 取自
 # thresholds.conf，棘轮基线 fanout-baseline.txt 只降不升。
 # 退出码: 0=通过 1=硬违例或超基线(阻断) 2=高于水位(告警) 3=环境错误
 # ============================================================================

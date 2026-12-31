@@ -14,7 +14,7 @@
 #   - 新增方向 |S1\S0| > 0 → FAIL，须以 --update-baseline 显式记账
 #     （防漂移：公开面变更必须留痕并进入评审，与 contract-version-check 同纪律）。
 #   - 两向皆空 → PASS。
-# 基线：agentrt/g1-symbol-baseline.txt —— 公开功能面声明（SSoT），与工件同宿
+# 基线：agentrt/.github/g1-symbol-baseline.txt —— 公开功能面声明（SSoT），与工件同宿
 #   （同 link-whitelist.txt 之于层界：门禁脚本在 tools，判据 SSoT 在 agentrt）。
 #   故新增/收缩两向皆 fail-closed 时 PR 自包含——改面即随 PR 改基线，评审可见
 #   记账，无跨仓耦合（tools 内 *-baseline.txt 为门禁棘轮态，语义不同）。
@@ -29,7 +29,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../../.." && pwd)"
 AGENTRT="${PROJECT_ROOT}/agent-workload/agentrt"
 # 基线宿主 agentrt（判据 SSoT 与工件同宿，改面随 PR 记账；见头注释）
-BASELINE="$AGENTRT/g1-symbol-baseline.txt"
+BASELINE="$AGENTRT/.github/g1-symbol-baseline.txt"
 
 UPDATE_BASELINE=0
 if [ "${1:-}" = "--update-baseline" ]; then

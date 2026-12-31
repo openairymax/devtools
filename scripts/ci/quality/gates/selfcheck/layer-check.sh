@@ -75,8 +75,8 @@ expect_green() {
 # 夹具：最小可判定树（A/B/C/D/E 全绿）。只含判定所需最小结构。
 make_base() {
     local root="$1"
-    mkdir -p "$root/agent-workload/agentrt/daemons/demo/src"
-    cat > "$root/agent-workload/agentrt/link-whitelist.txt" <<'EOF'
+    mkdir -p "$root/agent-workload/agentrt/daemons/demo/src" "$root/agent-workload/agentrt/cmake"
+    cat > "$root/agent-workload/agentrt/cmake/link-whitelist.txt" <<'EOF'
 demo_d: airy_demo_service
 EOF
     cat > "$root/agent-workload/agentrt/CMakeLists.txt" <<'EOF'
