@@ -17,25 +17,25 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
       args:
-        BUILD_VERSION: ${BUILD_VERSION:-0.1.21}
+        BUILD_VERSION: ${AGENTRT_VERSION:-0.1.21}
         BUILD_DATE: ${BUILD_DATE:-2026-03-24}
       target: runtime
-    image: ghcr.io/spharx/agentrt/gateway:${BUILD_VERSION:-latest}
+    image: ghcr.io/spharx/agentrt/gateway:${AGENTRT_VERSION:-0.1.21}
     container_name: agentrt-gateway
     hostname: gateway
     restart: unless-stopped
     
     # 端口映射
     ports:
-      - "${HTTP_PORT:-2027}:2027"
-      - "${WS_PORT:-2028}:2028"
+      - "${AIRY_PORT_GATEWAY_HTTP:-2027}:${AIRY_PORT_GATEWAY_HTTP:-2027}"
+      - "${AIRY_PORT_GATEWAY_WS:-2028}:${AIRY_PORT_GATEWAY_WS:-2028}"
     
     # 环境变量
     environment:
       - AGENTRT_LOG_LEVEL=${LOG_LEVEL:-INFO}
       - AGENTRT_SERVER_HOST=0.0.0.0
-      - AGENTRT_HTTP_PORT=2027
-      - AGENTRT_WS_PORT=2028
+      - AGENTRT_HTTP_PORT=${AIRY_PORT_GATEWAY_HTTP:-2027}
+      - AGENTRT_WS_PORT=${AIRY_PORT_GATEWAY_WS:-2028}
       - AGENTRT_REDIS_HOST=redis
       - AGENTRT_REDIS_PORT=6379
       - AGENTRT_JWT_SECRET=${JWT_SECRET}
@@ -54,7 +54,7 @@ services:
     
     # 健康检查
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:2027/health"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:${AIRY_PORT_GATEWAY_HTTP:-2027}/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -140,7 +140,7 @@ services:
       - '--web.enable-lifecycle'
     
     ports:
-      - "${PROMETHEUS_PORT:-9091}:9090"
+      - "${PROMETHEUS_PORT:-9091}:${AIRY_EP_PROMETHEUS_PORT:-9090}"
     
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro

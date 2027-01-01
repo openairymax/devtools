@@ -46,6 +46,21 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 {{- end }}
 
+
+{{- define "agentrt.port" -}}
+{{- $v := toString . -}}
+{{- $name := "" -}}
+{{- $def := "" -}}
+{{- if and (hasPrefix "${" $v) (hasSuffix "}" $v) -}}
+{{- $inner := trimSuffix "}" (trimPrefix "${" $v) -}}
+{{- $parts := splitList ":-" $inner -}}
+{{- $name = index $parts 0 -}}
+{{- if gt (len $parts) 1 }}{{ $def = index $parts 1 }}{{ end -}}
+{{- end -}}
+{{- $env := env $name | default "" -}}
+{{- if $env }}{{ $env }}{{ else }}{{ $def }}{{ end -}}
+{{- end -}}
+
 {{- define "agentrt.image" -}}
 {{- $registry := .image.registry | default .Values.global.image.registry }}
 {{- $repo := .image.repository }}

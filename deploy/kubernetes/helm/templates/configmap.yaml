@@ -54,9 +54,9 @@ data:
           port: 9304
 
       gateway:
-        http_port: 2027
-        ws_port: 2028
-        metrics_port: 2027
+        http_port: {{ include "agentrt.port" .Values.gateway_d.service.httpPort }}
+        ws_port: {{ include "agentrt.port" .Values.gateway_d.service.wsPort }}
+        metrics_port: {{ include "agentrt.port" .Values.gateway_d.service.metricsPort }}
         mcp_enabled: {{ .Values.agentrtConfig.mcpEnabled }}
         a2a_enabled: {{ .Values.agentrtConfig.a2aEnabled }}
         openai_enabled: {{ .Values.agentrtConfig.openaiEnabled }}

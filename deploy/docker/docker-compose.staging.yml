@@ -11,7 +11,7 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
       target: runtime
-    image: ${DOCKER_REGISTRY:-spharx}/agentrt-scripts:0.1.0-staging
+    image: ${DOCKER_REGISTRY:-spharx}/agentrt-scripts:${AGENTRT_VERSION:-0.1.21}-staging
     container_name: agentrt-scripts
     hostname: agentrt-scripts-staging
     restart: unless-stopped

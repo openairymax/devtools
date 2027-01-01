@@ -27,7 +27,7 @@ scrape_configs:
   # ==========================================================================
   - job_name: 'agentrt-gateway'
     static_configs:
-      - targets: ['gateway:2027']
+      - targets: ['gateway:${AIRY_PORT_GATEWAY_HTTP:-2027}']
     metrics_path: /metrics
     scheme: http
     
@@ -58,7 +58,7 @@ scrape_configs:
   # ==========================================================================
   - job_name: 'prometheus'
     static_configs:
-      - targets: ['localhost:9090']
+      - targets: ['localhost:${AIRY_EP_PROMETHEUS_PORT:-9090}']
 
   # ==========================================================================
   # Kubernetes 服务发现（如果部署在K8s中）

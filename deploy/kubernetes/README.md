@@ -80,7 +80,7 @@ resources:
 # 服务配置
 service:
   type: ClusterIP
-  port: 8080
+  port: ${AIRY_PORT_GATEWAY_HTTP}
 
 # Ingress 配置
 ingress:

@@ -362,12 +362,12 @@ services:
     container_name: agentrt-test-gateway
     hostname: gateway-d
     ports:
-      - "${TEST_GATEWAY_HTTP_PORT:-2027}:2027"
-      - "${TEST_GATEWAY_WS_PORT:-2028}:2028"
+      - "${TEST_GATEWAY_HTTP_PORT:-2027}:${AIRY_PORT_GATEWAY_HTTP:-2027}"
+      - "${TEST_GATEWAY_WS_PORT:-2028}:${AIRY_PORT_GATEWAY_WS:-2028}"
     environment:
       AGENTRT_SERVICE_NAME: gateway_d
-      AGENTRT_HTTP_PORT: "2027"
-      AGENTRT_WS_PORT: "2028"
+      AGENTRT_HTTP_PORT: "${AIRY_PORT_GATEWAY_HTTP:-2027}"
+      AGENTRT_WS_PORT: "${AIRY_PORT_GATEWAY_WS:-2028}"
       AGENTRT_COREKERN_HOST: corekern
       AGENTRT_CORELOOPTHREE_HOST: coreloopthree
       AGENTRT_LLM_HOST: llm-d
@@ -401,7 +401,7 @@ services:
       monit_d:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:2027/health"]
+      test: ["CMD", "wget", "-qO-", "http://localhost:${AIRY_PORT_GATEWAY_HTTP:-2027}/health"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -428,7 +428,7 @@ services:
         sleep 5
         echo ""
         echo "=== Health Check Results ==="
-        for svc in gateway-d:2027 llm-d:9201 tool-d:9202 market-d:9203 \
+        for svc in gateway-d:${AIRY_PORT_GATEWAY_HTTP:-2027} llm-d:9201 tool-d:9202 market-d:9203 \
                    sched-d:9204 \
                    notify-d:9304 channel-d:9101 monit-d:9102 \
                    corekern:9001 coreloopthree:9002 taskflow:9003 memory:9004; do
@@ -445,7 +445,7 @@ services:
         echo ""
         echo "=== Gateway Protocol Tests ==="
         # Test JSON-RPC endpoint
-        if curl -s -X POST http://gateway-d:2027/ \
+        if curl -s -X POST http://gateway-d:${AIRY_PORT_GATEWAY_HTTP:-2027}/ \
           -H "Content-Type: application/json" \
           -d '{"jsonrpc":"2.0","method":"ping","id":1}' 2>/dev/null; then
           echo "[PASS] JSON-RPC endpoint"
@@ -453,11 +453,11 @@ services:
           echo "[INFO] JSON-RPC endpoint (may not respond to ping)"
         fi
         # Test health endpoint
-        if curl -s http://gateway-d:2027/health 2>/dev/null; then
+        if curl -s http://gateway-d:${AIRY_PORT_GATEWAY_HTTP:-2027}/health 2>/dev/null; then
           echo "[PASS] Health endpoint"
         fi
         # Test metrics endpoint
-        METRICS=$(curl -s http://gateway-d:2027/metrics 2>/dev/null || echo "")
+        METRICS=$(curl -s http://gateway-d:${AIRY_PORT_GATEWAY_HTTP:-2027}/metrics 2>/dev/null || echo "")
         if echo "$$METRICS" | grep -q "airy_"; then
           echo "[PASS] Metrics endpoint (airy_ metrics found)"
         elif [ -n "$$METRICS" ]; then
@@ -479,7 +479,7 @@ services:
     hostname: prometheus
     restart: "no"
     ports:
-      - "${TEST_PROMETHEUS_PORT:-19090}:9090"
+      - "${TEST_PROMETHEUS_PORT:-19090}:${AIRY_EP_PROMETHEUS_PORT:-9090}"
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'

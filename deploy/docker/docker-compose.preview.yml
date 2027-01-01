@@ -11,7 +11,7 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
       target: runtime
-    image: ${DOCKER_REGISTRY:-spharx}/agentrt-preview:0.1.0
+    image: ${DOCKER_REGISTRY:-spharx}/agentrt-preview:${AGENTRT_VERSION:-0.1.21}
     container_name: agentrt-preview
     hostname: agentrt-preview
     restart: unless-stopped

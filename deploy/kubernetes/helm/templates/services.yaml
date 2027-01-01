@@ -63,11 +63,11 @@ metadata:
 spec:
   type: {{ .Values.gateway_d.service.type }}
   ports:
-    - port: 2027
+    - port: {{ include "agentrt.port" .Values.gateway_d.service.httpPort }}
       targetPort: http
       protocol: TCP
       name: http
-    - port: 2028
+    - port: {{ include "agentrt.port" .Values.gateway_d.service.wsPort }}
       targetPort: ws
       protocol: TCP
       name: ws

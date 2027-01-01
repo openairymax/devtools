@@ -41,7 +41,7 @@ docker/
 
 **运行时特性**：
 - 非 root 用户 `agentrt`（UID 1000）运行
-- 健康检查：`wget http://localhost:8080/health`
+- 健康检查：`wget http://localhost:${AIRY_PORT_GATEWAY_HTTP}/health`
 - 暴露端口：8080（HTTP）/ 8081（WebSocket）/ 9090（Metrics）
 - 入口命令：`/usr/bin/gateway --manager /etc/agentrt/gateway/manager.yaml`
 
@@ -99,7 +99,9 @@ docker build -t agentrt-gateway:latest -f docker/Dockerfile .
 # 运行容器
 docker run -d \
   --name agentrt-gateway \
-  -p 8080:8080 -p 8081:8081 -p 9090:9090 \
+  -p ${AIRY_PORT_GATEWAY_HTTP}:${AIRY_PORT_GATEWAY_HTTP} \
+  -p ${AIRY_PORT_GATEWAY_WS}:${AIRY_PORT_GATEWAY_WS} \
+  -p ${AIRY_EP_METRICS_PORT}:${AIRY_EP_METRICS_PORT} \
   -v /etc/agentrt/config:/etc/agentrt/gateway:ro \
   -v /etc/agentrt/certs:/etc/agentrt/certs:ro \
   agentrt-gateway:latest

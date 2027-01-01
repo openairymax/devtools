@@ -97,18 +97,18 @@ spec:
           imagePullPolicy: {{ .Values.gateway_d.image.pullPolicy | default .Values.global.image.pullPolicy }}
           ports:
             - name: http
-              containerPort: 2027
+              containerPort: {{ include "agentrt.port" .Values.gateway_d.service.httpPort }}
               protocol: TCP
             - name: ws
-              containerPort: 2028
+              containerPort: {{ include "agentrt.port" .Values.gateway_d.service.wsPort }}
               protocol: TCP
           env:
             - name: AGENTRT_SERVICE_NAME
               value: "gateway_d"
             - name: AGENTRT_HTTP_PORT
-              value: "2027"
+              value: {{ include "agentrt.port" .Values.gateway_d.service.httpPort | quote }}
             - name: AGENTRT_WS_PORT
-              value: "2028"
+              value: {{ include "agentrt.port" .Values.gateway_d.service.wsPort | quote }}
             - name: AGENTRT_LOG_LEVEL
               value: {{ .Values.agentrtConfig.logLevel | quote }}
             - name: AGENTRT_DEPLOY_ENV

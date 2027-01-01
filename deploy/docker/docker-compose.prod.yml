@@ -9,7 +9,7 @@ version: '3.8'
 services:
   gateway:
     # 生产环境使用预构建镜像
-    image: ghcr.io/spharx/agentrt/gateway:${BUILD_VERSION:-0.1.21}
+    image: ghcr.io/spharx/agentrt/gateway:${AGENTRT_VERSION:-0.1.21}
     
     # 生产环境不暴露端口，通过反向代理访问
     ports: []
@@ -51,7 +51,7 @@ services:
     
     # 生产环境健康检查更严格
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=3", "--spider", "http://localhost:2027/health"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=3", "--spider", "http://localhost:${AIRY_PORT_GATEWAY_HTTP:-2027}/health"]
       interval: 15s
       timeout: 5s
       retries: 5

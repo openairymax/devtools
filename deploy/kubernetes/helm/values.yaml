@@ -428,9 +428,9 @@ gateway_d:
     repository: spharx/agentrt-gateway
     tag: "0.1.21"
   service:
-    httpPort: 2027
-    wsPort: 2028
-    metricsPort: 2027
+    httpPort: "${AIRY_PORT_GATEWAY_HTTP:-2027}"
+    wsPort: "${AIRY_PORT_GATEWAY_WS:-2028}"
+    metricsPort: "${AIRY_PORT_GATEWAY_HTTP:-2027}"
     type: LoadBalancer
   resources:
     requests:
@@ -447,13 +447,13 @@ gateway_d:
   livenessProbe:
     httpGet:
       path: /health
-      port: 2027
+      port: "${AIRY_PORT_GATEWAY_HTTP:-2027}"
     initialDelaySeconds: 30
     periodSeconds: 10
   readinessProbe:
     httpGet:
       path: /health
-      port: 2027
+      port: "${AIRY_PORT_GATEWAY_HTTP:-2027}"
     initialDelaySeconds: 15
     periodSeconds: 5
   securityContext:
@@ -476,7 +476,7 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
-          port: 2027
+          port: "${AIRY_PORT_GATEWAY_HTTP:-2027}"
   tls:
     - secretName: agentrt-tls
       hosts:
@@ -517,7 +517,7 @@ agentrtConfig:
 
 podAnnotations:
   prometheus.io/scrape: "true"
-  prometheus.io/port: "2027"
+  prometheus.io/port: "${AIRY_PORT_GATEWAY_HTTP:-2027}"
   prometheus.io/path: "/metrics"
 
 nodeSelector: {}
